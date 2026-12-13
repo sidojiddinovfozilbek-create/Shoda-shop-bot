@@ -1,0 +1,41 @@
+/** Tepadagi menyu uchun chiziqli ikonkalar (SVG) */
+const base = {
+  width: 18,
+  height: 18,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.8,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+};
+
+export const OrdersIcon = () => (
+  <svg {...base}>
+    <path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1z" />
+    <path d="M9 7h6M9 11h6M9 15h4" />
+  </svg>
+);
+
+export const ProductsIcon = () => (
+  <svg {...base}>
+    <path d="M20.4 6.6 16 4a4 4 0 0 1-8 0L3.6 6.6a1 1 0 0 0-.4 1.3l1.3 2.6a1 1 0 0 0 1.3.4L7 10.4V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-9.6l1.2.5a1 1 0 0 0 1.3-.4l1.3-2.6a1 1 0 0 0-.4-1.3z" />
+  </svg>
+);
+
+export const CategoriesIcon = () => (
+  <svg {...base}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+);
+
+export const StoriesIcon = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m10 8.5 5 3.5-5 3.5z" />
+  </svg>
+);

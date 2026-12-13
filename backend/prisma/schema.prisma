@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Mode {
+  dona
+  optom
+}
+
+enum Theme {
+  mono
+  blush
+}
+
+enum OrderStatus {
+  NEW
+  ACCEPTED
+  SHIPPING
+  DELIVERED
+  CANCELLED
+}
+
+enum DeliveryMethod {
+  BTS
+  PICKUP
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  telegramId     BigInt   @unique
+  firstName      String?
+  lastName       String?
+  username       String?
+  phone          String?
+  photoUrl       String?
+  /// uz | ru | en; null = hali tanlanmagan
+  language       String?
+  mode           Mode     @default(dona)
+  theme          Theme    @default(mono)
+  onboardingDone Boolean  @default(false)
+  /// Oxirgi buyurtma shaklidagi ma'lumotlar (avtomatik to'ldirish uchun)
+  savedForm      Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  orders         Order[]
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique
+  nameUz    String
+  nameRu    String
+  nameEn    String
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model Product {
+  id                Int       @id @default(autoincrement())
+  nameUz            String
+  nameRu            String
+  nameEn            String
+  descUz            String    @default("")
+  descRu            String    @default("")
+  descEn            String    @default("")
+  categoryId        Int
+  category          Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  priceRetail       Int
+  priceWholesale    Int
+  /// Pachkadagi dona soni
+  packSize          Int       @default(1)
+  oldPriceRetail    Int?
+  oldPriceWholesale Int?
+  /// [{ nameUz, nameRu, nameEn, hex, images: [] }]
+  colors            Json      @default("[]")
+  sizes             String[]  @default([])
+  images            String[]  @default([])
+  video             String?
+  /// [{ uz, ru, en }]
+  composition       Json      @default("[]")
+  /// Ishlab chiqarilgan davlati (bo'sh bo'lsa Mini App'da ko'rinmaydi)
+  countryUz         String    @default("")
+  countryRu         String    @default("")
+  countryEn         String    @default("")
+  /// Sifati (bo'sh bo'lsa Mini App'da ko'rinmaydi)
+  qualityUz         String    @default("")
+  qualityRu         String    @default("")
+  qualityEn         String    @default("")
+  inStock           Boolean   @default(true)
+  seasonTag         String?
+  sortOrder         Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@index([inStock, sortOrder])
+}
+
+/// Admin Panelda yuklangan rasm/video (serverning diski o'chib ketsa ham saqlanib qoladi)
+model Upload {
+  id        Int      @id @default(autoincrement())
+  /// Fayl nomi: /uploads/admin/<name>
+  name      String   @unique
+  mime      String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+model Story {
+  id        Int      @id @default(autoincrement())
+  titleUz   String
+  titleRu   String
+  titleEn   String
+  video     String?
+  cover     String?
+  isNew     Boolean  @default(false)
+  productId Int?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id           Int            @id @default(autoincrement())
+  userId       Int
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// [{ productId, name, image, color, size, qty, unit, unitPrice, packSize, lineTotal }]
+  items        Json
+  total        Int
+  mode         Mode
+  status       OrderStatus    @default(NEW)
+  customerName String
+  phone        String
+  region       String
+  city         String
+  address      String
+  delivery     DeliveryMethod
+  /// BTS bo'lsa: BRANCH (filialdan olib ketish) yoki HOME (uygacha)
+  btsMode      String?
+  /// Tanlangan BTS filiali: "#7006 CHIROQCHI — manzil"
+  btsBranch    String?
+  /// Taxminiy BTS narxi (so'm), mahsulotlar jamiga kirmaydi
+  deliveryFee  Int            @default(0)
+  shopName     String?
+  comment      String?
+  orderBump    Boolean        @default(false)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([status])
+  @@index([userId])
+}

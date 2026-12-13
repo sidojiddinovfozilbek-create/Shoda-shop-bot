@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN     "countryEn" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "countryRu" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "countryUz" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "qualityEn" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "qualityRu" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "qualityUz" TEXT NOT NULL DEFAULT '';

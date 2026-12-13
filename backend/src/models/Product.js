@@ -1,0 +1,74 @@
+const prisma = require('../database/connection');
+
+const ORDER = [{ sortOrder: 'asc' }, { id: 'desc' }];
+
+/** Mini App katalogi: faqat mavjud mahsulotlar (tugaganlari ko'rinmaydi) */
+function listPublic({ categoryId } = {}) {
+  return prisma.product.findMany({
+    where: { inStock: true, ...(categoryId ? { categoryId } : {}) },
+    orderBy: ORDER,
+  });
+}
+const listAll = () => prisma.product.findMany({ orderBy: ORDER, include: { category: true } });
+const findById = (id) => prisma.product.findUnique({ where: { id } });
+const findMany = (ids) => prisma.product.findMany({ where: { id: { in: ids } } });
+const create = (data) => prisma.product.create({ data });
+const update = (id, data) => prisma.product.update({ where: { id }, data });
+const remove = (id) => prisma.product.delete({ where: { id } });
+
+const int = (v) => (v === '' || v == null ? null : Math.max(0, Math.round(Number(v))) || 0);
+const str = (v) => (v == null ? '' : String(v).trim());
+const strList = (v) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
+
+/** Admin formasidan kelgan ma'lumotni tekshirib, bazaga mos qiladi */
+function pick(b) {
+  const d = {};
+  for (const k of ['nameUz', 'nameRu', 'nameEn', 'descUz', 'descRu', 'descEn', 'countryUz', 'countryRu', 'countryEn', 'qualityUz', 'qualityRu', 'qualityEn']) {
+    if (b[k] != null) d[k] = str(b[k]);
+  }
+  if (b.categoryId != null) d.categoryId = Number(b.categoryId);
+  for (const k of ['priceRetail', 'priceWholesale']) if (b[k] != null) d[k] = int(b[k]) ?? 0;
+  if (b.packSize != null) d.packSize = Math.max(1, int(b.packSize) || 1);
+  for (const k of ['oldPriceRetail', 'oldPriceWholesale']) if (k in b) d[k] = int(b[k]) || null;
+  if (b.colors != null) {
+    d.colors = (Array.isArray(b.colors) ? b.colors : []).map((c) => ({
+      nameUz: str(c.nameUz), nameRu: str(c.nameRu), nameEn: str(c.nameEn),
+      hex: /^#[0-9a-f]{6}$/i.test(c.hex) ? c.hex : '#cccccc',
+      images: strList(c.images),
+    })).filter((c) => c.nameUz || c.nameRu || c.nameEn);
+  }
+  if (b.sizes != null) d.sizes = strList(b.sizes);
+  if (b.images != null) d.images = strList(b.images);
+  if ('video' in b) d.video = str(b.video) || null;
+  if (b.composition != null) {
+    d.composition = (Array.isArray(b.composition) ? b.composition : [])
+      .map((c) => ({ uz: str(c.uz), ru: str(c.ru), en: str(c.en) }))
+      .filter((c) => c.uz || c.ru || c.en);
+  }
+  if (b.inStock != null) d.inStock = Boolean(b.inStock);
+  if ('seasonTag' in b) d.seasonTag = str(b.seasonTag) || null;
+  if (b.sortOrder != null) d.sortOrder = Number(b.sortOrder) || 0;
+  return d;
+}
+
+/** Ruscha/inglizcha bo'sh maydonlarni o'zbekchadan avtomatik tarjima qiladi */
+async function autoTranslate(d) {
+  const { fillFields, fillTriple } = require('../utils/translate');
+  await fillFields(d, ['name', 'desc', 'country', 'quality']);
+  if (Array.isArray(d.colors)) {
+    await Promise.all(d.colors.map((c) => fillFields(c, ['name'])));
+  }
+  if (Array.isArray(d.composition)) {
+    await Promise.all(
+      d.composition.map(async (c) => {
+        if (!c.uz || (c.ru && c.en)) return;
+        const t = await fillTriple(c.uz, c.ru, c.en);
+        c.ru = c.ru || t.ru;
+        c.en = c.en || t.en;
+      }),
+    );
+  }
+  return d;
+}
+
+module.exports = { listPublic, listAll, findById, findMany, create, update, remove, pick, autoTranslate };

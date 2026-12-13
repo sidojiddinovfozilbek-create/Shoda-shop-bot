@@ -1,0 +1,9 @@
+node_modules
+.env
+# Admin Panelda yuklanganlar bazada saqlanadi; faqat hozir ishlatilayotgan eski fayllar repozitoriyda
+uploads/admin/*
+!uploads/admin/1797093122186-0d6fef82.mp4
+!uploads/admin/1797093182993-f2160f04.mp4
+!uploads/admin/1797093207960-3ddbf4a3.png
+!uploads/admin/1797093221209-228100ce.mp4
+!uploads/admin/1797093305651-8da926f8.jpg
