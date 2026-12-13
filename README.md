@@ -6,7 +6,23 @@
 | Mini App (mijozlar) | `miniapp/` | 3000 |
 | Admin Panel | `admin/` | 5173 |
 
-## Eng oson yo'l
+## Internetda (doimiy)
+| Qism | Manzil | Qayerda |
+|---|---|---|
+| Mini App | https://shoda-shop.vercel.app | Vercel (`miniapp/`) |
+| Admin Panel | https://shoda-shop-admin.vercel.app | Vercel (`admin/`, `admin/vercel.json`) |
+| Backend + bot | https://shoda-shop-api.onrender.com | Render (`render.yaml`, Free) |
+| Baza | Neon PostgreSQL | — |
+
+- GitHub'ga `main` ga yuklangan har bir o'zgarish Render va Vercel'da **o'zi qayta deploy** bo'ladi.
+- Bot serverda **webhook** rejimida ishlaydi. Kompyuterdagi `backend/.env` da `BOT_ENABLED=false` —
+  aks holda kompyuterdagi bot serverdagi bilan to'qnashadi.
+- Admin Panelda yuklangan rasm/video **bazada** saqlanadi (`Upload` jadvali), server diski o'chsa ham yo'qolmaydi.
+- Maxfiy qiymatlar (DATABASE_URL, DIRECT_URL, BOT_TOKEN, ADMIN_PASSWORD, ADMIN_CHAT_IDS) faqat Render
+  sozlamalarida (Environment) turadi, kodda yo'q.
+- Render Free: 15 daqiqa so'rov bo'lmasa uxlaydi, birinchi ochilish ~50 soniya kechikishi mumkin.
+
+## Kompyuterda (sinash uchun)
 `Shoda Shop - ishga tushirish.bat` faylini ikki marta bosing. Skript Cloudflare Tunnel'ni ochadi,
 yangi manzilni `backend/.env` dagi `WEBAPP_URL` ga o'zi yozadi va hammasini ishga tushiradi.
 To'xtatish: `Shoda Shop - to'xtatish.bat`.
