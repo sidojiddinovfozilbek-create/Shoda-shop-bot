@@ -11,7 +11,7 @@ const ITEMS = [
   { href: '/', ico: 'home' as IconName, key: 'nav.home', match: (p: string) => p === '/' },
   { href: '/katalog', ico: 'catalog' as IconName, key: 'nav.catalog', match: (p: string) => p.startsWith('/katalog') },
   { href: '/savat', ico: 'cart' as IconName, key: 'nav.cart', match: (p: string) => p.startsWith('/savat') },
-  { href: '/profil', ico: 'profile' as IconName, key: 'nav.profile', match: (p: string) => p.startsWith('/profil') || p.startsWith('/buyurtmalar') },
+  { href: '/profil', ico: 'profile' as IconName, key: 'nav.profile', match: (p: string) => p.startsWith('/profil') || p.startsWith('/buyurtmalar') || p.startsWith('/sevimlilar') },
 ];
 
 export default function BottomNav() {

@@ -173,5 +173,7 @@
   "product.favorite": "Add to favourites",
   "product.lastLeft": "Only {n} left",
   "catalog.search": "Search by product name",
-  "catalog.notFound": "Nothing found"
+  "catalog.notFound": "Nothing found",
+  "profile.favorites": "My favourites",
+  "favorites.empty": "No favourites yet. Tap the heart on a product photo."
 }

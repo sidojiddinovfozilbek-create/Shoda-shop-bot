@@ -84,6 +84,14 @@ export default function ProfilePage() {
         <span className="arrow">›</span>
       </Link>
 
+      <Link href="/sevimlilar" className="menu-item menu-item-orders">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden style={{ color: 'var(--primary)', flexShrink: 0 }}>
+          <path d="M12 20.5s-7.5-4.6-9.4-9.3C1.4 8.1 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.6 3.6 4.4 6.7-1.9 4.7-9.4 9.3-9.4 9.3z" />
+        </svg>
+        <span>{t('profile.favorites')}</span>
+        <span className="arrow">›</span>
+      </Link>
+
       <div className="panel">
         <div className="panel-title">{t('profile.mode')}</div>
         <div className="segmented">

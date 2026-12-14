@@ -173,5 +173,7 @@
   "product.favorite": "Sevimlilarga qo'shish",
   "product.lastLeft": "Oxirgi {n} ta qoldi",
   "catalog.search": "Mahsulot nomi bilan qidirish",
-  "catalog.notFound": "Hech narsa topilmadi"
+  "catalog.notFound": "Hech narsa topilmadi",
+  "profile.favorites": "Sevimlilarim",
+  "favorites.empty": "Hali sevimli mahsulot yo'q. Mahsulot rasmidagi yurakchani bosing."
 }

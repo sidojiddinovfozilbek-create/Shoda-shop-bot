@@ -173,5 +173,7 @@
   "product.favorite": "В избранное",
   "product.lastLeft": "Осталось {n} шт.",
   "catalog.search": "Поиск по названию товара",
-  "catalog.notFound": "Ничего не найдено"
+  "catalog.notFound": "Ничего не найдено",
+  "profile.favorites": "Избранное",
+  "favorites.empty": "Пока нет избранных товаров. Нажмите на сердечко на фото товара."
 }
