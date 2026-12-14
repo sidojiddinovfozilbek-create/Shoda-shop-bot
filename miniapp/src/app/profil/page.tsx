@@ -68,18 +68,18 @@ export default function ProfilePage() {
   return (
     <div className="page" style={{ paddingTop: 0 }}>
       <div className="profile-head">
-        {photo ? <img className="avatar" src={photo} alt="" onError={() => setImgError(true)} /> : <div className="avatar">{initials(user.firstName, user.lastName)}</div>}
+        {photo ? <img className="avatar" src={photo} alt="" onError={() => setImgError(true)} /> : <div className="avatar">{initials(user.firstName, user.lastName) || <Icon name="profile" size={44} className="icon-on-primary" />}</div>}
         <div className="profile-name">{name}</div>
         {user.phone ? (
           <div className="muted">{user.phone}</div>
         ) : (
           <button className="btn btn-ghost btn-sm" style={{ marginTop: 6 }} onClick={addPhone}>
-            📱 {t('profile.addPhone')}
+            {t('profile.addPhone')}
           </button>
         )}
       </div>
 
-      <Link href="/buyurtmalar" className="menu-item" style={{ marginTop: 12 }}>
+      <Link href="/buyurtmalar" className="menu-item menu-item-orders" style={{ marginTop: 12 }}>
         <span>{t('profile.orders')}</span>
         <span className="arrow">›</span>
       </Link>

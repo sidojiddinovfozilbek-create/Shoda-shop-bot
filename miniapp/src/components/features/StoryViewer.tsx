@@ -9,6 +9,20 @@ import { useAppStore } from '@/store/appStore';
 import type { Story } from '@/lib/types';
 
 const IMAGE_DURATION = 5000;
+
+const svg = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+const SoundOnIcon = () => (
+  <svg {...svg} aria-hidden>
+    <path d="M11 5 6 9H3v6h3l5 4V5z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+  </svg>
+);
+const SoundOffIcon = () => (
+  <svg {...svg} aria-hidden>
+    <path d="M11 5 6 9H3v6h3l5 4V5z" />
+    <path d="m22 9-6 6M16 9l6 6" />
+  </svg>
+);
 const isVideo = (src: string) => /\.(mp4|mov|webm)(\?|$)/i.test(src);
 
 /** Hikoya ichidagi videolar/rasmlar ro'yxati (eski yozuvlar uchun — bitta video yoki muqova) */
@@ -193,7 +207,7 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
             setMuted(!muted);
           }}
         >
-          {muted ? '🔇' : '🔊'}
+          {muted ? <SoundOffIcon /> : <SoundOnIcon />}
         </button>
       )}
 

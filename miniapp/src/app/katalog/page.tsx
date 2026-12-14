@@ -50,7 +50,6 @@ export default function CatalogPage() {
         </div>
       ) : (
         <div className="empty">
-          <div className="big">🦋</div>
           <p className="muted">{t('catalog.empty')}</p>
         </div>
       )}

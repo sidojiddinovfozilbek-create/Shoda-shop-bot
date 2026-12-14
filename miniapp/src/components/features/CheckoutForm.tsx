@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import uz from '@/locales/uz.json';
 import Switch from '@/components/ui/Switch';
+import Icon from '@/components/ui/Icon';
 import { useI18n } from '@/hooks/useI18n';
 import { tg } from '@/hooks/useTelegram';
 import { useCart } from '@/hooks/useCart';
@@ -182,7 +183,7 @@ export default function CheckoutForm({
       </label>
       {!phoneOk && (
         <button type="button" className="link-btn" style={{ margin: '-4px 0 12px' }} onClick={useTgPhone}>
-          📱 {t('checkout.useTgPhone')}
+          {t('checkout.useTgPhone')}
         </button>
       )}
 
@@ -259,7 +260,11 @@ export default function CheckoutForm({
                   </optgroup>
                 ))}
               </select>
-              {branch && <small className="field-note">📍 {branch.address}</small>}
+              {branch && (
+                <small className="field-note">
+                  <Icon name="location" size={13} /> {branch.address}
+                </small>
+              )}
             </label>
           )}
 

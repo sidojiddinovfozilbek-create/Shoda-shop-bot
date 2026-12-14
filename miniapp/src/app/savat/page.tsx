@@ -108,7 +108,6 @@ export default function CartPage() {
       <div className="page">
         <PageHeader title={t('cart.title')} />
         <div className="empty">
-          <div className="big">🛍</div>
           <h3>{t('cart.empty')}</h3>
           <p className="muted">{t('cart.emptyText')}</p>
           <Link href="/katalog" className="btn btn-primary" style={{ marginTop: 12 }}>

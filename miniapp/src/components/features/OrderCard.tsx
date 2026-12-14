@@ -91,8 +91,8 @@ export default function OrderCard({ order: o }: { order: Order }) {
             <span>{t('orders.total')}</span>
             <span>{money(o.total + (o.deliveryFee || 0))}</span>
           </div>
-          <button className="btn btn-outline btn-block" style={{ marginTop: 10 }} onClick={reorder}>
-            🔁 {t('orders.reorder')}
+          <button className="btn btn-primary btn-block" style={{ marginTop: 10 }} onClick={reorder}>
+            {t('orders.reorder')}
           </button>
         </div>
       )}

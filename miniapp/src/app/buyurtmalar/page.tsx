@@ -22,7 +22,7 @@ export default function OrdersPage() {
 
   return (
     <div className="page">
-      <h1 className="page-title">{t('profile.orders').replace(/^\S+\s/, '')}</h1>
+      <h1 className="page-title">{t('profile.orders')}</h1>
       {error && <p className="form-error">{t('common.error')}</p>}
       {!orders && !error && (
         <>
@@ -32,7 +32,6 @@ export default function OrdersPage() {
       )}
       {orders && !orders.length && (
         <div className="empty">
-          <div className="big">📜</div>
           <p className="muted">{t('profile.noOrders')}</p>
         </div>
       )}

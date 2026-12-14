@@ -77,7 +77,7 @@ export function isNewProduct(p: Product) {
 }
 
 export function initials(first?: string | null, last?: string | null) {
-  return `${(first || '').charAt(0)}${(last || '').charAt(0)}`.toUpperCase() || '🙂';
+  return `${(first || '').charAt(0)}${(last || '').charAt(0)}`.toUpperCase();
 }
 
 export function cartKey(productId: number, colorIndex: number | null, size: string | null) {

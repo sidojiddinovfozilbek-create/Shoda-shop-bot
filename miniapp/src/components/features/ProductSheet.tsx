@@ -197,7 +197,6 @@ export default function ProductSheet() {
 
       <div className="trust">
         <div className="trust-item">
-          <span className="ico">🚚</span>
           <span>{t('product.trustDelivery')}</span>
         </div>
       </div>
