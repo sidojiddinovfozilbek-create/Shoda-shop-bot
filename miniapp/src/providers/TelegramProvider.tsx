@@ -105,16 +105,32 @@ export default function TelegramProvider({ children }: { children: ReactNode }) 
     load();
   }, [load, attempt]);
 
-  // Ilova ochiq turganda ham katalog yangilanib tursin: qaytib kirganda va har 60 soniyada
+  // Admin Panelda o'zgarish bo'lsa, ochiq turgan ilovada ham darhol ko'rinsin:
+  // har 5 soniyada yengil «versiya» so'raladi, o'zgargan bo'lsa katalog qayta yuklanadi.
+  // Ilovaga qaytib kirganda va har 5 daqiqada (zaxira) — to'liq yangilanadi.
   useEffect(() => {
     if (!ready) return undefined;
     const refresh = () => useAppStore.getState().refreshCatalog();
+    let version: number | null = null;
+    const check = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const { v } = await api.get<{ v: number }>('/catalog/version');
+        if (version !== null && v !== version) await refresh();
+        version = v;
+      } catch {
+        /* tarmoq bo'lmasa, keyingi safar */
+      }
+    };
+    check();
     const onVisible = () => document.visibilityState === 'visible' && refresh();
     document.addEventListener('visibilitychange', onVisible);
-    const timer = setInterval(refresh, 60_000);
+    const poll = setInterval(check, 5_000);
+    const full = setInterval(refresh, 300_000);
     return () => {
       document.removeEventListener('visibilitychange', onVisible);
-      clearInterval(timer);
+      clearInterval(poll);
+      clearInterval(full);
     };
   }, [ready]);
 

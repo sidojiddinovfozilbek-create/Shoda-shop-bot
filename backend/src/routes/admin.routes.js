@@ -1,10 +1,12 @@
 const { Router } = require('express');
 const { adminAuth } = require('../middlewares/auth.middleware');
 const c = require('../controllers/adminController');
+const { bumpOnWrite } = require('../utils/catalogVersion');
 
 const r = Router();
 r.post('/login', c.login);
 r.use(adminAuth);
+r.use(bumpOnWrite);
 r.get('/orders', c.orders);
 r.patch('/orders/:id/status', c.setOrderStatus);
 

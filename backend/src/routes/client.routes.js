@@ -1,9 +1,15 @@
 const { Router } = require('express');
 const { telegramAuth, loadUser } = require('../middlewares/auth.middleware');
 const c = require('../controllers/cartController');
+const catalogVersion = require('../utils/catalogVersion');
 
 const r = Router();
 r.get('/config', c.config);
+// Katalog o'zgardimi? Bazaga murojaatsiz, juda yengil — Mini App har necha soniyada so'raydi
+r.get('/catalog/version', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ v: catalogVersion.get() });
+});
 
 // Katalog: faqat Telegram imzosi tekshiriladi (bazaga yozish yo'q)
 r.use(telegramAuth);
