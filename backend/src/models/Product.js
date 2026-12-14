@@ -12,8 +12,17 @@ function listPublic({ categoryId } = {}) {
 const listAll = () => prisma.product.findMany({ orderBy: ORDER, include: { category: true } });
 const findById = (id) => prisma.product.findUnique({ where: { id } });
 const findMany = (ids) => prisma.product.findMany({ where: { id: { in: ids } } });
-const create = (data) => prisma.product.create({ data });
-const update = (id, data) => prisma.product.update({ where: { id }, data });
+// Asosiy rasm faqat bitta mahsulotda: yangisi belgilansa, boshqalardan olinadi
+const create = (data) =>
+  prisma.$transaction(async (tx) => {
+    if (data.isHero) await tx.product.updateMany({ where: { isHero: true }, data: { isHero: false } });
+    return tx.product.create({ data });
+  });
+const update = (id, data) =>
+  prisma.$transaction(async (tx) => {
+    if (data.isHero) await tx.product.updateMany({ where: { isHero: true, NOT: { id } }, data: { isHero: false } });
+    return tx.product.update({ where: { id }, data });
+  });
 const remove = (id) => prisma.product.delete({ where: { id } });
 
 const int = (v) => (v === '' || v == null ? null : Math.max(0, Math.round(Number(v))) || 0);
@@ -56,6 +65,8 @@ function pick(b) {
       .filter((c) => c.uz || c.ru || c.en);
   }
   if (b.inStock != null) d.inStock = Boolean(b.inStock);
+  if (b.isRecommended != null) d.isRecommended = Boolean(b.isRecommended);
+  if (b.isHero != null) d.isHero = Boolean(b.isHero);
   for (const k of ['salePriceRetail', 'salePriceWholesale']) if (k in b) d[k] = int(b[k]) || null;
   if (b.discountPercent != null) d.discountPercent = Math.min(90, Math.max(0, Math.round(Number(b.discountPercent) || 0)));
   if ('stock' in b) d.stock = b.stock === '' || b.stock == null ? null : Math.max(0, Math.round(Number(b.stock) || 0));

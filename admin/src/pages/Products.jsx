@@ -12,7 +12,7 @@ const EMPTY = {
   categoryId: '', priceRetail: '', priceWholesale: '', packSize: 6,
   salePriceRetail: '', salePriceWholesale: '', stock: '',
   colors: [], sizes: [], images: [], video: null, composition: [],
-  inStock: true, seasonTag: '', sortOrder: 0,
+  inStock: true, isRecommended: false, isHero: false, seasonTag: '', sortOrder: 0,
 };
 
 /** Ikki tugma: «Mavjud» | «Tugagan». Kerakli holatni bir bosishda tanlanadi. */
@@ -203,6 +203,17 @@ function ProductForm({ initial, categories, onClose, onSaved }) {
         ))}
         <button className="btn" onClick={() => set({ composition: [...p.composition, { uz: '', ru: '', en: '' }] })}>＋ Qator qo'shish</button>
       </fieldset>
+
+      {/* Bosh sahifa: tavsiya va asosiy rasm (Saqlash bosilganda kuchga kiradi) */}
+      <div className="home-flags">
+        <button type="button" className={`btn ${p.isRecommended ? 'flag-on' : ''}`} onClick={() => set({ isRecommended: !p.isRecommended })}>
+          {p.isRecommended ? 'Tavsiyadan olib tashlash' : "Tavsiyaga qo'shish"}
+        </button>
+        <span className="small muted">Bosh sahifa uchun. «Saqlash» bosilganda kuchga kiradi</span>
+        <button type="button" className={`btn ${p.isHero ? 'flag-on' : ''}`} onClick={() => set({ isHero: !p.isHero })}>
+          {p.isHero ? 'Asosiydan olib tashlash' : 'Asosiy rasm qilib belgilash'}
+        </button>
+      </div>
     </Modal>
   );
 }
@@ -283,6 +294,7 @@ export default function Products() {
                 <td>
                   <b>{p.nameUz}</b>
                   <div className="muted small">ID {p.id} · {p.nameRu}</div>
+                  {(p.isRecommended || p.isHero) && <div className="small" style={{ color: 'var(--st-NEW)' }}>{[p.isRecommended && 'Tavsiyada', p.isHero && 'Asosiy rasm'].filter(Boolean).join(' · ')}</div>}
                 </td>
                 <td>{p.category?.nameUz}</td>
                 <td className="nowrap">

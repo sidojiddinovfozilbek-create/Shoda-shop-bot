@@ -101,6 +101,10 @@ model Product {
   salePriceWholesale Int?
   /// Ombordagi soni (bo'sh — kuzatilmaydi). 5 tadan kam bo'lsa: «Oxirgi N ta qoldi»
   stock             Int?
+  /// Bosh sahifadagi «Sizga tavsiya» ro'yxatida
+  isRecommended     Boolean   @default(false)
+  /// Bosh sahifadagi katta (asosiy) rasm — faqat bitta mahsulotda bo'ladi
+  isHero            Boolean   @default(false)
   seasonTag         String?
   sortOrder         Int       @default(0)
   createdAt         DateTime  @default(now())

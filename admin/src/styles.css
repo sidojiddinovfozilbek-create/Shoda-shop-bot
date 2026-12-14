@@ -772,3 +772,18 @@ tr.dragging td {
   opacity: 0.45;
   background: #fffbea;
 }
+
+/* Mahsulot oynasi: bosh sahifa belgilari */
+.home-flags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn.flag-on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}

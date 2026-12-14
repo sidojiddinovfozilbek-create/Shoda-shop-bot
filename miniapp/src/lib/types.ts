@@ -87,6 +87,8 @@ export interface Product {
   salePriceWholesale: number | null;
   /** Ombordagi soni (null — kuzatilmaydi) */
   stock: number | null;
+  isRecommended: boolean;
+  isHero: boolean;
   seasonTag: string | null;
   createdAt: string;
 }

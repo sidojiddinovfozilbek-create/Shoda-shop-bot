@@ -16,7 +16,8 @@ export default function HomePage() {
   const themePreview = (THEMES.find((x) => x.code === theme) || THEMES[0]).preview;
   const user = useAppStore((s) => s.user);
   const products = useAppStore((s) => s.products);
-    const latest = products.filter((p) => p.inStock).slice(0, 4);
+    // «Sizga tavsiya» — Admin Panelda «Tavsiyaga qo'shish» bosilgan mahsulotlar
+  const latest = products.filter((p) => p.inStock && p.isRecommended);
 
   return (
     <>
