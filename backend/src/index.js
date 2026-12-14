@@ -14,6 +14,15 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1); // Render/Vercel proksi ortida haqiqiy IP
 app.use(cors({ origin: [/^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/] }));
 app.use(express.json({ limit: '1mb' }));
+// Video va bo'lakli (Range) javoblarni Vercel o'zida saqlamasin: aks holda boshqa so'rovga
+// noto'g'ri bo'lakni qaytaradi va video qotib qoladi. Brauzer keshi (Cache-Control) qoladi.
+app.use('/uploads', (req, res, next) => {
+  if (req.headers.range || /\.(mp4|mov|webm)$/i.test(req.path)) {
+    res.set('Vercel-CDN-Cache-Control', 'no-store');
+    res.set('CDN-Cache-Control', 'no-store');
+  }
+  next();
+});
 // Rasmlar: avval diskdan (katalog rasmlari), keyin bazadan (Admin Panelda yuklanganlar)
 app.use('/uploads', express.static(config.uploadsDir, { maxAge: '7d' }));
 app.get('/uploads/admin/:name', Upload.serve);
