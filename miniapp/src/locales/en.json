@@ -169,5 +169,9 @@
   "unavailable.short": "Unavailable",
   "unavailable.contact": "Contact the admin",
   "unavailable.remove": "Remove from cart",
-  "profile.instagram": "Our Instagram"
+  "profile.instagram": "Our Instagram",
+  "product.favorite": "Add to favourites",
+  "product.lastLeft": "Only {n} left",
+  "catalog.search": "Search by product name",
+  "catalog.notFound": "Nothing found"
 }

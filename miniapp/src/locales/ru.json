@@ -169,5 +169,9 @@
   "unavailable.short": "Нет в наличии",
   "unavailable.contact": "Связаться с администратором",
   "unavailable.remove": "Убрать из корзины",
-  "profile.instagram": "Наш Instagram"
+  "profile.instagram": "Наш Instagram",
+  "product.favorite": "В избранное",
+  "product.lastLeft": "Осталось {n} шт.",
+  "catalog.search": "Поиск по названию товара",
+  "catalog.notFound": "Ничего не найдено"
 }

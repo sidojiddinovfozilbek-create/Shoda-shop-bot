@@ -6,12 +6,14 @@ import { useAppStore } from '@/store/appStore';
 import PageHeader from '@/components/layout/PageHeader';
 import CategoryChips from '@/components/features/CategoryChips';
 import ProductCard from '@/components/features/ProductCard';
+import { searchProducts } from '@/lib/search';
 
 export default function CatalogPage() {
   const { t } = useI18n();
   const products = useAppStore((s) => s.products);
   const categories = useAppStore((s) => s.categories);
   const [cat, setCat] = useState<number | null>(null);
+  const [query, setQuery] = useState('');
 
   // Katalog ochilganda eng so'nggi ro'yxat (tugaganlar ko'rinmaydi)
   useEffect(() => {
@@ -38,19 +40,47 @@ export default function CatalogPage() {
     return [...mixed, ...rest];
   }, [products, categories, cat]);
 
+  // Qidiruv (tanlangan kategoriya ichida)
+  const seasonText = (tag: string) => (t(`season.${tag}`) === `season.${tag}` ? tag : t(`season.${tag}`));
+  const shown = useMemo(
+    () => (query.trim() ? searchProducts(list, query, categories, seasonText) : list),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [list, query, categories],
+  );
+
   return (
     <div className="page">
       <PageHeader title={t('catalog.title')} />
+      <div className="search-box">
+        <svg className="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          inputMode="search"
+          enterKeyHint="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t('catalog.search')}
+          aria-label={t('catalog.search')}
+        />
+        {query && (
+          <button className="search-clear" onClick={() => setQuery('')} aria-label={t('common.close')}>
+            ✕
+          </button>
+        )}
+      </div>
       <CategoryChips value={cat} onChange={setCat} />
-      {list.length ? (
+      {shown.length ? (
         <div className="grid">
-          {list.map((p) => (
+          {shown.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       ) : (
         <div className="empty">
-          <p className="muted">{t('catalog.empty')}</p>
+          <p className="muted">{query.trim() ? t('catalog.notFound') : t('catalog.empty')}</p>
         </div>
       )}
     </div>

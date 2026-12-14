@@ -20,6 +20,9 @@ const int = (v) => (v === '' || v == null ? null : Math.max(0, Math.round(Number
 const str = (v) => (v == null ? '' : String(v).trim());
 const strList = (v) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
 
+/** Chegirmali narx (100 so'mgacha yaxlitlanadi). Mini App'da ham xuddi shu formula */
+const discounted = (price, pct) => (pct > 0 ? Math.round((price * (100 - pct)) / 100 / 100) * 100 : price);
+
 /** Admin formasidan kelgan ma'lumotni tekshirib, bazaga mos qiladi */
 function pick(b) {
   const d = {};
@@ -46,6 +49,8 @@ function pick(b) {
       .filter((c) => c.uz || c.ru || c.en);
   }
   if (b.inStock != null) d.inStock = Boolean(b.inStock);
+  if (b.discountPercent != null) d.discountPercent = Math.min(90, Math.max(0, Math.round(Number(b.discountPercent) || 0)));
+  if ('stock' in b) d.stock = b.stock === '' || b.stock == null ? null : Math.max(0, Math.round(Number(b.stock) || 0));
   if ('seasonTag' in b) d.seasonTag = str(b.seasonTag) || null;
   if (b.sortOrder != null) d.sortOrder = Number(b.sortOrder) || 0;
   return d;
@@ -71,4 +76,4 @@ async function autoTranslate(d) {
   return d;
 }
 
-module.exports = { listPublic, listAll, findById, findMany, create, update, remove, pick, autoTranslate };
+module.exports = { discounted, listPublic, listAll, findById, findMany, create, update, remove, pick, autoTranslate };

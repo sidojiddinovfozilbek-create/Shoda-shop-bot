@@ -169,5 +169,9 @@
   "unavailable.short": "Hozircha mavjud emas",
   "unavailable.contact": "Admin bilan bog'lanish",
   "unavailable.remove": "Savatchadan olib tashlash",
-  "profile.instagram": "Instagram sahifamiz"
+  "profile.instagram": "Instagram sahifamiz",
+  "product.favorite": "Sevimlilarga qo'shish",
+  "product.lastLeft": "Oxirgi {n} ta qoldi",
+  "catalog.search": "Mahsulot nomi bilan qidirish",
+  "catalog.notFound": "Hech narsa topilmadi"
 }

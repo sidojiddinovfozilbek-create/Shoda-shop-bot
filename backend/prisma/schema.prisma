@@ -93,6 +93,10 @@ model Product {
   qualityRu         String    @default("")
   qualityEn         String    @default("")
   inStock           Boolean   @default(true)
+  /// Chegirma foizi (0 — chegirma yo'q). Narx serverda shu bo'yicha hisoblanadi
+  discountPercent   Int       @default(0)
+  /// Ombordagi soni (bo'sh — kuzatilmaydi). 5 tadan kam bo'lsa: «Oxirgi N ta qoldi»
+  stock             Int?
   seasonTag         String?
   sortOrder         Int       @default(0)
   createdAt         DateTime  @default(now())

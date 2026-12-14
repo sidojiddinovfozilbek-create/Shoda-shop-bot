@@ -80,6 +80,10 @@ export interface Product {
   qualityRu: string;
   qualityEn: string;
   inStock: boolean;
+  /** Chegirma foizi (0 — yo'q) */
+  discountPercent: number;
+  /** Ombordagi soni (null — kuzatilmaydi) */
+  stock: number | null;
   seasonTag: string | null;
   createdAt: string;
 }

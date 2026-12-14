@@ -42,23 +42,23 @@ export function formatNumber(n: number): string {
 }
 
 /** Rejimga mos narx: dona -> 1 dona narxi; optom -> 1 dona narxi va pachka narxi */
+/** Chegirmali narx (100 so'mgacha yaxlitlanadi) — serverdagi formula bilan bir xil */
+export function discounted(price: number, pct: number) {
+  return pct > 0 ? Math.round((price * (100 - pct)) / 100 / 100) * 100 : price;
+}
+
+/** Rejimga mos narx (chegirma bilan): dona -> 1 dona narxi; optom -> 1 dona narxi va pachka narxi */
 export function priceFor(p: Product, mode: Mode) {
-  if (mode === 'optom') {
-    const pack = Math.max(1, p.packSize || 1);
-    return {
-      unit: p.priceWholesale,
-      old: p.oldPriceWholesale && p.oldPriceWholesale > p.priceWholesale ? p.oldPriceWholesale : null,
-      pack,
-      packPrice: p.priceWholesale * pack,
-      lineUnit: p.priceWholesale * pack, // savatdagi 1 birlik (pachka)
-    };
-  }
+  const pct = p.discountPercent || 0;
+  const base = mode === 'optom' ? p.priceWholesale : p.priceRetail;
+  const unit = discounted(base, pct);
+  const pack = mode === 'optom' ? Math.max(1, p.packSize || 1) : 1;
   return {
-    unit: p.priceRetail,
-    old: p.oldPriceRetail && p.oldPriceRetail > p.priceRetail ? p.oldPriceRetail : null,
-    pack: 1,
-    packPrice: p.priceRetail,
-    lineUnit: p.priceRetail,
+    unit,
+    old: pct > 0 ? base : null,
+    pack,
+    packPrice: unit * pack,
+    lineUnit: unit * pack, // savatdagi 1 birlik (dona yoki pachka)
   };
 }
 

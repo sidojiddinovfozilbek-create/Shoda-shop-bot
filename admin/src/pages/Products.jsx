@@ -10,7 +10,7 @@ const EMPTY = {
   countryUz: '', countryRu: '', countryEn: '',
   qualityUz: '', qualityRu: '', qualityEn: '',
   categoryId: '', priceRetail: '', priceWholesale: '', packSize: 6,
-  oldPriceRetail: '', oldPriceWholesale: '',
+  discountPercent: 0, stock: '',
   colors: [], sizes: [], images: [], video: null, composition: [],
   inStock: true, seasonTag: '', sortOrder: 0,
 };
@@ -70,6 +70,11 @@ function ProductForm({ initial, categories, onClose, onSaved }) {
   };
 
   const wholesalePack = Number(p.priceWholesale || 0) * Number(p.packSize || 1);
+  // Chegirmali narx (serverdagi formula bilan bir xil)
+  const disc = (price) => {
+    const pct = Math.min(90, Math.max(0, Number(p.discountPercent) || 0));
+    return pct > 0 ? Math.round((Number(price || 0) * (100 - pct)) / 100 / 100) * 100 : Number(price || 0);
+  };
 
   return (
     <Modal
@@ -109,8 +114,20 @@ function ProductForm({ initial, categories, onClose, onSaved }) {
             <input type="number" min="1" {...f('packSize')} />
             <span className="hint">Pachka narxi: {money(wholesalePack)}</span>
           </label>
-          <label>Eski dona narxi (chizilgan, ixtiyoriy)<input type="number" min="0" {...f('oldPriceRetail')} /></label>
-          <label>Eski optom narxi (ixtiyoriy)<input type="number" min="0" {...f('oldPriceWholesale')} /></label>
+          <label>
+            Chegirma, % (ixtiyoriy)
+            <input type="number" min="0" max="90" {...f('discountPercent')} placeholder="0" />
+            <span className="hint">
+              {Number(p.discountPercent) > 0
+                ? `Dona: ${money(disc(p.priceRetail))}, optom: ${money(disc(p.priceWholesale))} — mahsulot rasmida «−${Number(p.discountPercent)}%» chiqadi`
+                : 'Bo\'sh yoki 0 — chegirma yo\'q'}
+            </span>
+          </label>
+          <label>
+            Mahsulot soni (ixtiyoriy)
+            <input type="number" min="0" {...f('stock')} placeholder="kuzatilmaydi" />
+            <span className="hint">5 tadan kam bo'lsa, Mini App'da «Oxirgi N ta qoldi» chiqadi</span>
+          </label>
           <label>
             Mavsum belgisi (ixtiyoriy)
             <input list="season-tags" {...f('seasonTag')} placeholder="qish, yoz, yangi-yil" />
@@ -263,13 +280,15 @@ export default function Products() {
                 <td>{p.category?.nameUz}</td>
                 <td className="nowrap">
                   {money(p.priceRetail)}
-                  {p.oldPriceRetail ? <div className="muted small strike">{money(p.oldPriceRetail)}</div> : null}
+                  {p.discountPercent > 0 ? <div className="small" style={{ color: 'var(--accent)' }}>−{p.discountPercent}% chegirma</div> : null}
                 </td>
                 <td className="nowrap">
                   {money(p.priceWholesale)}
-                  {p.oldPriceWholesale ? <div className="muted small strike">{money(p.oldPriceWholesale)}</div> : null}
                 </td>
-                <td className="nowrap">{p.packSize} dona<div className="muted small">{money(p.priceWholesale * p.packSize)}</div></td>
+                <td className="nowrap">
+                  {p.packSize} dona<div className="muted small">{money(p.priceWholesale * p.packSize)}</div>
+                  {p.stock != null && <div className="small" style={p.stock < 5 ? { color: 'var(--accent)' } : undefined}>Soni: {p.stock} ta</div>}
+                </td>
                 <td>
                   <div className="dots">
                     {p.colors.map((c, i) => (

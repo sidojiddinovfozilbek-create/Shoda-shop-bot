@@ -44,7 +44,7 @@ async function priceItems(rawItems, mode) {
     }
 
     const packSize = mode === 'optom' ? Math.max(1, p.packSize) : 1;
-    const unitPrice = mode === 'optom' ? p.priceWholesale : p.priceRetail;
+    const unitPrice = Product.discounted(mode === 'optom' ? p.priceWholesale : p.priceRetail, p.discountPercent);
     const lineTotal = unitPrice * packSize * qty;
     const image = (color && color.images && color.images[0]) || p.images[0] || null;
     return {
