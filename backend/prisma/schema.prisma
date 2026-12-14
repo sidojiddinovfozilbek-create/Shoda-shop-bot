@@ -95,6 +95,10 @@ model Product {
   inStock           Boolean   @default(true)
   /// Chegirma foizi (0 — chegirma yo'q). Narx serverda shu bo'yicha hisoblanadi
   discountPercent   Int       @default(0)
+  /// Chegirma narxi (dona). Asosiy narxdan kam bo'lsa — shu narxda sotiladi, foiz avtomatik
+  salePriceRetail   Int?
+  /// Chegirma narxi (optom, 1 dona)
+  salePriceWholesale Int?
   /// Ombordagi soni (bo'sh — kuzatilmaydi). 5 tadan kam bo'lsa: «Oxirgi N ta qoldi»
   stock             Int?
   seasonTag         String?
@@ -157,6 +161,8 @@ model Order {
   shopName     String?
   comment      String?
   orderBump    Boolean        @default(false)
+  /// Ombordan ayirilganmi (qabul qilinganda true, bekor qilinganda qaytariladi)
+  stockApplied Boolean        @default(false)
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
 

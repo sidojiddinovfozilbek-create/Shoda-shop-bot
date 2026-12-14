@@ -23,6 +23,13 @@ const strList = (v) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
 /** Chegirmali narx (100 so'mgacha yaxlitlanadi). Mini App'da ham xuddi shu formula */
 const discounted = (price, pct) => (pct > 0 ? Math.round((price * (100 - pct)) / 100 / 100) * 100 : price);
 
+/** Sotuv narxi (1 dona): chegirma narxi asosiy narxdan kam bo'lsa — o'sha */
+function effectivePrice(p, mode) {
+  const base = mode === 'optom' ? p.priceWholesale : p.priceRetail;
+  const sale = mode === 'optom' ? p.salePriceWholesale : p.salePriceRetail;
+  return sale && sale > 0 && sale < base ? sale : base;
+}
+
 /** Admin formasidan kelgan ma'lumotni tekshirib, bazaga mos qiladi */
 function pick(b) {
   const d = {};
@@ -49,6 +56,7 @@ function pick(b) {
       .filter((c) => c.uz || c.ru || c.en);
   }
   if (b.inStock != null) d.inStock = Boolean(b.inStock);
+  for (const k of ['salePriceRetail', 'salePriceWholesale']) if (k in b) d[k] = int(b[k]) || null;
   if (b.discountPercent != null) d.discountPercent = Math.min(90, Math.max(0, Math.round(Number(b.discountPercent) || 0)));
   if ('stock' in b) d.stock = b.stock === '' || b.stock == null ? null : Math.max(0, Math.round(Number(b.stock) || 0));
   if ('seasonTag' in b) d.seasonTag = str(b.seasonTag) || null;
@@ -76,4 +84,4 @@ async function autoTranslate(d) {
   return d;
 }
 
-module.exports = { discounted, listPublic, listAll, findById, findMany, create, update, remove, pick, autoTranslate };
+module.exports = { effectivePrice, discounted, listPublic, listAll, findById, findMany, create, update, remove, pick, autoTranslate };

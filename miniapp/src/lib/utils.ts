@@ -41,21 +41,17 @@ export function formatNumber(n: number): string {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 }
 
-/** Rejimga mos narx: dona -> 1 dona narxi; optom -> 1 dona narxi va pachka narxi */
-/** Chegirmali narx (100 so'mgacha yaxlitlanadi) — serverdagi formula bilan bir xil */
-export function discounted(price: number, pct: number) {
-  return pct > 0 ? Math.round((price * (100 - pct)) / 100 / 100) * 100 : price;
-}
-
-/** Rejimga mos narx (chegirma bilan): dona -> 1 dona narxi; optom -> 1 dona narxi va pachka narxi */
+/** Rejimga mos narx: chegirma narxi bo'lsa — o'sha (serverdagi bilan bir xil), foiz avtomatik */
 export function priceFor(p: Product, mode: Mode) {
-  const pct = p.discountPercent || 0;
   const base = mode === 'optom' ? p.priceWholesale : p.priceRetail;
-  const unit = discounted(base, pct);
+  const sale = mode === 'optom' ? p.salePriceWholesale : p.salePriceRetail;
+  const onSale = !!sale && sale > 0 && sale < base;
+  const unit = onSale ? (sale as number) : base;
   const pack = mode === 'optom' ? Math.max(1, p.packSize || 1) : 1;
   return {
     unit,
-    old: pct > 0 ? base : null,
+    old: onSale ? base : null,
+    percent: onSale ? Math.round(((base - unit) / base) * 100) : 0,
     pack,
     packPrice: unit * pack,
     lineUnit: unit * pack, // savatdagi 1 birlik (dona yoki pachka)

@@ -44,7 +44,7 @@ async function priceItems(rawItems, mode) {
     }
 
     const packSize = mode === 'optom' ? Math.max(1, p.packSize) : 1;
-    const unitPrice = Product.discounted(mode === 'optom' ? p.priceWholesale : p.priceRetail, p.discountPercent);
+    const unitPrice = Product.effectivePrice(p, mode);
     const lineTotal = unitPrice * packSize * qty;
     const image = (color && color.images && color.images[0]) || p.images[0] || null;
     return {
@@ -165,10 +165,40 @@ function listAdmin({ status, mode, q, take } = {}) {
 
 async function setStatus(id, status) {
   if (!STATUSES.includes(status)) throw new OrderError('BAD_STATUS');
-  return prisma.order.update({
-    where: { id }, data: { status },
-    include: { user: { select: { telegramId: true, language: true } } },
+  return prisma.$transaction(async (tx) => {
+    const current = await tx.order.findUnique({ where: { id } });
+    if (!current) throw new OrderError('NOT_FOUND', 404);
+    // Ombor: qabul qilinganda (yoki yo'lda/yetkazildi) — kamayadi, bekor qilinsa — qaytadi. Ikki marta hisoblanmaydi.
+    const deduct = ['ACCEPTED', 'SHIPPING', 'DELIVERED'].includes(status) && !current.stockApplied;
+    const restore = status === 'CANCELLED' && current.stockApplied;
+    if (deduct || restore) await applyStock(tx, current.items, deduct ? -1 : 1);
+    return tx.order.update({
+      where: { id },
+      data: { status, ...(deduct ? { stockApplied: true } : {}), ...(restore ? { stockApplied: false } : {}) },
+      include: { user: { select: { telegramId: true, language: true } } },
+    });
   });
+}
+
+/**
+ * Mahsulot sonini o'zgartiradi (sign: -1 kamaytirish, +1 qaytarish).
+ * Soni kiritilmagan (null) mahsulotlarga tegmaydi. 0 bo'lsa — «Tugagan», qaytib ko'paysa — «Mavjud».
+ */
+async function applyStock(tx, items, sign) {
+  const pieces = new Map();
+  for (const it of Array.isArray(items) ? items : []) {
+    const n = Number(it.qty || 0) * Math.max(1, Number(it.packSize || 1));
+    pieces.set(it.productId, (pieces.get(it.productId) || 0) + n);
+  }
+  for (const [productId, n] of pieces) {
+    const p = await tx.product.findUnique({ where: { id: productId }, select: { stock: true } });
+    if (!p || p.stock == null) continue;
+    const stock = Math.max(0, p.stock + sign * n);
+    await tx.product.update({
+      where: { id: productId },
+      data: { stock, ...(stock === 0 ? { inStock: false } : sign > 0 ? { inStock: true } : {}) },
+    });
+  }
 }
 
 async function counts() {

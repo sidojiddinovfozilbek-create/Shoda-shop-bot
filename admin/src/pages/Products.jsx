@@ -10,7 +10,7 @@ const EMPTY = {
   countryUz: '', countryRu: '', countryEn: '',
   qualityUz: '', qualityRu: '', qualityEn: '',
   categoryId: '', priceRetail: '', priceWholesale: '', packSize: 6,
-  discountPercent: 0, stock: '',
+  salePriceRetail: '', salePriceWholesale: '', stock: '',
   colors: [], sizes: [], images: [], video: null, composition: [],
   inStock: true, seasonTag: '', sortOrder: 0,
 };
@@ -70,10 +70,16 @@ function ProductForm({ initial, categories, onClose, onSaved }) {
   };
 
   const wholesalePack = Number(p.priceWholesale || 0) * Number(p.packSize || 1);
-  // Chegirmali narx (serverdagi formula bilan bir xil)
-  const disc = (price) => {
-    const pct = Math.min(90, Math.max(0, Number(p.discountPercent) || 0));
-    return pct > 0 ? Math.round((Number(price || 0) * (100 - pct)) / 100 / 100) * 100 : Number(price || 0);
+  // Chegirma foizi asosiy va chegirma narxidan avtomatik hisoblanadi
+  const pctOf = (base, sale) => {
+    const b = Number(base) || 0;
+    const v = Number(sale) || 0;
+    return b > 0 && v > 0 && v < b ? Math.round(((b - v) / b) * 100) : 0;
+  };
+  const saleHint = (base, sale) => {
+    if (!Number(sale)) return "Bo'sh — chegirma yo'q";
+    const pct = pctOf(base, sale);
+    return pct ? `Chegirma: −${pct}% (Mini App'da rasm ustida chiqadi)` : "Asosiy narxdan kam bo'lishi kerak";
   };
 
   return (
@@ -115,13 +121,14 @@ function ProductForm({ initial, categories, onClose, onSaved }) {
             <span className="hint">Pachka narxi: {money(wholesalePack)}</span>
           </label>
           <label>
-            Chegirma, % (ixtiyoriy)
-            <input type="number" min="0" max="90" {...f('discountPercent')} placeholder="0" />
-            <span className="hint">
-              {Number(p.discountPercent) > 0
-                ? `Dona: ${money(disc(p.priceRetail))}, optom: ${money(disc(p.priceWholesale))} — mahsulot rasmida «−${Number(p.discountPercent)}%» chiqadi`
-                : 'Bo\'sh yoki 0 — chegirma yo\'q'}
-            </span>
+            Chegirma narxi, dona (ixtiyoriy)
+            <input type="number" min="0" {...f('salePriceRetail')} placeholder="chegirma yo'q" />
+            <span className="hint" style={pctOf(p.priceRetail, p.salePriceRetail) ? { color: 'var(--accent)' } : undefined}>{saleHint(p.priceRetail, p.salePriceRetail)}</span>
+          </label>
+          <label>
+            Chegirma narxi, optom 1 dona (ixtiyoriy)
+            <input type="number" min="0" {...f('salePriceWholesale')} placeholder="chegirma yo'q" />
+            <span className="hint" style={pctOf(p.priceWholesale, p.salePriceWholesale) ? { color: 'var(--accent)' } : undefined}>{saleHint(p.priceWholesale, p.salePriceWholesale)}</span>
           </label>
           <label>
             Mahsulot soni (ixtiyoriy)
@@ -280,7 +287,7 @@ export default function Products() {
                 <td>{p.category?.nameUz}</td>
                 <td className="nowrap">
                   {money(p.priceRetail)}
-                  {p.discountPercent > 0 ? <div className="small" style={{ color: 'var(--accent)' }}>−{p.discountPercent}% chegirma</div> : null}
+                  {p.salePriceRetail && p.salePriceRetail < p.priceRetail ? <div className="small" style={{ color: 'var(--accent)' }}>Chegirma: {money(p.salePriceRetail)}</div> : null}
                 </td>
                 <td className="nowrap">
                   {money(p.priceWholesale)}

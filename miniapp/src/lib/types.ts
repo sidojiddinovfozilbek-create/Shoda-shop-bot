@@ -82,6 +82,9 @@ export interface Product {
   inStock: boolean;
   /** Chegirma foizi (0 — yo'q) */
   discountPercent: number;
+  /** Chegirma narxi (1 dona), asosiy narxdan kam bo'lsa amal qiladi */
+  salePriceRetail: number | null;
+  salePriceWholesale: number | null;
   /** Ombordagi soni (null — kuzatilmaydi) */
   stock: number | null;
   seasonTag: string | null;

@@ -56,8 +56,8 @@ export default function ProductCard({ product: p }: { product: Product }) {
         {img ? <img src={img} alt={loc(p, 'name', lang)} loading="lazy" /> : null}
         {!p.inStock ? (
           <span className="tag">{t('product.outOfStock')}</span>
-        ) : p.discountPercent > 0 ? (
-          <span className="card-discount">−{p.discountPercent}%</span>
+        ) : pr.percent > 0 ? (
+          <span className="card-discount">−{pr.percent}%</span>
         ) : null}
         <button className={`card-fav ${fav ? 'on' : ''}`} onClick={onFav} aria-label={t('product.favorite')} aria-pressed={fav}>
           <HeartIcon filled={fav} />
