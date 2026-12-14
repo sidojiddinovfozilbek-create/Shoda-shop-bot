@@ -57,7 +57,8 @@ telefon (`contact`), buyurtma qabul qilinganda va holat o'zgarganda mijozga xaba
 - Hikoyalar: gradientli doirachalar (mavzu ranglarida), har biri alohida; `Story.media` — bitta hikoyada bir nechta
   video/rasm, tepada faqat shu hikoyaning chiziqlari; tugasa keyingi hikoyaga o'tadi.
 - Katalog: kategoriya chiplari, «Hammasi» — kategoriyalar navbatma-navbat; **qidiruv** (`lib/search.ts`: 3 til, nom/tavsif/
-  rang/kategoriya, sinonimlar, mos kelish bo'yicha tartib); tugagan mahsulot ko'rinmaydi; katalog 60 s da yangilanadi.
+  rang/kategoriya, sinonimlar, mos kelish bo'yicha tartib); tugagan mahsulot ko'rinmaydi; Admin'dagi har o'zgarish ochiq ilovada ~5 s da ko'rinadi
+  (`/api/catalog/version` — `utils/catalogVersion.js`, Admin yozganda oshadi; Mini App har 5 s so'raydi).
 - Karta: yurakcha (sevimlilar, `store/favoritesStore.ts`, telefonda saqlanadi), chegirma belgisi «−N%», «Oxirgi N ta qoldi»
   (soni < 5), «+» narx yonida, mavsum yozuvi nom tagida. Sevimlilarim sahifasi (`/sevimlilar`, Profildan).
 - Mahsulot oynasi (bottom sheet): galereya, rang→rasm, o'lcham, miqdor (dona/pachka), tarkib, ishlab chiqarilgan
