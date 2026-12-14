@@ -90,6 +90,8 @@ export interface Story {
   titleRu: string;
   titleEn: string;
   video: string | null;
+  /** Hikoya ichidagi videolar/rasmlar (har biriga bitta chiziq) */
+  media: string[];
   cover: string | null;
   isNew: boolean;
   productId: number | null;

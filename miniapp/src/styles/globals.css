@@ -289,7 +289,7 @@ a {
   height: 72px;
   border-radius: 50%;
   padding: 3px;
-  background: var(--ring);
+  background: var(--ring-gradient, var(--ring));
 }
 
 .story-ring.seen {

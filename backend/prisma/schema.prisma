@@ -118,7 +118,10 @@ model Story {
   titleUz   String
   titleRu   String
   titleEn   String
+  /// Eski maydon: birinchi video (media[0] bilan bir xil saqlanadi)
   video     String?
+  /// Hikoya ichidagi videolar/rasmlar ketma-ketligi (har biriga tepada bitta chiziq)
+  media     String[] @default([])
   cover     String?
   isNew     Boolean  @default(false)
   productId Int?

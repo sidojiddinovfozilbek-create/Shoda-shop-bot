@@ -9,35 +9,65 @@ import { useAppStore } from '@/store/appStore';
 import type { Story } from '@/lib/types';
 
 const IMAGE_DURATION = 5000;
+const isVideo = (src: string) => /\.(mp4|mov|webm)(\?|$)/i.test(src);
 
-/** To'liq ekranli hikoya: bosish — keyingisi, pastga tortish — yopish */
+/** Hikoya ichidagi videolar/rasmlar ro'yxati (eski yozuvlar uchun — bitta video yoki muqova) */
+export function storyMedia(s: Story): string[] {
+  if (s.media?.length) return s.media;
+  if (s.video) return [s.video];
+  return s.cover ? [s.cover] : [];
+}
+
+/**
+ * To'liq ekranli hikoya (Telegram'dagidek).
+ * Har bir hikoya alohida: tepadagi chiziqlar — faqat shu hikoyaning videolari/rasmlari.
+ * Hikoya tugasa, keyingi hikoyaga o'tadi. Chap/o'ng bosish — oldingi/keyingi, pastga tortish — yopish.
+ */
 export default function StoryViewer({ stories, start, onClose, onSeen }: { stories: Story[]; start: number; onClose: () => void; onSeen: (id: number) => void }) {
-  const [index, setIndex] = useState(start);
+  const [storyIndex, setStoryIndex] = useState(start);
+  const [itemIndex, setItemIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [muted, setMuted] = useState(false);
   const [dragY, setDragY] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const touch = useRef<{ y: number; x: number; t: number } | null>(null);
+  const touch = useRef<{ y: number; x: number } | null>(null);
   const router = useRouter();
   const { t, lang } = useI18n();
   const products = useAppStore((s) => s.products);
   const openProduct = useAppStore((s) => s.openProduct);
-  const story = stories[index];
+
+  const story = stories[storyIndex];
+  const items = story ? storyMedia(story) : [];
+  const src = items[itemIndex] || null;
+  const video = !!src && isVideo(src);
 
   const next = useCallback(() => {
     setProgress(0);
-    setIndex((i) => {
-      if (i + 1 >= stories.length) {
-        onClose();
-        return i;
-      }
-      return i + 1;
-    });
-  }, [stories.length, onClose]);
+    if (itemIndex + 1 < items.length) {
+      setItemIndex(itemIndex + 1);
+      return;
+    }
+    if (storyIndex + 1 < stories.length) {
+      setStoryIndex(storyIndex + 1);
+      setItemIndex(0);
+      return;
+    }
+    onClose();
+  }, [itemIndex, items.length, storyIndex, stories.length, onClose]);
 
   const prev = () => {
     setProgress(0);
-    setIndex((i) => Math.max(0, i - 1));
+    if (itemIndex > 0) {
+      setItemIndex(itemIndex - 1);
+      return;
+    }
+    if (storyIndex > 0) {
+      setStoryIndex(storyIndex - 1);
+      setItemIndex(0);
+      return;
+    }
+    // Birinchi hikoyaning boshida — shu videoni qaytadan boshlaymiz
+    if (videoRef.current) videoRef.current.currentTime = 0;
   };
 
   useEffect(() => {
@@ -53,9 +83,9 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
     };
   }, []);
 
-  // Video yo'q bo'lsa — 5 soniyalik taymer
+  // Rasm yoki bo'sh hikoya — 5 soniyalik taymer
   useEffect(() => {
-    if (!story || story.video) return;
+    if (!story || video) return undefined;
     const started = Date.now();
     const timer = setInterval(() => {
       const p = (Date.now() - started) / IMAGE_DURATION;
@@ -65,12 +95,12 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
       } else setProgress(p);
     }, 50);
     return () => clearInterval(timer);
-  }, [story, next]);
+  }, [story, video, src, next]);
 
   // Video avtomatik boshlansin (ovoz bilan, bo'lmasa ovozsiz)
   useEffect(() => {
     const v = videoRef.current;
-    if (!v || !story?.video) return;
+    if (!v || !video) return;
     v.currentTime = 0;
     v.muted = muted;
     v.play().catch(() => {
@@ -79,12 +109,12 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
       v.play().catch(() => {});
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [story]);
+  }, [src]);
 
   if (!story) return null;
 
   const onTouchStart = (e: React.TouchEvent) => {
-    touch.current = { y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now() };
+    touch.current = { y: e.touches[0].clientY, x: e.touches[0].clientX };
   };
   const onTouchMove = (e: React.TouchEvent) => {
     if (!touch.current) return;
@@ -106,6 +136,8 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
     else router.push('/katalog');
   };
 
+  const bars = Math.max(1, items.length);
+
   return (
     <div
       className="story-viewer"
@@ -114,12 +146,12 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
-      {story.video ? (
+      {video ? (
         <video
-          key={story.id}
+          key={`${story.id}-${itemIndex}`}
           ref={videoRef}
-          src={story.video}
-          poster={story.cover || undefined}
+          src={src!}
+          poster={itemIndex === 0 ? story.cover || undefined : undefined}
           playsInline
           autoPlay
           muted={muted}
@@ -130,13 +162,16 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
           onEnded={next}
         />
       ) : (
-        <div className="story-empty">{story.cover ? <img src={story.cover} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : t('stories.noVideo')}</div>
+        <div className="story-empty" key={`${story.id}-${itemIndex}`}>
+          {src ? <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : t('stories.noVideo')}
+        </div>
       )}
 
+      {/* Faqat shu hikoyaning chiziqlari */}
       <div className="story-progress">
-        {stories.map((s, i) => (
-          <span key={s.id}>
-            <i style={{ width: i < index ? '100%' : i === index ? `${Math.min(100, progress * 100)}%` : 0 }} />
+        {Array.from({ length: bars }, (_, i) => (
+          <span key={`${story.id}-${i}`}>
+            <i style={{ width: i < itemIndex ? '100%' : i === itemIndex ? `${Math.min(100, progress * 100)}%` : 0 }} />
           </span>
         ))}
       </div>
@@ -149,7 +184,7 @@ export default function StoryViewer({ stories, start, onClose, onSeen }: { stori
       <button className="story-tap left" onClick={prev} aria-label="prev" />
       <button className="story-tap right" onClick={next} aria-label="next" />
 
-      {story.video && (
+      {video && (
         <button
           className="story-sound"
           onClick={() => {

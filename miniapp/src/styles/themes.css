@@ -19,6 +19,8 @@
   --accent: #c62828; /* eski/yangi narx uchun yagona qizil */
   --success: #2e7d32;
   --ring: #111111;
+  /* Hikoya doirachasi (ko'rilmagan): Telegram'dagidek gradient, qora-oq ohangda */
+  --ring-gradient: linear-gradient(45deg, #111111 0%, #4a4441 40%, #a39a94 75%, #d9cfc8 100%);
   --ring-seen: #cfc8c3;
   --overlay: rgba(17, 17, 17, 0.45);
   --shadow: 0 6px 24px rgba(17, 17, 17, 0.08);
@@ -39,6 +41,8 @@
   --accent: #c62828;
   --success: #2e7d32;
   --ring: #d98ba0;
+  /* Hikoya doirachasi (ko'rilmagan): pushti ohangdagi gradient */
+  --ring-gradient: linear-gradient(45deg, #b54a6a 0%, #d98ba0 45%, #f0b3c4 75%, #fbe0e8 100%);
   --ring-seen: #ecd3db;
   --overlay: rgba(43, 43, 43, 0.4);
   --shadow: 0 6px 24px rgba(217, 139, 160, 0.16);

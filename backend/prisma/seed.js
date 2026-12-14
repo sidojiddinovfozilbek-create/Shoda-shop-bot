@@ -251,7 +251,7 @@ async function main() {
     { titleUz: 'Pijamalar', titleRu: 'Пижамы', titleEn: 'Pajamas', video: file('shoda11Y', '56031_v0.mp4'), cover: file('shoda11Y', '56015_p0.jpg') },
     { titleUz: 'Parfyumlar', titleRu: 'Парфюмерия', titleEn: 'Perfumes', video: file('shoda_shop_uz_parfume', '518_v0.mp4'), cover: file('shoda_shop_uz_parfume', '528_p0.jpg') },
   ];
-  for (const [i, s] of stories.entries()) await prisma.story.create({ data: { ...s, sortOrder: i } });
+  for (const [i, s] of stories.entries()) await prisma.story.create({ data: { ...s, media: s.video ? [s.video] : [], sortOrder: i } });
   console.log(`Hikoyalar: ${stories.length}`);
 }
 

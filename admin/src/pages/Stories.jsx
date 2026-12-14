@@ -4,7 +4,7 @@ import Modal from '../components/Modal.jsx';
 import MediaInput from '../components/MediaInput.jsx';
 import TriField from '../components/TriField.jsx';
 
-const EMPTY = { titleUz: '', titleRu: '', titleEn: '', video: null, cover: null, isNew: false, productId: null, sortOrder: 0 };
+const EMPTY = { titleUz: '', titleRu: '', titleEn: '', media: [], cover: null, isNew: false, productId: null, sortOrder: 0 };
 
 export default function Stories() {
   const [list, setList] = useState([]);
@@ -54,7 +54,7 @@ export default function Stories() {
             <tr>
               <th>Muqova</th>
               <th>Sarlavha</th>
-              <th>Video</th>
+              <th>Videolar</th>
               <th>Mahsulot</th>
               <th>«Yangi»</th>
               <th>Tartib</th>
@@ -69,12 +69,12 @@ export default function Stories() {
                   <b>{s.titleUz}</b>
                   <div className="muted small">{s.titleRu} · {s.titleEn}</div>
                 </td>
-                <td>{s.video ? 'bor' : <span className="muted">yo'q</span>}</td>
+                <td>{s.media?.length ? `${s.media.length} ta` : <span className="muted">yo'q</span>}</td>
                 <td className="small">{s.productId ? productName(s.productId) || `ID ${s.productId}` : <span className="muted">—</span>}</td>
                 <td>{s.isNew ? 'Ha' : ''}</td>
                 <td>{s.sortOrder}</td>
                 <td className="nowrap">
-                  <button className="btn" onClick={() => { setError(''); setEdit({ ...s }); }}>Tahrirlash</button> <button className="btn danger" onClick={() => remove(s)}>O'chirish</button>
+                  <button className="btn" onClick={() => { setError(''); setEdit({ ...s, media: s.media?.length ? s.media : s.video ? [s.video] : [] }); }}>Tahrirlash</button> <button className="btn danger" onClick={() => remove(s)}>O'chirish</button>
                 </td>
               </tr>
             ))}
@@ -106,8 +106,8 @@ export default function Stories() {
           />
           <div className="grid2">
             <div className="field">
-              Video (mp4)
-              <MediaInput value={edit.video} onChange={(v) => setEdit({ ...edit, video: v })} accept="video/*" label="Video" />
+              Videolar yoki rasmlar (bir nechta bo'lishi mumkin; birinchisidan boshlab ketma-ket ko'rsatiladi)
+              <MediaInput multiple value={edit.media || []} onChange={(v) => setEdit((x) => ({ ...x, media: v }))} accept="video/*,image/*" label="Video / rasm" />
             </div>
             <div className="field">
               Muqova rasmi (doira ichida ko'rinadi)
