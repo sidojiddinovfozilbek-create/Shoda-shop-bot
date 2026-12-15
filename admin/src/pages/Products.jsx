@@ -308,8 +308,12 @@ export default function Products() {
                   {money(p.priceWholesale)}
                 </td>
                 <td className="nowrap">
-                  {p.packSize} dona<div className="muted small">{money(p.priceWholesale * p.packSize)}</div>
-                  {p.stock != null && <div className="small" style={p.stock < 5 ? { color: 'var(--accent)' } : undefined}>Soni: {p.stock} ta</div>}
+                  Pachkada {p.packSize} dona<div className="muted small">{money(p.priceWholesale * p.packSize)}</div>
+                  {p.stock != null ? (
+                    <div className="small" style={p.stock < 5 ? { color: 'var(--accent)' } : undefined}><b>Soni: {p.stock} ta</b></div>
+                  ) : (
+                    <div className="muted small">Soni: kiritilmagan</div>
+                  )}
                 </td>
                 <td>
                   <div className="dots">
