@@ -106,10 +106,13 @@ export default function Orders() {
                   <td className="nowrap"><a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`} onClick={(e) => e.stopPropagation()}>{o.phone}</a></td>
                   <td className="small">
                     {o.items.map((it, i) => (
-                      <div key={i}>
+                      <div key={i} className="order-line">
+                        {it.image ? <img src={it.image} alt="" className="order-thumb" /> : <span className="order-thumb" />}
+                        <span>
                         {it.name.uz}
                         {it.color ? `, ${it.color.uz}` : ''}
                         {it.size ? `, ${it.size}` : ''} — {it.unit === 'pack' ? `${it.qty} pachka (${it.qty * it.packSize} dona)` : `${it.qty} dona`}
+                        </span>
                       </div>
                     ))}
                   </td>
