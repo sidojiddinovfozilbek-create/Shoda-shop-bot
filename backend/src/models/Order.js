@@ -130,8 +130,10 @@ async function createForUser(user, body) {
   };
 
   return prisma.$transaction(async (tx) => {
+    // Ombor: buyurtma berilishi bilan mahsulot soni kamayadi (yetmasa — buyurtma qabul qilinmaydi)
+    await reserveStock(tx, items);
     const order = await tx.order.create({
-      data: { userId: user.id, items, total, mode, ...orderFields, orderBump },
+      data: { userId: user.id, items, total, mode, ...orderFields, orderBump, stockApplied: true },
     });
     await tx.user.update({
       where: { id: user.id },
@@ -168,8 +170,9 @@ async function setStatus(id, status) {
   return prisma.$transaction(async (tx) => {
     const current = await tx.order.findUnique({ where: { id } });
     if (!current) throw new OrderError('NOT_FOUND', 404);
-    // Ombor: qabul qilinganda (yoki yo'lda/yetkazildi) — kamayadi, bekor qilinsa — qaytadi. Ikki marta hisoblanmaydi.
-    const deduct = ['ACCEPTED', 'SHIPPING', 'DELIVERED'].includes(status) && !current.stockApplied;
+    // Ombor: buyurtma berilganda kamaygan bo'ladi; bekor qilinsa — qaytadi, bekordan qayta tiklansa — yana kamayadi.
+    // Ikki marta hisoblanmaydi (stockApplied).
+    const deduct = status !== 'CANCELLED' && !current.stockApplied;
     const restore = status === 'CANCELLED' && current.stockApplied;
     if (deduct || restore) await applyStock(tx, current.items, deduct ? -1 : 1);
     return tx.order.update({
@@ -180,17 +183,39 @@ async function setStatus(id, status) {
   });
 }
 
-/**
- * Mahsulot sonini o'zgartiradi (sign: -1 kamaytirish, +1 qaytarish).
- * Soni kiritilmagan (null) mahsulotlarga tegmaydi. 0 bo'lsa — «Tugagan», qaytib ko'paysa — «Mavjud».
- */
-async function applyStock(tx, items, sign) {
+/** Har mahsulot bo'yicha jami dona soni (optomda pachka × pachkadagi dona) */
+function piecesByProduct(items) {
   const pieces = new Map();
   for (const it of Array.isArray(items) ? items : []) {
     const n = Number(it.qty || 0) * Math.max(1, Number(it.packSize || 1));
     pieces.set(it.productId, (pieces.get(it.productId) || 0) + n);
   }
-  for (const [productId, n] of pieces) {
+  return pieces;
+}
+
+/**
+ * Yangi buyurtma uchun mahsulot sonini kamaytiradi. Soni kiritilmagan (null) mahsulotlarga tegmaydi.
+ * Yetarli bo'lmasa — OUT_OF_STOCK (bir vaqtda ikki buyurtma bo'lsa ham manfiyga tushmaydi). 0 da — «Tugagan».
+ */
+async function reserveStock(tx, items) {
+  for (const [productId, n] of piecesByProduct(items)) {
+    const p = await tx.product.findUnique({ where: { id: productId }, select: { stock: true } });
+    if (!p || p.stock == null) continue;
+    const { count } = await tx.product.updateMany({
+      where: { id: productId, stock: { gte: n } },
+      data: { stock: { decrement: n } },
+    });
+    if (!count) throw new OrderError('OUT_OF_STOCK');
+    await tx.product.updateMany({ where: { id: productId, stock: { lte: 0 } }, data: { inStock: false } });
+  }
+}
+
+/**
+ * Mahsulot sonini o'zgartiradi (sign: -1 kamaytirish, +1 qaytarish).
+ * Soni kiritilmagan (null) mahsulotlarga tegmaydi. 0 bo'lsa — «Tugagan», qaytib ko'paysa — «Mavjud».
+ */
+async function applyStock(tx, items, sign) {
+  for (const [productId, n] of piecesByProduct(items)) {
     const p = await tx.product.findUnique({ where: { id: productId }, select: { stock: true } });
     if (!p || p.stock == null) continue;
     const stock = Math.max(0, p.stock + sign * n);

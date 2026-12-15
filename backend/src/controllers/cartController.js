@@ -7,6 +7,7 @@ const Story = require('../models/Story');
 const Order = require('../models/Order');
 const bot = require('./botController');
 const logger = require('../utils/logger');
+const catalogVersion = require('../utils/catalogVersion');
 const bts = require('../config/bts');
 
 const btsCache = bts.publicData();
@@ -62,6 +63,7 @@ exports.quote = async (req, res) => {
 
 exports.createOrder = async (req, res) => {
   const order = await Order.createForUser(req.user, req.body || {});
+  catalogVersion.bump(); // mahsulot soni o'zgardi — ochiq ilovalar katalogni yangilasin
   logger.info(`Yangi buyurtma #${order.id} — ${order.total} so'm (${order.mode})`);
   bot.notifyOrderCreated(order, req.user).catch(() => {});
   res.status(201).json(order);

@@ -79,7 +79,8 @@ takrorlanmaydigan tartib raqami), Hikoyalar (bir nechta video/rasm, mahsulot bir
 saqlashda server ham bo'sh joylarni tarjima qiladi.
 
 **Server:** narxlar va chegirma serverda hisoblanadi; `initData` imzosi tekshiriladi (katalog so'rovlari bazaga yozmaydi);
-ombor: buyurtma Qabul/Yo'lda/Yetkazildi bo'lganda kamayadi, Bekor qilinsa qaytadi (`stockApplied`), 0 da «Tugagan»;
+ombor: Mini App'da buyurtma berilishi bilan kamayadi (yetmasa — qabul qilinmaydi), Bekor qilinsa qaytadi (`stockApplied`),
+0 da «Tugagan», Admin sonini ko'paytirsa — o'zi «Mavjud»; Admin «Mahsulotlar» ro'yxati 15 s da yangilanadi;
 Admin'da yuklangan fayllar **bazada** (`Upload` jadvali, Range bilan) — Render diski doimiy emas;
 video javoblarida `CDN-Cache-Control: no-store` (Vercel bo'lakli javoblarni keshlab videoni buzardi).
 

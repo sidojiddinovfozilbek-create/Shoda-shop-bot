@@ -235,6 +235,9 @@ export default function Products() {
       .catch((e) => setError(errorText(e)));
   useEffect(() => {
     load();
+    // Mini App'da buyurtma berilsa, mahsulot soni shu yerda ham o'zi yangilanib tursin
+    const t = setInterval(load, 15000);
+    return () => clearInterval(t);
   }, []);
 
   const shown = useMemo(

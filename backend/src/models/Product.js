@@ -16,11 +16,18 @@ const findMany = (ids) => prisma.product.findMany({ where: { id: { in: ids } } }
 const create = (data) =>
   prisma.$transaction(async (tx) => {
     if (data.isHero) await tx.product.updateMany({ where: { isHero: true }, data: { isHero: false } });
+    if (data.stock === 0) data.inStock = false;
     return tx.product.create({ data });
   });
 const update = (id, data) =>
   prisma.$transaction(async (tx) => {
     if (data.isHero) await tx.product.updateMany({ where: { isHero: true, NOT: { id } }, data: { isHero: false } });
+    // Ombor: soni 0 bo'lsa — «Tugagan»; Admin sonini ko'paytirsa — o'zi «Mavjud»ga qaytadi
+    if (data.stock != null) {
+      const old = await tx.product.findUnique({ where: { id }, select: { stock: true } });
+      if (data.stock === 0) data.inStock = false;
+      else if (old && (old.stock == null || data.stock > old.stock)) data.inStock = true;
+    }
     return tx.product.update({ where: { id }, data });
   });
 const remove = (id) => prisma.product.delete({ where: { id } });
