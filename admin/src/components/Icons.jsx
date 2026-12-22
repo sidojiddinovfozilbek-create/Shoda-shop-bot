@@ -33,6 +33,22 @@ export const CategoriesIcon = () => (
   </svg>
 );
 
+/** Parolni ko'rsatish / yashirish */
+export const EyeIcon = () => (
+  <svg {...base} width={22} height={22}>
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+
+export const EyeOffIcon = () => (
+  <svg {...base} width={22} height={22}>
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    <path d="M4 4l16 16" />
+  </svg>
+);
+
 export const StoriesIcon = () => (
   <svg {...base}>
     <circle cx="12" cy="12" r="9" />

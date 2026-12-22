@@ -4,7 +4,7 @@ import Orders from './pages/Orders.jsx';
 import Products from './pages/Products.jsx';
 import Categories from './pages/Categories.jsx';
 import Stories from './pages/Stories.jsx';
-import { CategoriesIcon, OrdersIcon, ProductsIcon, StoriesIcon } from './components/Icons.jsx';
+import { CategoriesIcon, EyeIcon, EyeOffIcon, OrdersIcon, ProductsIcon, StoriesIcon } from './components/Icons.jsx';
 
 const TABS = [
   { id: 'orders', label: 'Buyurtmalar', Icon: OrdersIcon, Comp: Orders },
@@ -15,6 +15,7 @@ const TABS = [
 
 function Login({ onLogin }) {
   const [password, setPassword] = useState('');
+  const [visible, setVisible] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
@@ -36,7 +37,27 @@ function Login({ onLogin }) {
       <form className="login-card" onSubmit={submit}>
         <img src="/logo.jpg" alt="Shoda Shop" />
         <h1>Admin panel</h1>
-        <input type="password" placeholder="Parol" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
+        <div className="password-field">
+          <input
+            type={visible ? 'text' : 'password'}
+            placeholder="Parol"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            autoFocus
+          />
+          <button
+            type="button"
+            aria-label={visible ? 'Parolni yashirish' : "Parolni ko'rsatish"}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => setVisible((v) => !v)}
+          >
+            {visible ? <EyeOffIcon /> : <EyeIcon />}
+          </button>
+        </div>
         {error && <div className="error">{error}</div>}
         <button className="btn primary" disabled={busy || !password}>Kirish</button>
       </form>
