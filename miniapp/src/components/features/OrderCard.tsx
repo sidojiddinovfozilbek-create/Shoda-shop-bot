@@ -33,7 +33,7 @@ export default function OrderCard({ order: o, onPay }: { order: Order; onPay: ()
       const size = it.size && p.sizes.includes(it.size) ? it.size : null;
       if (p.sizes.length && !size) continue;
       const colorIndex = it.colorIndex != null && p.colors[it.colorIndex] ? it.colorIndex : p.colors.length ? 0 : null;
-      useCartStore.getState().add({ productId: p.id, colorIndex, size, qty: it.qty, name: { uz: p.nameUz, ru: p.nameRu, en: p.nameEn }, image: p.images[0] || null });
+      useCartStore.getState().add({ productId: p.id, colorIndex, size, qty: it.qty, unit: mode === 'optom' ? it.unit : undefined, name: { uz: p.nameUz, ru: p.nameRu, en: p.nameEn }, image: p.images[0] || null });
       added++;
     }
     tg.haptic(added ? 'success' : 'error');

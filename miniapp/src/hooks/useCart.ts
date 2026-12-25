@@ -27,7 +27,7 @@ export function useCart() {
     return items.map((i) => {
       const p = byId.get(i.productId) || null;
       if (!p) return { ...i, product: null, name: i.name || null, image: i.image || null, unitPrice: 0, lineUnit: 0, pack: 1, lineTotal: 0, available: false };
-      const pr = priceFor(p, mode);
+      const pr = priceFor(p, mode, i.unit);
       const colorIndex = i.colorIndex != null && p.colors[i.colorIndex] ? i.colorIndex : null;
       return {
         ...i,

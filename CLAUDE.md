@@ -63,7 +63,8 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
   (`/api/catalog/version` — `utils/catalogVersion.js`, Admin yozganda oshadi; Mini App har 5 s so'raydi).
 - Karta: yurakcha (sevimlilar, `store/favoritesStore.ts`, telefonda saqlanadi), chegirma belgisi «−N%», «Oxirgi N ta qoldi»
   (soni < 5), «+» narx yonida, mavsum yozuvi nom tagida. Sevimlilarim sahifasi (`/sevimlilar`, Profildan).
-- Mahsulot oynasi (bottom sheet): galereya, rang→rasm, o'lcham, miqdor (dona/pachka), tarkib, ishlab chiqarilgan
+- Mahsulot oynasi (bottom sheet): galereya, rang→rasm, o'lcham, miqdor, optomda **«Pachka / Donalab»** tanlovi
+  (`CartItem.unit`, ikkalasida ham optom narxi; pachkasi 1 dona bo'lsa tanlov chiqmaydi), tarkib, ishlab chiqarilgan
   davlati va sifati (bo'sh bo'lsa ko'rinmaydi).
 - Savatcha/buyurtma, yetkazish turlari: **dona** — pochta (BTS, EMU, UNEX) yoki Yandex (faqat Toshkent shahri);
   **optom** — pochta, do'kondan olib ketish yoki shofyor (ismi, telefoni, mashinasi, joyi + arava puli).
@@ -119,6 +120,7 @@ manbalari fayl boshida yozilgan. EMU va UNEX narxi ko'rsatilmaydi (pochta hisobl
   Optom narxi = dona narxi va pachka = 6 — **vaqtinchalik**; pinuarlar narxi namuna (30 000 / 25 000).
 
 ## Qolgan ishlar
+- [ ] Optomda eng kam umumiy dona soni (donachi optom narxida bitta olib ketmasin) — foydalanuvchi mijoz bilan gaplashib aytadi; hozir cheklov yo'q.
 - [ ] Admin → Sozlamalar'da to'lov kartasi va arava puli kiritilganini tekshirish (kartasiz mijozga «menejerga yozing» chiqadi).
 - [ ] **Alfa Trade Center** koordinatalari (foydalanuvchidan Google Maps havolasi) → `miniapp/src/lib/locations.ts`.
 - [ ] Abu Sahiy belgisini aniq joyga qo'yish (hozir umumiy koordinata).

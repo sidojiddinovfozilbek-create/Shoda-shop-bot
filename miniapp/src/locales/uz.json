@@ -227,5 +227,10 @@
   "err.DRIVER_REQUIRED": "Shofyor ma'lumotlarini to'ldiring",
   "err.RECEIPT_NOT_ALLOWED": "Bu buyurtma uchun chek allaqachon yuborilgan",
   "err.NO_FILES": "Rasm tanlang (JPG yoki PNG)",
-  "err.FILE_TOO_BIG": "Rasm hajmi juda katta"
+  "err.FILE_TOO_BIG": "Rasm hajmi juda katta",
+  "product.howToBuy": "Qanday olasiz?",
+  "product.byPack": "Pachka",
+  "product.byPackHint": "ichida {n} dona",
+  "product.byPiece": "Donalab",
+  "product.byPieceHint": "1 donadan"
 }

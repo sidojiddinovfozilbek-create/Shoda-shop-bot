@@ -147,7 +147,7 @@ export default function CheckoutForm({
     setError(null);
     try {
       const order = await api.post<Order>('/orders', {
-        items: lines.filter((l) => l.available).map((l) => ({ productId: l.productId, colorIndex: l.colorIndex, size: l.size, qty: l.qty })),
+        items: lines.filter((l) => l.available).map((l) => ({ productId: l.productId, colorIndex: l.colorIndex, size: l.size, qty: l.qty, unit: l.unit })),
         customerName: form.customerName,
         phone: form.phone,
         region: isPost && form.regionKey ? uzDict[`region.${form.regionKey}`] : '',

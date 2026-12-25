@@ -31,6 +31,7 @@ export default function ProductSheet() {
   const [colorIndex, setColorIndex] = useState<number | null>(null);
   const [size, setSize] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
+  const [byPiece, setByPiece] = useState(false);
   const [slide, setSlide] = useState(0);
   const [sizeError, setSizeError] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
@@ -40,13 +41,20 @@ export default function ProductSheet() {
     setColorIndex(p.colors.length ? 0 : null);
     setSize(p.sizes.length === 1 ? p.sizes[0] : null);
     setQty(1);
+    setByPiece(false);
     setSlide(0);
     setSizeError(false);
     galleryRef.current?.scrollTo({ left: 0 });
-  }, [id, p]);
+    // Faqat boshqa mahsulot ochilganda: katalog yangilansa, mijozning tanlovi o'zgarib qolmasin
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, p?.id]);
 
   if (!p) return null;
-  const pr = priceFor(p, mode);
+  const packPr = priceFor(p, mode);
+  // Optomda pachka yoki donalab; pachkasi 1 dona bo'lsa, tanlovning ma'nosi yo'q
+  const canChoose = mode === 'optom' && packPr.pack > 1;
+  const unit = mode !== 'optom' ? undefined : byPiece || !canChoose ? 'piece' : 'pack';
+  const pr = priceFor(p, mode, unit);
   const images = imagesFor(p, colorIndex);
   const media = [...images.map((src) => ({ type: 'img' as const, src })), ...(p.video ? [{ type: 'video' as const, src: p.video }] : [])];
   const total = pr.lineUnit * qty;
@@ -65,7 +73,7 @@ export default function ProductSheet() {
       tg.haptic('error');
       return;
     }
-    add({ productId: p.id, colorIndex, size, qty, name: { uz: p.nameUz, ru: p.nameRu, en: p.nameEn }, image: images[0] || null });
+    add({ productId: p.id, colorIndex, size, qty, unit, name: { uz: p.nameUz, ru: p.nameRu, en: p.nameEn }, image: images[0] || null });
     tg.haptic('success');
     showToast(t('product.added'));
     close();
@@ -111,7 +119,7 @@ export default function ProductSheet() {
       <div className="p-price">
         <Price value={pr.unit} old={pr.old} suffix={mode === 'optom' ? t('product.perPiece') : undefined} />
       </div>
-      {mode === 'optom' && <div className="card-pack" style={{ marginTop: 4 }}>{t('product.packInfo', { n: pr.pack, price: money(pr.packPrice) })}</div>}
+      {canChoose && <div className="card-pack" style={{ marginTop: 4 }}>{t('product.packInfo', { n: packPr.pack, price: money(packPr.packPrice) })}</div>}
 
       {p.colors.length > 0 && (
         <>
@@ -157,9 +165,36 @@ export default function ProductSheet() {
         </>
       )}
 
+      {canChoose && (
+        <>
+          <div className="opt-label">
+            <span>{t('product.howToBuy')}</span>
+          </div>
+          <div className="unit-opts">
+            {[false, true].map((piece) => (
+              <button
+                key={String(piece)}
+                type="button"
+                className={byPiece === piece ? 'active' : ''}
+                aria-pressed={byPiece === piece}
+                onClick={() => {
+                  if (byPiece === piece) return;
+                  tg.haptic('select');
+                  setByPiece(piece);
+                  setQty(1);
+                }}
+              >
+                {t(piece ? 'product.byPiece' : 'product.byPack')}
+                <small>{piece ? t('product.byPieceHint') : t('product.byPackHint', { n: packPr.pack })}</small>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
       <div className="opt-label">
-        <span>{mode === 'optom' ? t('product.qtyPacks') : t('product.qtyPieces')}</span>
-        {mode === 'optom' && <b>{t('cart.pieces', { n: qty * pr.pack })}</b>}
+        <span>{unit === 'pack' ? t('product.qtyPacks') : t('product.qtyPieces')}</span>
+        {unit === 'pack' && <b>{t('cart.pieces', { n: qty * pr.pack })}</b>}
       </div>
       <Stepper value={qty} onChange={setQty} />
 

@@ -25,7 +25,7 @@ export const useCartStore = create<CartState>()(
       items: [],
       add: (i) =>
         set((s) => {
-          const key = cartKey(i.productId, i.colorIndex, i.size);
+          const key = cartKey(i.productId, i.colorIndex, i.size, i.unit);
           const found = s.items.find((x) => x.key === key);
           if (found) {
             return { items: s.items.map((x) => (x.key === key ? { ...x, qty: Math.min(999, x.qty + i.qty) } : x)) };

@@ -178,6 +178,8 @@ export interface CartItem {
   colorIndex: number | null;
   size: string | null;
   qty: number;
+  /** Faqat optomda: 'piece' — donalab, bo'sh yoki 'pack' — pachkalab */
+  unit?: 'piece' | 'pack';
   /** Mahsulot katalogdan yo'qolsa ham nomi va rasmi ko'rinib turishi uchun */
   name?: LocalizedText;
   image?: string | null;

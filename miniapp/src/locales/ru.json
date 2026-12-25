@@ -227,5 +227,10 @@
   "err.DRIVER_REQUIRED": "Заполните данные водителя",
   "err.RECEIPT_NOT_ALLOWED": "Чек для этого заказа уже отправлен",
   "err.NO_FILES": "Выберите фото (JPG или PNG)",
-  "err.FILE_TOO_BIG": "Файл слишком большой"
+  "err.FILE_TOO_BIG": "Файл слишком большой",
+  "product.howToBuy": "Как купить?",
+  "product.byPack": "Упаковкой",
+  "product.byPackHint": "внутри {n} шт.",
+  "product.byPiece": "Поштучно",
+  "product.byPieceHint": "от 1 шт."
 }

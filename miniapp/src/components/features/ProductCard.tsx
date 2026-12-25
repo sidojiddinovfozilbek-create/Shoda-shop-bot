@@ -34,12 +34,12 @@ export default function ProductCard({ product: p }: { product: Product }) {
   const quickAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!p.inStock) return;
-    // Bitta variant: to'g'ridan-to'g'ri savatga; bir nechta: mahsulot oynasi
-    if (variantCount(p) > 1) {
+    // Bitta variant: to'g'ridan-to'g'ri savatga; bir nechta (yoki optomda pachka/donalab tanlovi): mahsulot oynasi
+    if (variantCount(p) > 1 || pr.pack > 1) {
       openProduct(p.id);
       return;
     }
-    add({ productId: p.id, colorIndex: p.colors.length ? 0 : null, size: p.sizes[0] ?? null, qty: 1, name: { uz: p.nameUz, ru: p.nameRu, en: p.nameEn }, image: img || null });
+    add({ productId: p.id, colorIndex: p.colors.length ? 0 : null, size: p.sizes[0] ?? null, qty: 1, unit: mode === 'optom' ? 'piece' : undefined, name: { uz: p.nameUz, ru: p.nameRu, en: p.nameEn }, image: img || null });
     tg.haptic('success');
     showToast(t('product.added'));
   };

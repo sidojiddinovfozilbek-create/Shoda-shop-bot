@@ -147,7 +147,7 @@ export default function CartPage() {
                 {t('cart.unitPrice', { price: money(l.unitPrice) })}
                 {mode === 'optom' ? ` ${t('product.perPiece')}` : ''}
               </div>
-              {mode === 'optom' && <div className="cart-line-meta">{t('cart.packs', { packs: l.qty, pieces: l.qty * l.pack })}</div>}
+              {mode === 'optom' && <div className="cart-line-meta">{l.unit === 'piece' ? t('cart.pieces', { n: l.qty }) : t('cart.packs', { packs: l.qty, pieces: l.qty * l.pack })}</div>}
               <div className="cart-line-bottom">
                 <Stepper small value={l.qty} onChange={(v) => setQty(l.key, v)} />
                 <span className="cart-line-total">{money(l.lineTotal)}</span>

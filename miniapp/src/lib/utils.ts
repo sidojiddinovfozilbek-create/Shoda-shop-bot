@@ -42,12 +42,12 @@ export function formatNumber(n: number): string {
 }
 
 /** Rejimga mos narx: chegirma narxi bo'lsa — o'sha (serverdagi bilan bir xil), foiz avtomatik */
-export function priceFor(p: Product, mode: Mode) {
+export function priceFor(p: Product, mode: Mode, unitType?: 'piece' | 'pack') {
   const base = mode === 'optom' ? p.priceWholesale : p.priceRetail;
   const sale = mode === 'optom' ? p.salePriceWholesale : p.salePriceRetail;
   const onSale = !!sale && sale > 0 && sale < base;
   const unit = onSale ? (sale as number) : base;
-  const pack = mode === 'optom' ? Math.max(1, p.packSize || 1) : 1;
+  const pack = mode === 'optom' && unitType !== 'piece' ? Math.max(1, p.packSize || 1) : 1;
   return {
     unit,
     old: onSale ? base : null,
@@ -76,8 +76,8 @@ export function initials(first?: string | null, last?: string | null) {
   return `${(first || '').charAt(0)}${(last || '').charAt(0)}`.toUpperCase();
 }
 
-export function cartKey(productId: number, colorIndex: number | null, size: string | null) {
-  return `${productId}:${colorIndex ?? ''}:${size ?? ''}`;
+export function cartKey(productId: number, colorIndex: number | null, size: string | null, unit?: 'piece' | 'pack') {
+  return `${productId}:${colorIndex ?? ''}:${size ?? ''}${unit === 'piece' ? ':piece' : ''}`;
 }
 
 export function formatDate(iso: string, lang: Lang) {
