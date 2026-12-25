@@ -18,6 +18,7 @@ enum Theme {
   blush
 }
 
+/// Ishlatiladi: ACCEPTED, SHIPPING, CANCELLED. NEW va DELIVERED — eski, endi qo'yilmaydi
 enum OrderStatus {
   NEW
   ACCEPTED
@@ -29,6 +30,22 @@ enum OrderStatus {
 enum DeliveryMethod {
   BTS
   PICKUP
+  EMU
+  UNEX
+  /// Faqat dona, Toshkent shahri ichida
+  YANDEX
+  /// Faqat optom: mijozning o'z shofyori
+  DRIVER
+}
+
+enum PaymentStatus {
+  /// Naqd (olganda to'laydi)
+  CASH
+  /// Karta: to'lov kutilmoqda
+  WAITING
+  /// Karta: chek keldi, admin tekshiradi
+  REVIEW
+  PAID
 }
 
 model User {
@@ -149,19 +166,29 @@ model Order {
   items        Json
   total        Int
   mode         Mode
-  status       OrderStatus    @default(NEW)
+  status       OrderStatus    @default(ACCEPTED)
   customerName String
   phone        String
   region       String
   city         String
   address      String
   delivery     DeliveryMethod
-  /// BTS bo'lsa: BRANCH (filialdan olib ketish) yoki HOME (uygacha)
+  /// Pochta (BTS, EMU, UNEX) bo'lsa: BRANCH (filialdan olib ketish) yoki HOME (uygacha)
   btsMode      String?
-  /// Tanlangan BTS filiali: "#7006 CHIROQCHI — manzil"
+  /// Tanlangan pochta filiali: "#7006 CHIROQCHI — manzil"
   btsBranch    String?
-  /// Taxminiy BTS narxi (so'm), mahsulotlar jamiga kirmaydi
+  /// Taxminiy BTS narxi (so'm). Mijoz uni pochtaning o'ziga to'laydi, jamiga kirmaydi
   deliveryFee  Int            @default(0)
+  /// Shofyor: { name, phone, car, place }
+  driver       Json?
+  /// Arava puli (faqat shofyorda), jami to'lovga qo'shiladi
+  cartFee      Int            @default(0)
+  /// null — to'lov tizimi qo'shilishidan oldingi buyurtma
+  paymentStatus PaymentStatus?
+  receiptAt    DateTime?
+  receipt      Receipt?
+  /// Statistikaga kirgan vaqti: karta — tasdiqlanganda, naqd — jo'natilganda; bekor qilinsa null
+  countedAt    DateTime?
   shopName     String?
   comment      String?
   orderBump    Boolean        @default(false)
@@ -171,5 +198,28 @@ model Order {
   updatedAt    DateTime       @updatedAt
 
   @@index([status])
+  @@index([countedAt])
   @@index([userId])
+}
+
+/// To'lov cheki rasmi (ochiq havolasi yo'q, faqat Admin Panelda ko'rinadi)
+model Receipt {
+  orderId   Int      @id
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+model PaymentCard {
+  id        Int      @id @default(autoincrement())
+  number    String
+  holder    String
+  createdAt DateTime @default(now())
+}
+
+/// Sozlamalar: cartFee — arava puli (so'm)
+model Setting {
+  key   String @id
+  value Json
 }

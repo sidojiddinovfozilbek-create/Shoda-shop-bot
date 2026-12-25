@@ -4,13 +4,17 @@ import Orders from './pages/Orders.jsx';
 import Products from './pages/Products.jsx';
 import Categories from './pages/Categories.jsx';
 import Stories from './pages/Stories.jsx';
-import { CategoriesIcon, EyeIcon, EyeOffIcon, OrdersIcon, ProductsIcon, StoriesIcon } from './components/Icons.jsx';
+import Stats from './pages/Stats.jsx';
+import Settings from './pages/Settings.jsx';
+import { CategoriesIcon, EyeIcon, EyeOffIcon, OrdersIcon, ProductsIcon, SettingsIcon, StatsIcon, StoriesIcon } from './components/Icons.jsx';
 
 const TABS = [
   { id: 'orders', label: 'Buyurtmalar', Icon: OrdersIcon, Comp: Orders },
   { id: 'products', label: 'Mahsulotlar', Icon: ProductsIcon, Comp: Products },
   { id: 'categories', label: 'Kategoriyalar', Icon: CategoriesIcon, Comp: Categories },
   { id: 'stories', label: 'Hikoyalar', Icon: StoriesIcon, Comp: Stories },
+  { id: 'stats', label: 'Statistika', Icon: StatsIcon, Comp: Stats },
+  { id: 'settings', label: 'Sozlamalar', Icon: SettingsIcon, Comp: Settings },
 ];
 
 function Login({ onLogin }) {

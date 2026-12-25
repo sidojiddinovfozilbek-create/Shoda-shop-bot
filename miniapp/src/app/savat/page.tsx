@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { useCart } from '@/hooks/useCart';
 import { tg } from '@/hooks/useTelegram';
@@ -11,17 +12,19 @@ import { loc } from '@/lib/utils';
 import PageHeader from '@/components/layout/PageHeader';
 import Stepper from '@/components/ui/Stepper';
 import CheckoutForm from '@/components/features/CheckoutForm';
+import PaymentView from '@/components/features/PaymentView';
 import UnavailableSheet from '@/components/features/UnavailableSheet';
 import { api } from '@/lib/api';
 import type { Order, Product } from '@/lib/types';
 
 export default function CartPage() {
   const { t, lang, money } = useI18n();
+  const router = useRouter();
   const { lines, total, mode } = useCart();
   const setQty = useCartStore((s) => s.setQty);
   const remove = useCartStore((s) => s.remove);
   const openProduct = useAppStore((s) => s.openProduct);
-  const [step, setStep] = useState<'cart' | 'form' | 'done'>('cart');
+  const [step, setStep] = useState<'cart' | 'form' | 'pay' | 'done'>('cart');
   const [order, setOrder] = useState<Order | null>(null);
   const [unavailableOpen, setUnavailableOpen] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -54,10 +57,13 @@ export default function CartPage() {
   };
 
   const back = useCallback(() => setStep('cart'), []);
-  useEffect(() => (step === 'form' ? tg.backButton(back) : undefined), [step, back]);
+  const toOrders = useCallback(() => router.push('/buyurtmalar'), [router]);
+  useEffect(() => (step === 'form' ? tg.backButton(back) : step === 'pay' ? tg.backButton(toOrders) : undefined), [step, back, toOrders]);
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [step]);
+
+  if (step === 'pay' && order) return <PaymentView order={order} onSent={toOrders} onLater={toOrders} />;
 
   if (step === 'done' && order) {
     return (
@@ -87,7 +93,7 @@ export default function CartPage() {
           onBack={back}
           onDone={(o) => {
             setOrder(o);
-            setStep('done');
+            setStep(o.paymentStatus === 'WAITING' ? 'pay' : 'done');
           }}
           onUnavailable={() => setUnavailableOpen(true)}
         />

@@ -3,13 +3,31 @@ export type Mode = 'dona' | 'optom';
 export type Theme = 'mono' | 'blush';
 export type OrderStatus = 'NEW' | 'ACCEPTED' | 'SHIPPING' | 'DELIVERED' | 'CANCELLED';
 
+export type Post = 'BTS' | 'EMU' | 'UNEX';
+export type Delivery = Post | 'PICKUP' | 'YANDEX' | 'DRIVER';
+export type PaymentStatus = 'CASH' | 'WAITING' | 'REVIEW' | 'PAID';
+
+export interface Driver {
+  name: string;
+  phone: string;
+  car: string;
+  place: string;
+}
+
+export interface PaymentInfo {
+  cards: { id: number; number: string; holder: string }[];
+  /** Arava puli (null — hali kiritilmagan) */
+  cartFee: number | null;
+}
+
 export interface SavedForm {
   customerName?: string;
   phone?: string;
   region?: string;
   city?: string;
   address?: string;
-  delivery?: 'BTS' | 'PICKUP';
+  delivery?: Delivery;
+  driver?: Driver | null;
   regionKey?: string;
   btsMode?: 'BRANCH' | 'HOME' | null;
   btsBranchCode?: string | null;
@@ -131,7 +149,10 @@ export interface Order {
   region: string;
   city: string;
   address: string;
-  delivery: 'BTS' | 'PICKUP';
+  delivery: Delivery;
+  driver: Driver | null;
+  cartFee: number;
+  paymentStatus: PaymentStatus | null;
   btsMode: 'BRANCH' | 'HOME' | null;
   btsBranch: string | null;
   deliveryFee: number;
@@ -160,23 +181,21 @@ export interface CartItem {
   image?: string | null;
 }
 
-export interface BtsBranch {
+export interface PostBranch {
   code: string;
   name: string;
   district: string;
   address: string;
 }
 
-export interface BtsRegion {
-  zone: number;
+export interface PostRegion {
+  /** Taxminiy narx (faqat BTS, boshqalarda 0) */
   branchFee: number;
   homeFee: number;
-  districts: string[];
-  branches: BtsBranch[];
+  branches: PostBranch[];
 }
 
-export interface BtsData {
-  tariffDate: string;
-  homeExtra: number;
-  regions: Record<string, BtsRegion>;
+export interface PostsData {
+  posts: Record<Post, Record<string, PostRegion>>;
+  districts: Record<string, string[]>;
 }

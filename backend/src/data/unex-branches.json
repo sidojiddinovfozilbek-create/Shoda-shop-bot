@@ -1,0 +1,316 @@
+{
+ "source": "https://t.me/unex_lokatsiya",
+ "fetchedAt": "2026-12-25",
+ "regions": {
+  "toshkent_sh": [
+   {
+    "code": "U01",
+    "name": "Bosh ofis",
+    "district": "Uchtepa tumani",
+    "address": "26-kvartal, 30A-uy (avtoservis yonida, Globus mall va Vatan kinoteatri oralig'i)"
+   },
+   {
+    "code": "U02",
+    "name": "Abu-Saxiy",
+    "district": "Chilonzor tumani",
+    "address": "Abu-Saxiy, Do'stlik bozori, Do'stlik avtoparking, 41.2.34-do'kon"
+   },
+   {
+    "code": "U03",
+    "name": "O'rikzor",
+    "district": "Uchtepa tumani",
+    "address": "O'rikzor bozori, kiyim-kechak qatori oxirida, 4-blok, 37-do'kon"
+   },
+   {
+    "code": "U04",
+    "name": "Yunusobod 14-kvartal",
+    "district": "Yunusobod tumani",
+    "address": "14-kvartal, tel. +998 99 127 01 95"
+   },
+   {
+    "code": "U05",
+    "name": "Yunusobod 13-kvartal",
+    "district": "Yunusobod tumani",
+    "address": "13-kvartal, tel. +998 99 127 01 90"
+   },
+   {
+    "code": "U06",
+    "name": "Sergeli 8A",
+    "district": "Sergeli tumani",
+    "address": "Sergeli 8A, tel. +998 99 127 00 41"
+   },
+   {
+    "code": "U07",
+    "name": "Parkentskiy",
+    "district": "Boshqa filiallar",
+    "address": "Parkentskiy, tel. +998 99 127 01 28"
+   },
+   {
+    "code": "U08",
+    "name": "Farxadskiy",
+    "district": "Chilonzor tumani",
+    "address": "Farxadskiy, tel. +998 99 127 01 18"
+   },
+   {
+    "code": "U09",
+    "name": "Maksim Gorkiy",
+    "district": "Boshqa filiallar",
+    "address": "Maksim Gorkiy, tel. +998 99 127 01 48"
+   }
+  ],
+  "toshkent_v": [
+   {
+    "code": "U10",
+    "name": "Bek Baraka",
+    "district": "Zangiota tumani",
+    "address": "Bek Baraka bozori, 11-qator, oshxona tomon orqa darvozadan chiqqanda o'ng tomon (Alfa Trade Centre orqasi)"
+   }
+  ],
+  "andijon": [
+   {
+    "code": "U11",
+    "name": "Andijon",
+    "district": "Andijon shahri",
+    "address": "A. Xayrarov ko'chasi, 44-uy (Buyuk ipak yo'li yonida)"
+   },
+   {
+    "code": "U12",
+    "name": "Asaka",
+    "district": "Asaka shahri",
+    "address": "Asaka konditer oldida, Xuzur kafesi chorrahasi, 42-bog'cha ro'parasida"
+   },
+   {
+    "code": "U13",
+    "name": "Qo'rg'ontepa",
+    "district": "Qo'rg'ontepa tumani",
+    "address": "Yangi hayot MFY, Mustaqillik ko'chasi, 354-uy"
+   }
+  ],
+  "fargona": [
+   {
+    "code": "U14",
+    "name": "Farg'ona",
+    "district": "Farg'ona shahri",
+    "address": "Dodxoh ko'chasi, 15-uy (viloyat SNB ro'parasida)"
+   },
+   {
+    "code": "U15",
+    "name": "Marg'ilon",
+    "district": "Marg'ilon shahri",
+    "address": "B. Marg'iloniy ko'chasi, 171-uy («Yodgorlik» fabrikasi oldida)"
+   },
+   {
+    "code": "U16",
+    "name": "Rishton",
+    "district": "Rishton tumani",
+    "address": "Farg'ona ko'chasi, 4A-uy"
+   },
+   {
+    "code": "U17",
+    "name": "Qo'qon",
+    "district": "Qo'qon shahri",
+    "address": "Hunarmandlar shaharchasi, yangi bozor yonidagi Indenim savdo majmuasi orqasida"
+   }
+  ],
+  "namangan": [
+   {
+    "code": "U18",
+    "name": "Namangan",
+    "district": "Namangan shahri",
+    "address": "Navoiy ko'chasi, 23-uy (Suv oqava bekati)"
+   },
+   {
+    "code": "U19",
+    "name": "Uchqo'rg'on",
+    "district": "Uchqo'rg'on tumani",
+    "address": "Ko'prikboshi MFY, Ko'prikboshi ko'chasi, 15-uy"
+   },
+   {
+    "code": "U20",
+    "name": "Chortoq",
+    "district": "Chortoq shahri",
+    "address": "Bobur ko'chasi, To'rt hovuzdan keyin 3-bino"
+   },
+   {
+    "code": "U21",
+    "name": "Chust",
+    "district": "Chust shahri",
+    "address": "Charog'on ko'chasi, 15A-uy (34-bog'cha yonida)"
+   }
+  ],
+  "sirdaryo": [
+   {
+    "code": "U22",
+    "name": "Guliston",
+    "district": "Guliston shahri",
+    "address": "Sayhun ko'chasi, 2-uy, 28-xonadon"
+   }
+  ],
+  "jizzax": [
+   {
+    "code": "U23",
+    "name": "Jizzax",
+    "district": "Jizzax shahri",
+    "address": "Alisher Navoiy ko'chasi, 12-uy (Palma bog'i ro'parasida)"
+   },
+   {
+    "code": "U24",
+    "name": "G'allaorol",
+    "district": "G'allaorol tumani",
+    "address": "Mustaqillik ko'chasi, 28-uy"
+   },
+   {
+    "code": "U25",
+    "name": "Zomin",
+    "district": "Zomin tumani",
+    "address": "Markaziy stadion yonida"
+   }
+  ],
+  "samarqand": [
+   {
+    "code": "U26",
+    "name": "Samarqand",
+    "district": "Samarqand shahri",
+    "address": "Mir Said Baraka ko'chasi, 32-uy"
+   },
+   {
+    "code": "U27",
+    "name": "Kattaqo'rg'on",
+    "district": "Kattaqo'rg'on tumani",
+    "address": "Eski shahar, Imkon magazini ro'parasida"
+   },
+   {
+    "code": "U28",
+    "name": "Bulung'ur",
+    "district": "Bulung'ur tumani",
+    "address": "O'zbekiston ko'chasi, 48/3"
+   },
+   {
+    "code": "U29",
+    "name": "Urgut",
+    "district": "Urgut shahri",
+    "address": "Navoiy shoh ko'chasi, 124 (Begzod dorixonasi yonida)"
+   },
+   {
+    "code": "U30",
+    "name": "Ishtixon",
+    "district": "Ishtixon tumani",
+    "address": "Ishtixon ko'chasi (Asomiddin ota to'yxonasi ro'parasida)"
+   }
+  ],
+  "navoiy": [
+   {
+    "code": "U31",
+    "name": "Navoiy",
+    "district": "Navoiy shahri",
+    "address": "G'alaba shoh ko'chasi, 77-1-uy (Vstrecha kafesi)"
+   },
+   {
+    "code": "U32",
+    "name": "Karmana",
+    "district": "Karmana tumani",
+    "address": "Eski shahar bozoridan o'tib, 8-mart ko'chasi"
+   },
+   {
+    "code": "U33",
+    "name": "Zarafshon",
+    "district": "Zarafshon shahri",
+    "address": "3-kichik tuman, Torgoviy sentr (Avia kassa)"
+   }
+  ],
+  "buxoro": [
+   {
+    "code": "U34",
+    "name": "Buxoro",
+    "district": "Buxoro shahri",
+    "address": "Uglavoy, ustaxonaga yetmasdan"
+   },
+   {
+    "code": "U35",
+    "name": "G'ijduvon",
+    "district": "G'ijduvon tumani",
+    "address": "Bahouddin Naqshband ko'chasi, 2-uy (Xumo to'yxonasi ro'parasida)"
+   },
+   {
+    "code": "U36",
+    "name": "Kogon",
+    "district": "Kogon shahri",
+    "address": "Buxoro shoh ko'chasi, 121-uy (O'ztelekom yonida)"
+   }
+  ],
+  "qashqadaryo": [
+   {
+    "code": "U37",
+    "name": "Qarshi",
+    "district": "Qarshi shahri",
+    "address": "Nasaf ko'chasi, 7-uy (Feruza farm yonida)"
+   },
+   {
+    "code": "U38",
+    "name": "Shahrisabz",
+    "district": "Shahrisabz shahri",
+    "address": "Ipak yo'li ko'chasi, 16-uy"
+   },
+   {
+    "code": "U39",
+    "name": "Koson",
+    "district": "Koson tumani",
+    "address": "Mustaqillik shoh ko'chasi, 96-uy (2-maktab yonida)"
+   },
+   {
+    "code": "U40",
+    "name": "G'uzor",
+    "district": "G'uzor tumani",
+    "address": "G'uzor shahri, tel. +998 99 127 01 19"
+   }
+  ],
+  "surxondaryo": [
+   {
+    "code": "U41",
+    "name": "Termiz",
+    "district": "Termiz shahri",
+    "address": "5-kichik daha, 11-uy, 45-xonadon (Sevimli market yonida)"
+   },
+   {
+    "code": "U42",
+    "name": "Denov",
+    "district": "Denov tumani",
+    "address": "Sharof Rashidov ko'chasi, 182-uy (kredit do'konlari qatorida)"
+   },
+   {
+    "code": "U43",
+    "name": "Sariosiyo",
+    "district": "Sariosiyo tumani",
+    "address": "Islom Karimov ko'chasi, 35-uy (Sardor kafesi oldida)"
+   }
+  ],
+  "qoraqalpogiston": [
+   {
+    "code": "U44",
+    "name": "Nukus",
+    "district": "Nukus shahri",
+    "address": "S. Kamolov ko'chasi (Oqtepa lavash yonida)"
+   },
+   {
+    "code": "U45",
+    "name": "Beruniy",
+    "district": "Beruniy tumani",
+    "address": "Shayx Abbos Vakiliy ko'chasi"
+   },
+   {
+    "code": "U46",
+    "name": "Ellikqal'a",
+    "district": "Ellikqal'a tumani",
+    "address": "Ellikqal'a, tel. +998 99 127 00 38"
+   }
+  ],
+  "xorazm": [
+   {
+    "code": "U47",
+    "name": "Urganch",
+    "district": "Urganch shahri",
+    "address": "Gurlan ko'chasi, 69-uy (Ilon market)"
+   }
+  ]
+ }
+}

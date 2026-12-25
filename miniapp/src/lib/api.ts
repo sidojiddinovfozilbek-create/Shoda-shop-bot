@@ -10,7 +10,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+async function request<T>(path: string, init: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {
   const headers: Record<string, string> = { 'X-Telegram-Init-Data': getWebApp()?.initData || '' };
   if (init.body !== undefined) headers['Content-Type'] = 'application/json';
   let res: Response;
@@ -18,7 +18,7 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
     res = await fetch(`/api${path}`, {
       method: init.method || 'GET',
       headers,
-      body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
+      body: init.form || (init.body !== undefined ? JSON.stringify(init.body) : undefined),
       cache: 'no-store',
     });
   } catch {
@@ -32,5 +32,10 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
 export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, body?: unknown) => request<T>(path, { method: 'POST', body: body ?? {} }),
+  upload: <T>(path: string, file: Blob) => {
+    const form = new FormData();
+    form.append('file', file, 'chek.jpg');
+    return request<T>(path, { method: 'POST', form });
+  },
   patch: <T>(path: string, body: unknown) => request<T>(path, { method: 'PATCH', body }),
 };

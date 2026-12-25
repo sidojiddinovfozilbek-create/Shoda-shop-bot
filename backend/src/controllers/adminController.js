@@ -7,6 +7,9 @@ const Product = require('../models/Product');
 const Story = require('../models/Story');
 const Order = require('../models/Order');
 const Upload = require('../models/Upload');
+const Setting = require('../models/Setting');
+const PaymentCard = require('../models/PaymentCard');
+const Stats = require('../models/Stats');
 const bot = require('./botController');
 const { translate, fillFields } = require('../utils/translate');
 
@@ -38,6 +41,37 @@ exports.setOrderStatus = async (req, res) => {
   bot.notifyStatus(order).catch(() => {});
   res.json(order);
 };
+
+exports.setOrderPayment = async (req, res) => {
+  const order = await Order.setPayment(Number(req.params.id), req.body?.payment);
+  bot.notifyPayment(order).catch(() => {});
+  res.json(order);
+};
+
+/** Chek rasmi — faqat admin uchun (ochiq havola yo'q) */
+exports.orderReceipt = async (req, res) => {
+  const r = await Order.receipt(Number(req.params.id));
+  if (!r) return res.status(404).json({ error: 'NOT_FOUND' });
+  return res.set({ 'Content-Type': r.mime, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' }).end(Buffer.from(r.data));
+};
+
+// ---- Statistika: ?period=2026-12 (oy) yoki 2026 (yil) ----
+exports.stats = async (req, res) => res.json(await Stats.get(req.query));
+
+// ---- Sozlamalar: to'lov kartalari va arava puli ----
+exports.settings = async (req, res) => {
+  const [cards, cartFee] = await Promise.all([PaymentCard.list(), Setting.cartFee()]);
+  res.json({ cards, cartFee });
+};
+exports.updateSettings = async (req, res) => res.json({ cartFee: await Setting.setCartFee(req.body?.cartFee) });
+const cardData = (req, res) => {
+  const d = PaymentCard.pick(req.body);
+  if (!d) res.status(400).json({ error: 'BAD_CARD' });
+  return d;
+};
+exports.createCard = async (req, res) => { const d = cardData(req, res); if (d) res.status(201).json(await PaymentCard.create(d)); };
+exports.updateCard = async (req, res) => { const d = cardData(req, res); if (d) res.json(await PaymentCard.update(Number(req.params.id), d)); };
+exports.deleteCard = async (req, res) => { await PaymentCard.remove(Number(req.params.id)); res.json({ ok: true }); };
 
 // ---- Kategoriyalar ----
 exports.categories = async (req, res) => res.json(await Category.listWithCount());

@@ -7,7 +7,6 @@
   --st-NEW: #1e6fd9;
   --st-ACCEPTED: #2e7d32;
   --st-SHIPPING: #ef6c00;
-  --st-DELIVERED: #00897b;
   --st-CANCELLED: #c62828;
   --bg: #f7f4f2;
   --surface: #fff;
@@ -324,10 +323,8 @@ main {
 }
 
 .st-ALL { --st-color: var(--st-ALL); background: var(--st-ALL) !important; }
-.st-NEW { --st-color: var(--st-NEW); background: var(--st-NEW) !important; }
 .st-ACCEPTED { --st-color: var(--st-ACCEPTED); background: var(--st-ACCEPTED) !important; }
 .st-SHIPPING { --st-color: var(--st-SHIPPING); background: var(--st-SHIPPING) !important; }
-.st-DELIVERED { --st-color: var(--st-DELIVERED); background: var(--st-DELIVERED) !important; }
 .st-CANCELLED { --st-color: var(--st-CANCELLED); background: var(--st-CANCELLED) !important; }
 
 /* Table */
@@ -366,10 +363,6 @@ tr.clickable {
 
 tr.clickable:hover td {
   background: #fcfbfa;
-}
-
-tr.is-new td:first-child {
-  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 tr.details td {
@@ -486,10 +479,8 @@ th.items-col {
   font-weight: 400;
 }
 
-.status-select.s-NEW { background-color: var(--st-NEW); }
 .status-select.s-ACCEPTED { background-color: var(--st-ACCEPTED); }
 .status-select.s-SHIPPING { background-color: var(--st-SHIPPING); }
-.status-select.s-DELIVERED { background-color: var(--st-DELIVERED); }
 .status-select.s-CANCELLED { background-color: var(--st-CANCELLED); }
 
 .dots {
@@ -859,4 +850,243 @@ tr.dragging td {
   border-radius: 10px;
   object-fit: cover;
   background: #eee;
+}
+
+/* To'lov holati va chek */
+.pay.p-CASH { color: #5b5450; }
+.pay.p-WAITING { color: #b34f00; }
+.pay.p-REVIEW { color: #1e6fd9; }
+.pay.p-PAID { color: #2e7d32; }
+
+.receipt-thumb {
+  width: 48px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #eee;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.receipt-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.receipt-full {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.btn.approve {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.modal-foot .btn {
+  min-height: 40px;
+}
+
+/* Statistika va Sozlamalar */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #efebe8;
+}
+
+.switch button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch button.on {
+  background: var(--primary);
+  color: #fff;
+}
+
+.stats-controls {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stats-controls .chips button {
+  min-height: 36px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tiles .card > b {
+  display: block;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.split-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin: 12px 0 8px;
+}
+
+.split-bar i {
+  flex-basis: 0;
+  border-radius: 4px;
+}
+
+.rank {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.rank li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.rank-n {
+  width: 26px;
+  text-align: right;
+}
+
+.rank img,
+.rank-img {
+  width: 46px;
+  height: 58px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.rank-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rank-pct {
+  width: 44px;
+  text-align: right;
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 5px;
+}
+
+.cat-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.cat-stats .rank {
+  flex: 1 1 300px;
+}
+
+.cat-stats .rank li {
+  padding: 13px 0;
+}
+
+.pie {
+  flex: 0 1 320px;
+  min-width: 240px;
+}
+
+.pie text {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wide-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.wide-btn.dashed {
+  border: 2px dashed #a39a94;
+}
+
+.settings {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.settings h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.settings p {
+  margin: 4px 0 0;
+}
+
+.set-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.set-form + .set-form {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.set-form input {
+  height: 46px;
+  font-size: 16px;
+}
+
+.set-form .error {
+  margin: 0;
+}
+
+.set-form .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 600;
+}
+
+.saved {
+  color: var(--green);
+  font-weight: 600;
 }

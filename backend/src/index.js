@@ -42,6 +42,7 @@ app.use((err, req, res, next) => {
   if (err.code === 'P2025') return res.status(404).json({ error: 'NOT_FOUND' });
   if (err.code === 'P2002') return res.status(409).json({ error: 'DUPLICATE' });
   if (err.code === 'P2003') return res.status(409).json({ error: 'IN_USE' });
+  if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'FILE_TOO_BIG' });
   if (err.status === 404 || err.statusCode === 404) return res.status(404).end();
   logger.error(req.method, req.path, err);
   return res.status(500).json({ error: 'SERVER_ERROR' });

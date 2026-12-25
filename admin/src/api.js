@@ -14,11 +14,13 @@ const ERRORS = {
   IN_USE: "O'chirib bo'lmaydi: bu kategoriyada mahsulotlar bor",
   NOT_FOUND: 'Topilmadi',
   NO_FILES: 'Fayl tanlanmadi yoki turi mos emas',
+  BAD_CARD: "Karta raqami 16 ta raqam bo'lishi va ism yozilishi kerak",
+  PAYMENT_CHANGED: "Bu buyurtmaning to'lovi o'zgargan. Ro'yxatni yangilang",
   NETWORK: 'Server bilan aloqa yo\'q. Backend ishga tushganini tekshiring.',
 };
 export const errorText = (e) => ERRORS[e?.message] || "Xatolik yuz berdi";
 
-async function request(path, { method = 'GET', body, form } = {}) {
+async function request(path, { method = 'GET', body, form, blob } = {}) {
   const headers = {};
   const token = auth.get();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -29,6 +31,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
   } catch {
     throw new Error('NETWORK');
   }
+  if (blob && res.ok) return res.blob();
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== '/login') {
     auth.clear();
@@ -40,6 +43,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
 
 export const api = {
   get: (p) => request(p),
+  blob: (p) => request(p, { blob: true }),
   post: (p, body) => request(p, { method: 'POST', body }),
   put: (p, body) => request(p, { method: 'PUT', body }),
   patch: (p, body) => request(p, { method: 'PATCH', body }),
@@ -55,10 +59,16 @@ export const money = (n) => `${String(Math.round(n || 0)).replace(/\B(?=(\d{3})+
 export const date = (iso) => new Date(iso).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 export const STATUS = {
-  NEW: 'Yangi',
   ACCEPTED: 'Qabul qilindi',
   SHIPPING: "Yo'lda",
-  DELIVERED: 'Yetkazildi',
   CANCELLED: 'Bekor qilindi',
+};
+/** Do'kondan olib ketishda «Yo'lda» o'rniga «Tayyor» */
+export const statusName = (s, delivery) => (s === 'SHIPPING' && delivery === 'PICKUP' ? 'Tayyor' : STATUS[s]);
+export const PAYMENT = {
+  CASH: 'Naqd',
+  WAITING: "To'lov kutilmoqda",
+  REVIEW: 'Chek keldi',
+  PAID: "To'landi",
 };
 export const MODE = { dona: 'Dona', optom: 'Optom' };

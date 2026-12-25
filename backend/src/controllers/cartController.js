@@ -9,10 +9,24 @@ const bot = require('./botController');
 const logger = require('../utils/logger');
 const catalogVersion = require('../utils/catalogVersion');
 const bts = require('../config/bts');
+const posts = require('../config/posts');
+const Setting = require('../models/Setting');
+const PaymentCard = require('../models/PaymentCard');
+const multer = require('multer');
 
 const btsCache = bts.publicData();
 /** BTS filiallari va taxminiy narxlar (viloyat bo'yicha) */
 exports.bts = (req, res) => res.json(btsCache);
+
+const postsCache = posts.publicData();
+/** Uchala pochta (BTS, EMU, UNEX) filiallari */
+exports.posts = (req, res) => res.json(postsCache);
+
+/** To'lov kartalari va arava puli (null — hali kiritilmagan) */
+exports.payment = async (req, res) => {
+  const [cards, cartFee] = await Promise.all([PaymentCard.list(), Setting.cartFee()]);
+  res.set('Cache-Control', 'no-store').json({ cards, cartFee });
+};
 
 exports.config = (req, res) => {
   const s = config.shop;
@@ -70,3 +84,17 @@ exports.createOrder = async (req, res) => {
 };
 
 exports.myOrders = async (req, res) => res.json(await Order.listForUser(req.user.id));
+
+// ---- Chek rasmi (kartaga o'tkazilgandan keyin) ----
+exports.receiptUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024, files: 1 },
+  fileFilter: (req, file, cb) => cb(null, /^image\/(jpeg|png|webp|heic|heif)$/.test(file.mimetype)),
+}).single('file');
+
+exports.sendReceipt = async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'NO_FILES' });
+  const order = await Order.saveReceipt(Number(req.params.id), req.user.id, req.file);
+  bot.notifyPayment({ ...order, user: req.user }).catch(() => {});
+  return res.json(order);
+};

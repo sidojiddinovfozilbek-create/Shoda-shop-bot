@@ -67,41 +67,90 @@ async function contact(ctx) {
 
 // ---- Xabarnomalar (API dan chaqiriladi) ----
 
-async function send(chatId, text) {
+async function send(chatId, text, keyboard) {
   if (!bot) return;
   try {
-    await bot.telegram.sendMessage(String(chatId), text);
+    await bot.telegram.sendMessage(String(chatId), text, keyboard);
   } catch (e) {
     logger.warn('Xabar yuborilmadi', String(chatId), e.message);
   }
 }
 
+/** Yetkazish haqida bir qator: "BTS, Andijon viloyati, #0101 ..." */
+function deliveryText(o, l) {
+  if (o.delivery === 'PICKUP') return t(l, 'delivery_PICKUP');
+  if (o.delivery === 'YANDEX') return `Yandex, ${o.address}`;
+  if (o.delivery === 'DRIVER') {
+    const d = o.driver || {};
+    return `${t(l, 'delivery_DRIVER')}: ${[d.name, d.phone, d.car, d.place].filter(Boolean).join(', ')}`;
+  }
+  const place = o.btsMode === 'HOME' ? [o.region, o.city, o.address] : [o.region, o.btsBranch];
+  return [o.delivery, t(l, `post_${o.btsMode || 'BRANCH'}`), ...place].filter(Boolean).join(', ');
+}
+
+/** Buyurtma tarkibi: har mahsulot alohida qatorda */
+const itemLines = (o, l) => (Array.isArray(o.items) ? o.items : []).map((it) => {
+  const details = [it.color && (it.color[l] || it.color.uz), it.size].filter(Boolean).join(', ');
+  const qty = it.unit === 'pack' ? t(l, 'qty_pack', { n: it.qty, pieces: it.qty * it.packSize }) : t(l, 'qty_piece', { n: it.qty });
+  return `${it.name[l] || it.name.uz}${details ? ` (${details})` : ''}, ${qty}: ${money(it.lineTotal, l)}`;
+});
+
+/** Telegram xabari 4096 belgidan oshmasin */
+function itemsText(o, l) {
+  const lines = itemLines(o, l);
+  let text = '';
+  for (let i = 0; i < lines.length; i++) {
+    if (text.length + lines[i].length > 2500) return `${text}\n+ ${lines.length - i}`;
+    text += (i ? '\n' : '') + lines[i];
+  }
+  return text;
+}
+
 async function notifyOrderCreated(order, user) {
   const lang = normLang(user.language);
-  const deliveryLine = (l) => (order.delivery === 'PICKUP'
-    ? t(l, 'delivery_line_pickup')
-    : t(l, 'delivery_line_bts', { fee: money(order.deliveryFee, l), grand: money(order.total + order.deliveryFee, l) }));
-  await send(user.telegramId, t(lang, 'order_received', { id: order.id, total: money(order.total, lang), delivery: deliveryLine(lang) }));
+  const grand = order.total + order.cartFee;
+  const card = order.paymentStatus !== 'CASH';
+  const text = [
+    t(lang, 'order_title', { id: order.id }),
+    '',
+    itemsText(order, lang),
+    ...(order.cartFee ? [t(lang, 'order_cart_fee', { sum: money(order.cartFee, lang) })] : []),
+    '',
+    t(lang, 'order_delivery', { delivery: deliveryText(order, lang) }),
+    t(lang, card ? 'order_pay_card' : 'order_pay_cash'),
+    t(lang, 'order_total', { sum: money(grand, lang) }),
+    ...(card ? ['', t(lang, 'order_pay_hint')] : []),
+  ].join('\n');
+  await send(user.telegramId, text, card ? kb.payKeyboard(lang, order.id, 'btn_pay') : undefined);
   for (const adminId of config.adminChatIds) {
     await send(adminId, t('uz', 'admin_new_order', {
       id: order.id,
       name: esc(order.customerName),
       phone: esc(order.phone),
-      total: money(order.total, 'uz'),
+      total: money(grand, 'uz'),
       mode: t('uz', `mode_${order.mode}`),
-      region: esc(order.region) || '—',
-      city: esc(order.city) || '—',
-      delivery: order.delivery === 'PICKUP'
-        ? t('uz', 'delivery_PICKUP')
-        : `${t('uz', `bts_${order.btsMode || 'BRANCH'}`)}${order.btsBranch ? ` (${order.btsBranch})` : ''}, ~${money(order.deliveryFee, 'uz')}`,
+      delivery: deliveryText(order, 'uz'),
+      payment: t('uz', card ? 'order_pay_card' : 'order_pay_cash'),
     }));
   }
+}
+
+/** To'lov holati o'zgarganda: chek keldi / tasdiqlandi / rad etildi */
+async function notifyPayment(order) {
+  if (!order.user) return;
+  const lang = normLang(order.user.language);
+  const key = order.paymentStatus === 'PAID' && order.delivery === 'PICKUP' ? 'payment_PAID_PICKUP' : `payment_${order.paymentStatus}`;
+  const text = t(lang, key, { id: order.id, manager: config.shop.managerUsername });
+  await send(order.user.telegramId, text, order.paymentStatus === 'WAITING' ? kb.payKeyboard(lang, order.id, 'btn_receipt_again') : undefined);
 }
 
 async function notifyStatus(order) {
   if (!order.user) return;
   const lang = normLang(order.user.language);
-  await send(order.user.telegramId, t(lang, `status_${order.status}`, { id: order.id, manager: config.shop.managerUsername }));
+  // «Yo'lda»: qayerdan xabar kelishi yetkazish turiga bog'liq
+  const post = ['BTS', 'EMU', 'UNEX'].includes(order.delivery);
+  const key = order.status === 'SHIPPING' ? `shipping_${post ? 'POST' : order.delivery}` : `status_${order.status}`;
+  await send(order.user.telegramId, t(lang, key, { id: order.id, post: order.delivery, manager: config.shop.managerUsername }));
 }
 
 /** Bot sozlamalari: buyruqlar va menyu tugmasi */
@@ -122,4 +171,4 @@ async function configure() {
   }
 }
 
-module.exports = { start, langMenu, chooseLanguage, reset, contact, notifyOrderCreated, notifyStatus, configure };
+module.exports = { start, langMenu, chooseLanguage, reset, contact, notifyOrderCreated, notifyPayment, notifyStatus, configure };

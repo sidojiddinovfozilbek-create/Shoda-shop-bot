@@ -10,7 +10,15 @@ import { useAppStore } from '@/store/appStore';
 import { useCartStore } from '@/store/cartStore';
 import type { Order, User } from '@/lib/types';
 
-export default function OrderCard({ order: o }: { order: Order }) {
+/** Yetkazish qatori: pochta va filial, Yandex manzili, shofyor yoki do'kondan olib ketish */
+function deliveryText(o: Order, t: (k: string) => string) {
+  if (o.delivery === 'PICKUP') return t('checkout.pickup');
+  if (o.delivery === 'YANDEX') return `Yandex, ${o.address}`;
+  if (o.delivery === 'DRIVER') return [t('delivery.driver'), o.driver?.name, o.driver?.phone, o.driver?.car].filter(Boolean).join(', ');
+  return [o.delivery, o.region, ...(o.btsMode === 'BRANCH' && o.btsBranch ? [o.btsBranch] : [o.city, o.address])].filter(Boolean).join(', ');
+}
+
+export default function OrderCard({ order: o, onPay }: { order: Order; onPay: () => void }) {
   const [open, setOpen] = useState(false);
   const { t, lang, money } = useI18n();
   const router = useRouter();
@@ -49,11 +57,24 @@ export default function OrderCard({ order: o }: { order: Order }) {
       <button className="order-head" onClick={() => setOpen(!open)}>
         <div style={{ flex: 1 }}>
           <b>#{o.id}</b> <span className="muted" style={{ fontSize: 13 }}>· {formatDate(o.createdAt, lang)}</span>
-          <div style={{ fontWeight: 600, marginTop: 2 }}>{money(o.total)}</div>
+          <div style={{ fontWeight: 600, marginTop: 2 }}>{money(o.total + o.cartFee)}</div>
         </div>
-        <span className={`status ${o.status}`}>{t(`status.${o.status}`)}</span>
+        <span className={`status ${o.status}`}>{t(o.status === 'SHIPPING' && o.delivery === 'PICKUP' ? 'status.READY' : `status.${o.status}`)}</span>
         <span className="muted">{open ? '▴' : '▾'}</span>
       </button>
+      {o.paymentStatus && o.status !== 'CANCELLED' && (
+        <div className="order-pay">
+          <div className="summary-row">
+            <span>{t('orders.payment')}</span>
+            <b className={`pay-st ${o.paymentStatus}`}>{t(`pay.st.${o.paymentStatus}`)}</b>
+          </div>
+          {o.paymentStatus === 'WAITING' && (
+            <button className="btn btn-primary btn-block btn-sm" onClick={onPay}>
+              {t('pay.finish')}
+            </button>
+          )}
+        </div>
+      )}
       {open && (
         <div className="order-body">
           {o.items.map((it, i) => (
@@ -74,22 +95,24 @@ export default function OrderCard({ order: o }: { order: Order }) {
           <div className="summary-row" style={{ marginTop: 8 }}>
             <span>{t('orders.delivery')}</span>
             <span className="muted" style={{ textAlign: 'right' }}>
-              {o.delivery === 'PICKUP'
-                ? t('checkout.pickup')
-                : o.btsMode === 'BRANCH' && o.btsBranch
-                  ? `${o.region}, ${o.btsBranch}`
-                  : [o.region, o.city, o.address].filter(Boolean).join(', ')}
+              {deliveryText(o, t)}
             </span>
           </div>
+          {o.cartFee > 0 && (
+            <div className="summary-row">
+              <span>{t('checkout.cartFee')}</span>
+              <span>{money(o.cartFee)}</span>
+            </div>
+          )}
           {o.deliveryFee > 0 && (
             <div className="summary-row">
-              <span>{o.btsMode === 'HOME' ? t('checkout.feeHome') : t('checkout.feeBranch')}</span>
-              <span>{money(o.deliveryFee)}</span>
+              <span>{t('checkout.postFee', { post: o.delivery })}</span>
+              <span className="muted">{t('checkout.approx', { sum: money(o.deliveryFee) })}</span>
             </div>
           )}
           <div className="summary-row total">
             <span>{t('orders.total')}</span>
-            <span>{money(o.total + (o.deliveryFee || 0))}</span>
+            <span>{money(o.total + o.cartFee)}</span>
           </div>
           <button className="btn btn-primary btn-block" style={{ marginTop: 10 }} onClick={reorder}>
             {t('orders.reorder')}

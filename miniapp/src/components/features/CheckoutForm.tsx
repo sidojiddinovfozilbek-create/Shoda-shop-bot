@@ -11,12 +11,16 @@ import { api, ApiError } from '@/lib/api';
 import { loc, priceFor, REGIONS } from '@/lib/utils';
 import { useAppStore } from '@/store/appStore';
 import { useCartStore } from '@/store/cartStore';
-import type { BtsData, Order, User } from '@/lib/types';
+import type { Delivery, Driver, Order, PaymentInfo, Post, PostsData, User } from '@/lib/types';
 
 const uzDict = uz as Record<string, string>;
 const regionKeyByName = (name?: string) => REGIONS.find((k) => uzDict[`region.${k}`] === name) || '';
 
-type Delivery = 'BTS' | 'PICKUP';
+/** Xarid turiga qarab yetkazish usullari (serverdagi bilan bir xil) */
+type Kind = 'post' | 'yandex' | 'pickup' | 'driver';
+const KINDS: Record<'dona' | 'optom', Kind[]> = { dona: ['post', 'yandex'], optom: ['post', 'pickup', 'driver'] };
+const POSTS: Post[] = ['BTS', 'EMU', 'UNEX'];
+const kindOf = (d?: Delivery): Kind => (d === 'YANDEX' ? 'yandex' : d === 'PICKUP' ? 'pickup' : d === 'DRIVER' ? 'driver' : 'post');
 type BtsMode = 'BRANCH' | 'HOME';
 
 /** Buyurtma shakli. Saqlangan ma'lumotlar avtomatik to'ldiriladi. */
@@ -38,26 +42,33 @@ export default function CheckoutForm({
   const clear = useCartStore((s) => s.clear);
 
   const saved = user?.savedForm || {};
+  const savedKind = kindOf(saved.delivery);
   const [form, setForm] = useState({
     customerName: saved.customerName || [user?.firstName, user?.lastName].filter(Boolean).join(' '),
     phone: saved.phone || user?.phone || '+998 ',
     regionKey: saved.regionKey || regionKeyByName(saved.region || undefined),
     city: saved.btsMode === 'HOME' ? saved.city || '' : '',
     address: saved.btsMode === 'HOME' ? saved.address || '' : '',
-    delivery: (saved.delivery || 'BTS') as Delivery,
+    yandexAddress: saved.delivery === 'YANDEX' ? saved.address || '' : '',
+    kind: KINDS[mode].includes(savedKind) ? savedKind : ('post' as Kind),
+    post: (POSTS.find((p) => p === saved.delivery) || 'BTS') as Post,
+    payment: 'CARD' as 'CARD' | 'CASH',
     btsMode: (saved.btsMode || 'BRANCH') as BtsMode,
     branchCode: saved.btsBranchCode || '',
     shopName: saved.shopName || '',
     comment: '',
   });
-  const [bts, setBts] = useState<BtsData | null>(null);
+  const [driver, setDriver] = useState<Driver>(saved.driver || { name: '', phone: '+998 ', car: '', place: '' });
+  const [data, setData] = useState<PostsData | null>(null);
+  const [payInfo, setPayInfo] = useState<PaymentInfo | null>(null);
   const [bump, setBump] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
 
   useEffect(() => {
-    api.get<BtsData>('/bts').then(setBts).catch(() => {});
+    api.get<PostsData>('/posts').then(setData).catch(() => {});
+    api.get<PaymentInfo>('/payment').then(setPayInfo).catch(() => {});
   }, []);
 
   const bumpProduct = useMemo(
@@ -70,7 +81,7 @@ export default function CheckoutForm({
   const upd = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     set({ [k]: e.target.value } as Partial<typeof form>);
 
-  const region = bts && form.regionKey ? bts.regions[form.regionKey] : null;
+  const region = data && form.regionKey ? data.posts[form.post][form.regionKey] : null;
   const branches = region?.branches || [];
   const branchGroups = useMemo(() => {
     const groups = new Map<string, typeof branches>();
@@ -79,15 +90,26 @@ export default function CheckoutForm({
   }, [branches]);
   const branch = branches.find((b) => b.code === form.branchCode) || null;
 
-  const isBts = form.delivery === 'BTS';
-  const isBranch = isBts && form.btsMode === 'BRANCH';
-  const isHome = isBts && form.btsMode === 'HOME';
-  const fee = isBts && region ? (isHome ? region.homeFee : region.branchFee) : 0;
+  const isPost = form.kind === 'post';
+  const isBranch = isPost && form.btsMode === 'BRANCH';
+  const isHome = isPost && form.btsMode === 'HOME';
+  const isYandex = form.kind === 'yandex';
+  const isDriver = form.kind === 'driver';
+  const delivery: Delivery = isPost ? form.post : isYandex ? 'YANDEX' : isDriver ? 'DRIVER' : 'PICKUP';
+  // Naqd — faqat do'kondan olib ketish va shofyorda
+  const cashOk = isDriver || form.kind === 'pickup';
+  const payment = cashOk ? form.payment : 'CARD';
+  // Pochta puli jamiga kirmaydi: mijoz uni pochtaning o'ziga to'laydi
+  const fee = isPost && region ? (isHome ? region.homeFee : region.branchFee) : 0;
+  const cartFee = isDriver ? payInfo?.cartFee || 0 : 0;
   const itemsTotal = total + (bump ? bumpPrice : 0);
-  const grand = itemsTotal + fee;
+  const grand = itemsTotal + cartFee;
 
   const phoneOk = form.phone.replace(/\D/g, '').length >= 9;
-  const addressOk = !isBts || (form.regionKey && (isBranch ? !!branch : form.city.trim() && form.address.trim()));
+  const driverPhoneOk = driver.phone.replace(/\D/g, '').length >= 9;
+  const driverOk = !!driver.name.trim() && driverPhoneOk && !!driver.car.trim() && !!driver.place.trim();
+  const postOk = !!form.regionKey && (isBranch ? !!branch : !!form.city.trim() && !!form.address.trim());
+  const addressOk = isPost ? postOk : isYandex ? !!form.yandexAddress.trim() : isDriver ? driverOk : true;
   const valid = form.customerName.trim() && phoneOk && addressOk;
 
   const useTgPhone = async () => {
@@ -128,12 +150,14 @@ export default function CheckoutForm({
         items: lines.filter((l) => l.available).map((l) => ({ productId: l.productId, colorIndex: l.colorIndex, size: l.size, qty: l.qty })),
         customerName: form.customerName,
         phone: form.phone,
-        region: isBts && form.regionKey ? uzDict[`region.${form.regionKey}`] : '',
-        regionKey: isBts ? form.regionKey : '',
+        region: isPost && form.regionKey ? uzDict[`region.${form.regionKey}`] : '',
+        regionKey: isPost ? form.regionKey : '',
         city: isHome ? form.city : '',
-        address: isHome ? form.address : '',
-        delivery: form.delivery,
-        btsMode: isBts ? form.btsMode : null,
+        address: isHome ? form.address : isYandex ? form.yandexAddress : '',
+        delivery,
+        payment,
+        driver: isDriver ? driver : null,
+        btsMode: isPost ? form.btsMode : null,
         btsBranchCode: isBranch ? form.branchCode : null,
         shopName: mode === 'optom' ? form.shopName : '',
         comment: form.comment,
@@ -166,7 +190,11 @@ export default function CheckoutForm({
       ? t('err.NAME_REQUIRED')
       : isBranch && form.regionKey && !branch
         ? t('err.BRANCH_REQUIRED')
-        : t('err.ADDRESS_REQUIRED');
+        : isYandex
+          ? t('err.YANDEX_ADDRESS_REQUIRED')
+          : isDriver
+            ? t('err.DRIVER_REQUIRED')
+            : t('err.ADDRESS_REQUIRED');
 
   return (
     <div className="page">
@@ -190,39 +218,43 @@ export default function CheckoutForm({
       <div className="field">
         <span>{t('checkout.delivery')}</span>
         <div className="radio-cards">
-          <button type="button" className={`radio-card ${isBts ? 'active' : ''}`} onClick={() => set({ delivery: 'BTS' })}>
-            <span className="r" />
-            <span>
-              {t('checkout.bts')}
-              <small>{t('checkout.btsHint')}</small>
-            </span>
-          </button>
-
-          {isBts && (
-            <div className="sub-options">
-              {(['BRANCH', 'HOME'] as BtsMode[]).map((m) => (
-                <button key={m} type="button" className={`radio-card sub ${form.btsMode === m ? 'active' : ''}`} onClick={() => set({ btsMode: m })}>
-                  <span className="r" />
-                  <span>
-                    {m === 'BRANCH' ? t('checkout.btsBranch') : t('checkout.btsHome')}
-                    <small>{m === 'BRANCH' ? t('checkout.btsBranchHint') : t('checkout.btsHomeHint')}</small>
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <button type="button" className={`radio-card ${!isBts ? 'active' : ''}`} onClick={() => set({ delivery: 'PICKUP' })}>
-            <span className="r" />
-            <span>
-              {t('checkout.pickup')}
-              <small>{t('checkout.pickupHint')}</small>
-            </span>
-          </button>
+          {KINDS[mode].map((k) => (
+            <button key={k} type="button" className={`radio-card ${form.kind === k ? 'active' : ''}`} onClick={() => set({ kind: k })}>
+              <span className="r" />
+              <span>
+                {t(`delivery.${k}`)}
+                <small>{t(`delivery.${k}Hint`)}</small>
+              </span>
+            </button>
+          ))}
         </div>
       </div>
 
-      {isBts && (
+      {isPost && (
+        <div className="field">
+          <span>{t('checkout.whichPost')}</span>
+          <div className="segmented" style={{ marginBottom: 10 }}>
+            {POSTS.map((p) => (
+              <button key={p} type="button" className={form.post === p ? 'active' : ''} onClick={() => set({ post: p, branchCode: '' })}>
+                {p}
+              </button>
+            ))}
+          </div>
+          <div className="radio-cards">
+            {(['BRANCH', 'HOME'] as BtsMode[]).map((m) => (
+              <button key={m} type="button" className={`radio-card ${form.btsMode === m ? 'active' : ''}`} onClick={() => set({ btsMode: m })}>
+                <span className="r" />
+                <span>
+                  {m === 'BRANCH' ? t('checkout.postBranch') : t('checkout.btsHome')}
+                  <small>{m === 'BRANCH' ? t('checkout.btsBranchHint') : t('checkout.btsHomeHint')}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {isPost && (
         <>
           <label className="field">
             <span>{t('checkout.region')}</span>
@@ -242,12 +274,12 @@ export default function CheckoutForm({
 
           {isBranch && (
             <label className="field">
-              <span>{t('checkout.branch')}</span>
+              <span>{t('checkout.branch', { post: form.post })}</span>
               <select
                 className={`select ${inv(!branch)}`}
                 value={form.branchCode}
                 onChange={upd('branchCode')}
-                disabled={!form.regionKey || !bts}
+                disabled={!form.regionKey || !data}
               >
                 <option value="">{form.regionKey ? t('checkout.chooseBranch', { n: branches.length }) : t('checkout.chooseRegionFirst')}</option>
                 {branchGroups.map(([district, list]) => (
@@ -280,7 +312,7 @@ export default function CheckoutForm({
                   placeholder={form.regionKey ? t('checkout.cityPh') : t('checkout.chooseRegionFirst')}
                 />
                 <datalist id="districts">
-                  {(region?.districts || []).map((d) => (
+                  {(data?.districts[form.regionKey] || []).map((d) => (
                     <option key={d} value={d} />
                   ))}
                 </datalist>
@@ -293,6 +325,48 @@ export default function CheckoutForm({
           )}
         </>
       )}
+
+      {isYandex && (
+        <label className="field">
+          <span>{t('checkout.yandexAddress')}</span>
+          <input className={`input ${inv(!form.yandexAddress.trim())}`} value={form.yandexAddress} onChange={upd('yandexAddress')} placeholder={t('checkout.yandexAddressPh')} />
+          <small className="field-note">{t('checkout.yandexNote')}</small>
+        </label>
+      )}
+
+      {isDriver && (
+        <>
+          {(['name', 'phone', 'car', 'place'] as (keyof Driver)[]).map((k) => (
+            <label className="field" key={k}>
+              <span>{t(`driver.${k}`)}</span>
+              <input
+                className={`input ${inv(k === 'phone' ? !driverPhoneOk : !driver[k].trim())}`}
+                value={driver[k]}
+                onChange={(e) => setDriver((d) => ({ ...d, [k]: e.target.value }))}
+                inputMode={k === 'phone' ? 'tel' : undefined}
+                placeholder={t(`driver.${k}Ph`)}
+              />
+            </label>
+          ))}
+          <p className="muted" style={{ fontSize: 14, margin: '0 0 14px' }}>{t('driver.note')}</p>
+        </>
+      )}
+
+      <div className="field">
+        <span>{t('checkout.payment')}</span>
+        <div className="radio-cards">
+          {(cashOk ? (['CASH', 'CARD'] as const) : (['CARD'] as const)).map((p) => (
+            <button key={p} type="button" className={`radio-card ${payment === p ? 'active' : ''}`} onClick={() => set({ payment: p })}>
+              <span className="r" />
+              <span>
+                {t(`payment.${p}`)}
+                <small>{t(`payment.${p}Hint`)}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+        {!cashOk && <small className="field-note">{t('payment.cardOnly')}</small>}
+      </div>
 
       {mode === 'optom' && (
         <label className="field">
@@ -318,17 +392,31 @@ export default function CheckoutForm({
           <span>{t('cart.itemsTotal')}</span>
           <b>{money(itemsTotal)}</b>
         </div>
-        <div className="summary-row">
-          <span>{isBts ? (isHome ? t('checkout.feeHome') : t('checkout.feeBranch')) : t('cart.delivery')}</span>
-          {isBts ? (
-            region ? <b>{money(fee)}</b> : <span className="muted">{t('checkout.chooseRegion')}</span>
-          ) : (
-            <span className="muted">{t('checkout.pickup')}</span>
-          )}
-        </div>
-        {isBts && region && <div className="summary-note">{t('checkout.feeNote')}</div>}
+        {isDriver && (
+          <div className="summary-row">
+            <span>{t('checkout.cartFee')}</span>
+            {payInfo?.cartFee == null ? <span className="muted">{t('checkout.cartFeeUnknown')}</span> : <b>{money(cartFee)}</b>}
+          </div>
+        )}
+        {isPost && (
+          <div className="summary-row">
+            <span>
+              {t('checkout.postFee', { post: form.post })}
+              <small className="summary-note" style={{ display: 'block' }}>{t('checkout.postFeeNote')}</small>
+            </span>
+            <span className="muted" style={{ textAlign: 'right' }}>
+              {form.post !== 'BTS' ? t('checkout.postCounts') : fee ? t('checkout.approx', { sum: money(fee) }) : t('checkout.chooseRegion')}
+            </span>
+          </div>
+        )}
+        {isYandex && (
+          <div className="summary-row">
+            <span>{t('checkout.yandexFee')}</span>
+            <span className="muted">{t('checkout.yandexFeeText')}</span>
+          </div>
+        )}
         <div className="summary-row total">
-          <span>{t('orders.total')}</span>
+          <span>{t('checkout.toShop')}</span>
           <span>{money(grand)}</span>
         </div>
       </div>

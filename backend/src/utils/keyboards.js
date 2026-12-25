@@ -27,4 +27,10 @@ function menuButton(lang) {
   return { type: 'web_app', text: t(lang, 'menu_button'), web_app: { url: `${config.webAppUrl}/` } };
 }
 
-module.exports = { languageKeyboard, shopKeyboard, menuButton, hasWebApp };
+/** Mini App'dagi shu buyurtmaning to'lov sahifasi */
+function payKeyboard(lang, orderId, key) {
+  if (!hasWebApp()) return undefined;
+  return Markup.inlineKeyboard([[Markup.button.webApp(t(lang, key), `${config.webAppUrl}/buyurtmalar?pay=${orderId}`)]]);
+}
+
+module.exports = { payKeyboard, languageKeyboard, shopKeyboard, menuButton, hasWebApp };

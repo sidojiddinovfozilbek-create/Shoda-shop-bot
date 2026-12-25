@@ -2,9 +2,17 @@ const prisma = require('../database/connection');
 const Product = require('./Product');
 const config = require('../config/default');
 const bts = require('../config/bts');
+const posts = require('../config/posts');
+const Setting = require('./Setting');
 
-const STATUSES = ['NEW', 'ACCEPTED', 'SHIPPING', 'DELIVERED', 'CANCELLED'];
-const DELIVERY = ['BTS', 'PICKUP'];
+const STATUSES = ['ACCEPTED', 'SHIPPING', 'CANCELLED'];
+/** Xarid turiga qarab ruxsat etilgan yetkazish usullari */
+const DELIVERY = {
+  dona: ['BTS', 'EMU', 'UNEX', 'YANDEX'],
+  optom: ['BTS', 'EMU', 'UNEX', 'PICKUP', 'DRIVER'],
+};
+/** Naqd to'lash mumkin bo'lgan usullar (qolganlarida faqat karta) */
+const CASH_DELIVERY = ['PICKUP', 'DRIVER'];
 
 class OrderError extends Error {
   constructor(code, status = 400) { super(code); this.code = code; this.status = status; }
@@ -69,20 +77,21 @@ const str = (v, max = 300) => String(v ?? '').trim().slice(0, max);
 
 /**
  * Buyurtma shakli.
- * BTS: btsMode = BRANCH (viloyat + filial) yoki HOME (viloyat + shahar/tuman + manzil).
- * Yetkazish narxi serverda BTS tarifi bo'yicha hisoblanadi.
+ * Pochta (BTS, EMU, UNEX): btsMode = BRANCH (viloyat + filial) yoki HOME (viloyat + shahar/tuman + manzil).
+ * BTS narxi serverda tarif bo'yicha taxminan hisoblanadi; EMU va UNEX narxini pochta hisoblaydi (0).
  */
-function validateForm(b) {
+function validateForm(b, mode) {
   const f = {
     customerName: str(b.customerName, 100),
     phone: str(b.phone, 30),
     region: str(b.region, 60),
     city: str(b.city, 80),
     address: str(b.address, 300),
-    delivery: DELIVERY.includes(b.delivery) ? b.delivery : null,
+    delivery: DELIVERY[mode].includes(b.delivery) ? b.delivery : null,
     btsMode: null,
     btsBranch: null,
     deliveryFee: 0,
+    driver: undefined,
     shopName: str(b.shopName, 100) || null,
     comment: str(b.comment, 1000) || null,
   };
@@ -95,19 +104,35 @@ function validateForm(b) {
     f.address = '';
     return f;
   }
+  if (f.delivery === 'YANDEX') {
+    if (!f.address) throw new OrderError('YANDEX_ADDRESS_REQUIRED');
+    f.region = 'Toshkent shahri';
+    f.city = '';
+    return f;
+  }
+  if (f.delivery === 'DRIVER') {
+    const d = b.driver || {};
+    f.driver = { name: str(d.name, 100), phone: str(d.phone, 30), car: str(d.car, 30), place: str(d.place, 300) };
+    if (!f.driver.name || !f.driver.car || !f.driver.place || f.driver.phone.replace(/\D/g, '').length < 9) throw new OrderError('DRIVER_REQUIRED');
+    f.region = '';
+    f.city = '';
+    f.address = '';
+    return f;
+  }
   const regionKey = str(b.regionKey, 40);
   if (!regionKey || !(regionKey in bts.ZONES) || !f.region) throw new OrderError('ADDRESS_REQUIRED');
   f.btsMode = b.btsMode === 'HOME' ? 'HOME' : 'BRANCH';
   if (f.btsMode === 'BRANCH') {
-    const br = bts.findBranch(regionKey, str(b.btsBranchCode, 10));
+    const br = posts.findBranch(f.delivery, regionKey, str(b.btsBranchCode, 10));
     if (!br) throw new OrderError('BRANCH_REQUIRED');
-    f.btsBranch = `#${br.code} ${br.name} — ${br.address}`;
+    // UNEX rasmiy filial raqamlarini e'lon qilmaydi (bizdagi kod faqat ichki)
+    f.btsBranch = `${f.delivery === 'UNEX' ? '' : `#${br.code} `}${br.name} — ${br.address}`;
     f.city = bts.normDistrict(br.district);
     f.address = br.address;
   } else if (!f.city || !f.address) {
     throw new OrderError('ADDRESS_REQUIRED');
   }
-  f.deliveryFee = bts.deliveryFee(regionKey, f.btsMode);
+  f.deliveryFee = f.delivery === 'BTS' ? bts.deliveryFee(regionKey, f.btsMode) : 0;
   f.regionKey = regionKey;
   f.btsBranchCode = f.btsMode === 'BRANCH' ? str(b.btsBranchCode, 10) : null;
   return f;
@@ -115,7 +140,9 @@ function validateForm(b) {
 
 async function createForUser(user, body) {
   const mode = user.mode === 'optom' ? 'optom' : 'dona';
-  const form = validateForm(body);
+  const form = validateForm(body, mode);
+  const paymentStatus = body.payment === 'CASH' && CASH_DELIVERY.includes(form.delivery) ? 'CASH' : 'WAITING';
+  const cartFee = form.delivery === 'DRIVER' ? (await Setting.cartFee()) || 0 : 0;
   const raw = Array.isArray(body.items) ? [...body.items] : [];
   let orderBump = false;
   if (body.orderBump && config.shop.orderBumpEnabled && config.shop.orderBumpProductId) {
@@ -126,14 +153,15 @@ async function createForUser(user, body) {
   const { regionKey, btsBranchCode, ...orderFields } = form;
   const savedForm = {
     customerName: form.customerName, phone: form.phone, region: form.region, regionKey, city: form.city,
-    address: form.btsMode === 'HOME' ? form.address : '', delivery: form.delivery, btsMode: form.btsMode, btsBranchCode, shopName: form.shopName,
+    address: form.btsMode === 'HOME' || form.delivery === 'YANDEX' ? form.address : '', delivery: form.delivery, btsMode: form.btsMode, btsBranchCode, shopName: form.shopName,
+    driver: form.driver || user.savedForm?.driver || null,
   };
 
   return prisma.$transaction(async (tx) => {
     // Ombor: buyurtma berilishi bilan mahsulot soni kamayadi (yetmasa — buyurtma qabul qilinmaydi)
     await reserveStock(tx, items);
     const order = await tx.order.create({
-      data: { userId: user.id, items, total, mode, ...orderFields, orderBump, stockApplied: true },
+      data: { userId: user.id, items, total, mode, ...orderFields, status: 'ACCEPTED', paymentStatus, cartFee, orderBump, stockApplied: true },
     });
     await tx.user.update({
       where: { id: user.id },
@@ -165,6 +193,43 @@ function listAdmin({ status, mode, q, take } = {}) {
   });
 }
 
+/** Karta to'lovi: chek rasmi. Faqat egasi va faqat to'lov kutilayotganda */
+async function saveReceipt(id, userId, file) {
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.order.updateMany({
+      where: { id, userId, paymentStatus: 'WAITING', status: { not: 'CANCELLED' } },
+      data: { paymentStatus: 'REVIEW', receiptAt: new Date() },
+    });
+    if (!count) throw new OrderError('RECEIPT_NOT_ALLOWED', 409);
+    const data = { mime: file.mimetype, data: file.buffer };
+    await tx.receipt.upsert({ where: { orderId: id }, create: { orderId: id, ...data }, update: data });
+    return tx.order.findUnique({ where: { id } });
+  });
+}
+
+const receipt = (orderId) => prisma.receipt.findUnique({ where: { orderId } });
+
+/** Admin: PAID — to'lov tasdiqlandi, WAITING — rad etildi (chek o'chadi, mijoz qayta yuklaydi) */
+async function setPayment(id, next) {
+  if (!['PAID', 'WAITING'].includes(next)) throw new OrderError('BAD_STATUS');
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.order.updateMany({
+      where: { id, status: { not: 'CANCELLED' }, paymentStatus: { in: next === 'PAID' ? ['WAITING', 'REVIEW'] : ['REVIEW', 'PAID'] } },
+      data: next === 'PAID' ? { paymentStatus: 'PAID', countedAt: new Date() } : { paymentStatus: 'WAITING', countedAt: null, receiptAt: null },
+    });
+    if (!count) throw new OrderError('PAYMENT_CHANGED', 409);
+    if (next === 'WAITING') await tx.receipt.deleteMany({ where: { orderId: id } });
+    return tx.order.findUnique({ where: { id }, include: { user: { select: { telegramId: true, language: true } } } });
+  });
+}
+
+/** Statistikaga qachon kiradi: karta — to'lov tasdiqlanganda, naqd (va eski buyurtmalar) — jo'natilganda */
+function countedAt(order, status) {
+  if (status === 'CANCELLED') return null;
+  const counts = order.paymentStatus === 'PAID' || ((order.paymentStatus === 'CASH' || !order.paymentStatus) && status === 'SHIPPING');
+  return counts ? order.countedAt || new Date() : null;
+}
+
 async function setStatus(id, status) {
   if (!STATUSES.includes(status)) throw new OrderError('BAD_STATUS');
   return prisma.$transaction(async (tx) => {
@@ -177,7 +242,7 @@ async function setStatus(id, status) {
     if (deduct || restore) await applyStock(tx, current.items, deduct ? -1 : 1);
     return tx.order.update({
       where: { id },
-      data: { status, ...(deduct ? { stockApplied: true } : {}), ...(restore ? { stockApplied: false } : {}) },
+      data: { status, countedAt: countedAt(current, status), ...(deduct ? { stockApplied: true } : {}), ...(restore ? { stockApplied: false } : {}) },
       include: { user: { select: { telegramId: true, language: true } } },
     });
   });
@@ -231,4 +296,4 @@ async function counts() {
   return Object.fromEntries(rows.map((r) => [r.status, r._count._all]));
 }
 
-module.exports = { priceItems, createForUser, listForUser, listAdmin, setStatus, counts, STATUSES, OrderError };
+module.exports = { priceItems, createForUser, listForUser, listAdmin, setStatus, setPayment, saveReceipt, receipt, counts, STATUSES, OrderError };

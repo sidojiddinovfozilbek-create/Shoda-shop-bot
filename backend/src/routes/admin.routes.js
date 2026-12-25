@@ -9,6 +9,16 @@ r.use(adminAuth);
 r.use(bumpOnWrite);
 r.get('/orders', c.orders);
 r.patch('/orders/:id/status', c.setOrderStatus);
+r.patch('/orders/:id/payment', c.setOrderPayment);
+r.get('/orders/:id/receipt', c.orderReceipt);
+
+r.get('/stats', c.stats);
+
+r.get('/settings', c.settings);
+r.put('/settings', c.updateSettings);
+r.post('/cards', c.createCard);
+r.put('/cards/:id', c.updateCard);
+r.delete('/cards/:id', c.deleteCard);
 
 r.post('/translate', c.translate);
 

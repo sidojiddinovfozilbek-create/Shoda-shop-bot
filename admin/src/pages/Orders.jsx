@@ -1,8 +1,21 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
-import { api, date, errorText, MODE, money, STATUS } from '../api.js';
+import { api, date, errorText, MODE, money, PAYMENT, STATUS, statusName } from '../api.js';
+import { ReceiptModal, ReceiptThumb } from '../components/Receipt.jsx';
 
 const REFRESH_MS = 15000;
 const PAGE = 50;
+
+const isPost = (o) => ['BTS', 'EMU', 'UNEX'].includes(o.delivery);
+const driverText = (d) => [d?.name, d?.phone, d?.car, d?.place].filter(Boolean).join(', ');
+
+/** «Viloyat / manzil» ustuni */
+function Address({ o }) {
+  if (o.delivery === 'PICKUP') return "Do'kondan olib ketadi";
+  if (o.delivery === 'YANDEX') return <>Yandex: {o.address}</>;
+  if (o.delivery === 'DRIVER') return <>Shofyor: {driverText(o.driver)}</>;
+  if (o.btsMode === 'BRANCH') return <>{o.delivery} filiali: {o.region}{o.btsBranch ? <div>{o.btsBranch}</div> : null}</>;
+  return <>{o.delivery} uygacha: {[o.region, o.city, o.address].filter(Boolean).join(', ')}</>;
+}
 
 export default function Orders() {
   const [data, setData] = useState({ orders: [], counts: {} });
@@ -10,6 +23,7 @@ export default function Orders() {
   const [mode, setMode] = useState('');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(null);
+  const [receipt, setReceipt] = useState(null);
   const [error, setError] = useState('');
   const [updated, setUpdated] = useState(null);
   const [limit, setLimit] = useState(PAGE);
@@ -37,7 +51,7 @@ export default function Orders() {
 
   const changeStatus = async (o, next) => {
     if (next === o.status) return;
-    if (!confirm(`#${o.id} holati: «${STATUS[next]}». Mijozga botdan xabar boradi. Davom etasizmi?`)) return;
+    if (!confirm(`#${o.id} holati: «${statusName(next, o.delivery)}». Mijozga botdan xabar boradi. Davom etasizmi?`)) return;
     try {
       await api.patch(`/orders/${o.id}/status`, { status: next });
       load();
@@ -90,12 +104,14 @@ export default function Orders() {
               <th>Rejim</th>
               <th>Viloyat / manzil</th>
               <th>Holat</th>
+              <th>To'lov</th>
+              <th>Chek</th>
             </tr>
           </thead>
           <tbody>
             {data.orders.map((o) => (
               <Fragment key={o.id}>
-                <tr className={`clickable ${o.status === 'NEW' ? 'is-new' : ''}`} onClick={() => setOpen(open === o.id ? null : o.id)}>
+                <tr className="clickable" onClick={() => setOpen(open === o.id ? null : o.id)}>
                   <td><b>#{o.id}</b></td>
                   <td className="nowrap">{date(o.createdAt)}</td>
                   <td>
@@ -117,30 +133,28 @@ export default function Orders() {
                     ))}
                   </td>
                   <td className="nowrap">
-                    <b>{money(o.total)}</b>
-                    {o.deliveryFee > 0 && <div className="muted small">+ BTS ~{money(o.deliveryFee)}</div>}
+                    <b>{money(o.total + o.cartFee)}</b>
+                    {o.cartFee > 0 && <div className="muted small">arava {money(o.cartFee)} bilan</div>}
                   </td>
                   <td><span className={`pill ${o.mode}`}>{MODE[o.mode]}</span></td>
                   <td className="small">
-                    {o.delivery === 'PICKUP' ? (
-                      "Do'kondan olib ketadi"
-                    ) : o.btsMode === 'BRANCH' ? (
-                      <>BTS filiali: {o.region}{o.btsBranch ? <div>{o.btsBranch}</div> : null}</>
-                    ) : (
-                      <>BTS uygacha: {[o.region, o.city, o.address].filter(Boolean).join(', ')}</>
-                    )}
+                    <Address o={o} />
                   </td>
                   <td onClick={(e) => e.stopPropagation()}>
                     <select className={`status-select s-${o.status}`} value={o.status} onChange={(e) => changeStatus(o, e.target.value)}>
-                      {Object.entries(STATUS).map(([k, v]) => (
-                        <option key={k} value={k}>{v}</option>
+                      {Object.keys(STATUS).map((k) => (
+                        <option key={k} value={k}>{statusName(k, o.delivery)}</option>
                       ))}
                     </select>
+                  </td>
+                  <td className="nowrap">{o.paymentStatus ? <b className={`pay p-${o.paymentStatus}`}>{PAYMENT[o.paymentStatus]}</b> : <span className="muted">—</span>}</td>
+                  <td onClick={(e) => e.stopPropagation()}>
+                    {o.receiptAt ? <ReceiptThumb order={o} onOpen={() => setReceipt(o)} /> : <span className="muted">—</span>}
                   </td>
                 </tr>
                 {open === o.id && (
                   <tr className="details">
-                    <td colSpan={9}>
+                    <td colSpan={11}>
                       <div className="order-details">
                         <div className="items">
                           {o.items.map((it, i) => (
@@ -157,14 +171,21 @@ export default function Orders() {
                           ))}
                         </div>
                         <div className="small">
-                          <div><b>Yetkazish:</b> {o.delivery === 'PICKUP' ? "Do'kondan olib ketish (Abu Sahiy E-11)" : o.btsMode === 'HOME' ? 'BTS — uygacha yetkazish' : 'BTS — filialdan olib ketish'}</div>
-                          {o.delivery === 'BTS' && o.btsMode === 'BRANCH' && <div><b>Filial:</b> {o.region}, {o.btsBranch}</div>}
-                          {o.delivery === 'BTS' && o.btsMode !== 'BRANCH' && <div><b>Manzil:</b> {[o.region, o.city, o.address].filter(Boolean).join(', ')}</div>}
+                          <div><b>Yetkazish:</b> {o.delivery === 'PICKUP' ? "Do'kondan olib ketish (Abu Sahiy E-11)" : o.delivery === 'YANDEX' ? 'Yandex (Toshkent shahri)' : o.delivery === 'DRIVER' ? 'Shofyor orqali' : `${o.delivery} — ${o.btsMode === 'HOME' ? 'uygacha yetkazish' : 'filialdan olib ketish'}`}</div>
+                          {isPost(o) && o.btsMode === 'BRANCH' && <div><b>Filial:</b> {o.region}, {o.btsBranch}</div>}
+                          {((isPost(o) && o.btsMode !== 'BRANCH') || o.delivery === 'YANDEX') && <div><b>Manzil:</b> {[o.region, o.city, o.address].filter(Boolean).join(', ')}</div>}
+                          {o.delivery === 'DRIVER' && (
+                            <>
+                              <div><b>Shofyor:</b> {o.driver?.name}, <a href={`tel:${String(o.driver?.phone || '').replace(/[^\d+]/g, '')}`}>{o.driver?.phone}</a></div>
+                              <div><b>Mashina:</b> {o.driver?.car}, {o.driver?.place}</div>
+                              <div><b>Arava puli:</b> {o.cartFee ? money(o.cartFee) : 'kiritilmagan'}</div>
+                            </>
+                          )}
                           {o.comment && <div><b>Izoh:</b> {o.comment}</div>}
                           {o.orderBump && <div><b>Qo'shimcha taklif:</b> qo'shilgan</div>}
                           {o.delivery === 'BTS' && (
                             <div>
-                              <b>BTS narxi (taxminan, 1 kg gacha):</b> {o.deliveryFee ? money(o.deliveryFee) : '—'} · <b>Jami bilan:</b> {money(o.total + (o.deliveryFee || 0))}
+                              <b>BTS narxi (taxminan, 1 kg gacha):</b> {o.deliveryFee ? money(o.deliveryFee) : '—'} (mijoz pochtaning o'ziga to'laydi)
                             </div>
                           )}
                         </div>
@@ -176,12 +197,22 @@ export default function Orders() {
             ))}
             {!data.orders.length && (
               <tr>
-                <td colSpan={9} className="empty">Buyurtmalar yo'q</td>
+                <td colSpan={11} className="empty">Buyurtmalar yo'q</td>
               </tr>
             )}
           </tbody>
         </table>
       </div>
+      {receipt && (
+        <ReceiptModal
+          order={receipt}
+          onClose={() => setReceipt(null)}
+          onDone={() => {
+            setReceipt(null);
+            load();
+          }}
+        />
+      )}
       {data.orders.length >= limit && (
         <div style={{ textAlign: 'center', marginTop: 12 }}>
           <button className="btn" onClick={() => setLimit((l) => l + PAGE)}>Yana {PAGE} ta ko'rsatish</button>

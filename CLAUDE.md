@@ -1,6 +1,6 @@
 # Shoda Shop — Telegram bot + Mini App + Admin Panel
 
-Holat: **2026-12-14**. Mijozga ko'rsatish uchun to'liq ishlaydigan loyiha (hali sotilmagan).
+Holat: **2026-12-25**. Mijozga ko'rsatish uchun to'liq ishlaydigan loyiha (hali sotilmagan).
 
 ## Foydalanuvchi bilan ishlash
 - Foydalanuvchi **kod yozmaydi**, o'zbek tilida (lotin) gaplashadi. Javoblar sodda o'zbekcha, texnik atamasiz.
@@ -47,7 +47,9 @@ Kanallar: @shoda11Y (asosiy, 11.6K), @shoda_shop_uz, @shoda_shop_uz_parfume. Ins
 
 ## Qilingan ishlar
 **Bot:** /start (til tanlash uz/ru/en), Dona/Optom `web_app` tugmalari, menyu tugmasi (har chat uchun yangilanadi),
-telefon (`contact`), buyurtma qabul qilinganda va holat o'zgarganda mijozga xabar (uning tilida, BTS narxi bilan),
+telefon (`contact`). Mijozga (uning tilida): buyurtma tarkibi, yetkazish va jami; kartada «To'lovni yakunlash» tugmasi
+(`/buyurtmalar?pay=<id>` ni ochadi); chek keldi / tasdiqlandi / topilmadi; «Yo'lda» matni yetkazish turiga qarab (`shipping_*`).
+Xabar faqat buyurtma bergan Telegram hisobiga boradi.
 `ADMIN_CHAT_IDS` ga yangi buyurtma xabari, `/reset` (faqat adminlar: onboarding va tilni qayta tiklaydi).
 
 **Mini App:**
@@ -63,9 +65,12 @@ telefon (`contact`), buyurtma qabul qilinganda va holat o'zgarganda mijozga xaba
   (soni < 5), «+» narx yonida, mavsum yozuvi nom tagida. Sevimlilarim sahifasi (`/sevimlilar`, Profildan).
 - Mahsulot oynasi (bottom sheet): galereya, rang→rasm, o'lcham, miqdor (dona/pachka), tarkib, ishlab chiqarilgan
   davlati va sifati (bo'sh bo'lsa ko'rinmaydi).
-- Savatcha/buyurtma: BTS → «filialdan olib ketish» (viloyat → shu viloyat filiallari) yoki «uygacha» (viloyat, tuman,
-  manzil); do'kondan olib ketish. BTS narxi alohida qatorda, jami bilan. Tugagan mahsulot bo'lsa —
-  «Bu mahsulot hozircha mavjud emas — Admin bilan bog'laning» oynasi.
+- Savatcha/buyurtma, yetkazish turlari: **dona** — pochta (BTS, EMU, UNEX) yoki Yandex (faqat Toshkent shahri);
+  **optom** — pochta, do'kondan olib ketish yoki shofyor (ismi, telefoni, mashinasi, joyi + arava puli).
+  Pochtada «filialdan olib ketish» yoki «uygacha». Pochta va Yandex puli jamiga **kirmaydi** (mijoz ularning o'ziga to'laydi),
+  arava puli kiradi. Tugagan mahsulot bo'lsa — «Bu mahsulot hozircha mavjud emas — Admin bilan bog'laning» oynasi.
+- To'lov (`PaymentView.tsx`): kartaga o'tkazma → chek rasmini yuklash → Admin tasdiqlaydi yoki rad etadi. Naqd faqat do'kondan
+  olib ketish va shofyorda. Keyinroq ham to'lash mumkin («Mening buyurtmalarim»).
 - Profil: avatar, telefon, Mening buyurtmalarim (katta, qalin), Dona/Optom, til, mavzu, menejer, Telegram kanal (@shoda11Y),
   Instagram, manzil. Buyurtma holatlari Admin'dagi ranglarda.
 - Ikonkalar foydalanuvchi bergan (Pinterest) — `public/icons/*.png`, rangi mavzudan (`--primary`) CSS mask bilan.
@@ -75,6 +80,10 @@ telefon (`contact`), buyurtma qabul qilinganda va holat o'zgarganda mijozga xaba
 15 s yangilanish, «Yana 50 ta»), Mahsulotlar (CRUD, Mavjud/Tugagan, rasm bosilsa «Asosiy qilish»/«O'chirish»,
 chegirma narxi dona/optom, mahsulot soni, tavsiya/asosiy rasm belgisi, davlat/sifat), Kategoriyalar (sudrab tartiblash,
 takrorlanmaydigan tartib raqami), Hikoyalar (bir nechta video/rasm, mahsulot biriktirish).
+Buyurtmalarda «To'lov» va «Chek» ustunlari (chek bosilsa — Tasdiqlash / Rad etish; tasdiqlashdan oldin pul tushganini bankda tekshirish).
+**Statistika** (`Stats.jsx`, `models/Stats.js`): oylik/yillik tushum, buyurtmalar, sotilgan dona, optom ulushi, mahsulot va kategoriya
+reytingi. `Order.countedAt` bo'yicha (Toshkent vaqti): karta — to'lov tasdiqlanganda, naqd — jo'natilganda; bekor qilingan kirmaydi.
+**Sozlamalar** (`Settings.jsx`): to'lov kartalari (`PaymentCard`) va arava puli (`Setting.cartFee`).
 **Avtomatik tarjima:** faqat o'zbekcha yoziladi — ruscha/inglizcha o'zi to'ladi (`utils/translate.js`, Google gtx, kalitsiz),
 saqlashda server ham bo'sh joylarni tarjima qiladi.
 
@@ -84,6 +93,12 @@ ombor: Mini App'da buyurtma berilishi bilan kamayadi (yetmasa — qabul qilinmay
 Admin'da yuklangan fayllar **bazada** (`Upload` jadvali, Range bilan) — Render diski doimiy emas;
 video javoblarida `CDN-Cache-Control: no-store` (Vercel bo'lakli javoblarni keshlab videoni buzardi).
 
+**Buyurtma holatlari:** faqat `ACCEPTED` (berilishi bilan), `SHIPPING` (do'kondan olib ketishda «Tayyor»), `CANCELLED`.
+`NEW` va `DELIVERED` bazada bor, lekin ishlatilmaydi. To'lov: `CASH`, `WAITING`, `REVIEW`, `PAID`; eski buyurtmalarda bo'sh.
+Chek rasmi `Receipt` jadvalida, ochiq havolasi yo'q (faqat Admin tokeni bilan). Migratsiya: `20261225150000_payment_delivery_stats`.
+
+**Pochtalar:** `backend/src/config/posts.js` — BTS (405), EMU (218), UNEX (47) filiallari `backend/src/data/*-branches.json` da,
+manbalari fayl boshida yozilgan. EMU va UNEX narxi ko'rsatilmaydi (pochta hisoblaydi). `/api/bts` — eski ilova uchun qoldirilgan.
 **BTS:** `backend/src/data/bts-branches.json` (405 filial, bts.uz «Ofislarimiz»), `backend/src/config/bts.js`
 (tarif karta 15.07.2025: zona Toshkentdan, 1 kg gacha filialgacha 24–38 ming, uygacha +30 000). Narx taxminiy.
 
@@ -93,6 +108,8 @@ video javoblarida `CDN-Cache-Control: no-store` (Vercel bo'lakli javoblarni kesh
 - Ngrok o'rniga **Cloudflare quick tunnel** (lokal) — ngrok «Visit Site» oraliq sahifasi tufayli.
 - Bot **webhook** — Render Free uxlasa ham Telegram uyg'otadi.
 - Yuklangan fayllar bazada — qo'shimcha hisob (Cloudinary/S3) talab qilmaslik uchun. Neon Free 0.5 GB chegarasi bor.
+- To'lov — qo'lda: mijoz kartaga o'tkazadi, chekni Admin tekshiradi. Click/Payme kabi onlayn to'lov tizimi ulanmagan.
+- Karta raqamlari faqat Admin Paneldan kiritiladi, kodga yozilmaydi.
 - Chegirma: **chegirma narxi** kiritiladi (foiz o'zi hisoblanadi). `Product.discountPercent` va `oldPrice*` ustunlari
   bazada qolgan, lekin ishlatilmaydi.
 - `ADMIN_CHAT_IDS` da faqat foydalanuvchining o'z ID'si — Shoda1/Shoda2 ga xabar loyiha topshirilguncha yoqilmaydi.
@@ -100,6 +117,7 @@ video javoblarida `CDN-Cache-Control: no-store` (Vercel bo'lakli javoblarni kesh
   Optom narxi = dona narxi va pachka = 6 — **vaqtinchalik**; pinuarlar narxi namuna (30 000 / 25 000).
 
 ## Qolgan ishlar
+- [ ] Admin → Sozlamalar'da to'lov kartasi va arava puli kiritilganini tekshirish (kartasiz mijozga «menejerga yozing» chiqadi).
 - [ ] **Alfa Trade Center** koordinatalari (foydalanuvchidan Google Maps havolasi) → `miniapp/src/lib/locations.ts`.
 - [ ] Abu Sahiy belgisini aniq joyga qo'yish (hozir umumiy koordinata).
 - [ ] «Mahsulotlarimiz» klipi: yozuvlar «Katalogga o'tish» tugmasi ostida qolyapti va faqat o'zbekcha — qayta yasash/3 tilda.

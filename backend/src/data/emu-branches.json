@@ -1,0 +1,1342 @@
+{
+ "source": "https://emu.uz/uz/offices",
+ "fetchedAt": "2026-12-25",
+ "regions": {
+  "andijon": [
+   {
+    "code": "EMU332",
+    "name": "Baliqchi",
+    "district": "Baliqchi tumani",
+    "address": "Baliqchi shoh ko'chasi, 8 (Namangan pitak yonida A.Qodirov ko'chasi 704)"
+   },
+   {
+    "code": "EMU280",
+    "name": "Oltinko'l",
+    "district": "Oltinko'l tumani",
+    "address": "Oltinko'l ko'chasi, 64 (Akmal Farm aptekasi ro'parasida)"
+   },
+   {
+    "code": "EMU050",
+    "name": "Shahrixon",
+    "district": "Shahrixon tumani",
+    "address": "Yangi Toshkent ko'chasi, 2, Shahrixon (Hotira maydoni Motamsaro ona xaykali)"
+   },
+   {
+    "code": "EMU081",
+    "name": "Marhamat",
+    "district": "Marhamat tumani",
+    "address": "Mustaqillik ko'chasi, 84 (Motamsaro ona haykali)"
+   },
+   {
+    "code": "EMU094",
+    "name": "Xo'jaobod",
+    "district": "Xo'jaobod tumani",
+    "address": "Alisher Navoiy ko'chasi, 10 (Xo'jaobod buyum bozori yonida)"
+   },
+   {
+    "code": "EMU102",
+    "name": "Asaka",
+    "district": "Asaka tumani",
+    "address": "Umid ko'chasi, 90"
+   },
+   {
+    "code": "EMU340",
+    "name": "Bo'ston",
+    "district": "Bo'z tumani",
+    "address": "ulitsa Amira Temura, 88А (Avtovokzal)"
+   },
+   {
+    "code": "EMU348",
+    "name": "Buloqboshi",
+    "district": "Buloqboshi tumani",
+    "address": "Mirza Kalom Ismoiliy ko'chasi, 1 (Dexqon bozori kirish eshigi yonida)"
+   },
+   {
+    "code": "EMU353",
+    "name": "Jalaquduq",
+    "district": "Jalaquduq tumani",
+    "address": "O'zbekiston ko'chasi, 57"
+   },
+   {
+    "code": "EMU095",
+    "name": "Izboskan",
+    "district": "Izboskan tumani",
+    "address": "Ch. Azimov ko'chasi, 51 (Ipoteka bank ro'parasi)"
+   },
+   {
+    "code": "EMU056",
+    "name": "Chinobod",
+    "district": "Baliqchi tumani",
+    "address": "Xidirov ko'chasi, 2, Chinobod (Restoran \"Chinobod\")"
+   },
+   {
+    "code": "EMU027",
+    "name": "Andijon Eski shahar",
+    "district": "Andijon shahri",
+    "address": "O'zbekiston ko'chasi, 56 (Magazin \"Olimpik\")"
+   },
+   {
+    "code": "EMU003",
+    "name": "Andijon Yangi shahar",
+    "district": "Andijon shahri",
+    "address": "Amir Temur shoh ko'chasi, 11 (Muhammad Yusuf maktabi qarshisida)"
+   },
+   {
+    "code": "EMU303",
+    "name": "Kuyganyor",
+    "district": "Andijon tumani",
+    "address": "A. Qodiriy ko'chasi, 74, Kuyganyor (Davlat xizmatlari markazi ro'parasida)"
+   },
+   {
+    "code": "EMU360",
+    "name": "Paxtaobod",
+    "district": "Paxtaobod tumani",
+    "address": "Z. Xabibiy ko'chasi, Paxtaobod"
+   },
+   {
+    "code": "EMU040",
+    "name": "Andijon Chem",
+    "district": "Andijon shahri",
+    "address": "Sog'lom Avlod 6-ko'chasi, 172 (Chem)"
+   },
+   {
+    "code": "EMU060",
+    "name": "Qo'rg'ontepa",
+    "district": "Qo'rg'ontepa tumani",
+    "address": "Mustaqillik ko'chasi, 72 (Restoran \"Shoxsaroy\")"
+   },
+   {
+    "code": "EMU363",
+    "name": "Xonobod",
+    "district": "Xonobod shahri",
+    "address": "Xonobod ko'chasi, 134, Xonobod (Xonobod shaxar Kashtan savdo markazi ro'parasida)"
+   },
+   {
+    "code": "EMU366",
+    "name": "Oqoltin",
+    "district": "Ulug'nor tumani",
+    "address": "Oqoltin shaharchasi, Navoiy shoh ko'chasi, 2"
+   }
+  ],
+  "sirdaryo": [
+   {
+    "code": "EMU343",
+    "name": "Guliston Oxunboboyev",
+    "district": "Guliston shahri",
+    "address": "Toshkent Yo'li ko'chasi, 1"
+   },
+   {
+    "code": "EMU338",
+    "name": "Sardoba",
+    "district": "Sardoba tumani",
+    "address": "Do'stlik ko'chasi, 34, Paxtaobod (Avtoshoxbekat, Do'stlik ko'chasi, 33)"
+   },
+   {
+    "code": "EMU007",
+    "name": "Guliston vokzal",
+    "district": "Guliston shahri",
+    "address": "Sayxun ko'chasi, 2 (R.Bosimova maktabi)"
+   },
+   {
+    "code": "EMU357",
+    "name": "Dehqonobod",
+    "district": "Guliston tumani",
+    "address": "Sirdaryo ko'chasi, 44 (Dehqon bozori)"
+   },
+   {
+    "code": "EMU276",
+    "name": "Yangiyer",
+    "district": "Yangiyer shahri",
+    "address": "Amir Temur ko'chasi, 98 (Chorraha, Artel magazin)"
+   },
+   {
+    "code": "EMU106",
+    "name": "Boyovut",
+    "district": "Boyovut tumani",
+    "address": "Tinchlik ko'chasi (PMK 4 Gril)"
+   },
+   {
+    "code": "EMU313",
+    "name": "Shirin",
+    "district": "Shirin shahri",
+    "address": "Xalqlar Do'stligi ko'chasi, 22 (Avtovokzal, Xalqlar Do'stligi ko'chasi, 22)"
+   },
+   {
+    "code": "EMU359",
+    "name": "Sayxunobod",
+    "district": "Sayxunobod tumani",
+    "address": "Shodlik ko'chasi, 3"
+   },
+   {
+    "code": "EMU283",
+    "name": "Sirdaryo",
+    "district": "Sirdaryo tumani",
+    "address": "Guliston ko'chasi (Shoxbekat)"
+   },
+   {
+    "code": "EMU301",
+    "name": "Baxt",
+    "district": "Sirdaryo tumani",
+    "address": "Bobur ko'chasi, Baxt, Sirdaryo tumani (Xavas supermarket)"
+   }
+  ],
+  "fargona": [
+   {
+    "code": "EMU073",
+    "name": "Farg'ona Yormozor",
+    "district": "Farg'ona shahri",
+    "address": "Ahmad Al-Farg'oniy shoh ko'chasi, 261 (8-oilaviy poliklinika)"
+   },
+   {
+    "code": "EMU090",
+    "name": "Quqon Navoiy",
+    "district": "Qo'qon shahri",
+    "address": "Alisher Navoiy ko'chasi, 44В (Bo'ston mahalla)"
+   },
+   {
+    "code": "EMU028",
+    "name": "Margilan",
+    "district": "Marg'ilon shahri",
+    "address": "Mustaqillik ko'chasi, 326 (O'ram oshxonasi)"
+   },
+   {
+    "code": "EMU285",
+    "name": "Bag'dod",
+    "district": "Bag'dod tumani",
+    "address": "Mustaqillik ko'chasi, 13, Bag'dod (Texnomart va Ishonch to'g'risida)"
+   },
+   {
+    "code": "EMU072",
+    "name": "Farg'ona Qirguli",
+    "district": "Farg'ona shahri",
+    "address": "Yangi Asr ko'chasi, 21B (Issiq non \"Pelikan\")"
+   },
+   {
+    "code": "EMU321",
+    "name": "Quvasoy",
+    "district": "Quvasoy shahri",
+    "address": "Alisher Navoiy ko'chasi, 24 (Dehqon bozori po'parasi)"
+   },
+   {
+    "code": "EMU111",
+    "name": "Rishton",
+    "district": "Rishton tumani",
+    "address": "Rishton ko'chasi, 11"
+   },
+   {
+    "code": "EMU310",
+    "name": "Buvayda",
+    "district": "Buvayda tumani",
+    "address": "Nurli Yo'l ko'chasi, 937A (Universalbank yonida A.Navoiy ko'chasi, 34)"
+   },
+   {
+    "code": "EMU006",
+    "name": "Quqon Charhiy",
+    "district": "Qo'qon shahri",
+    "address": "Movarounnahr ko'chasi, 13B (\"Osiyo\" restorani)"
+   },
+   {
+    "code": "EMU334",
+    "name": "Furqat",
+    "district": "Furqat tumani",
+    "address": "Navbahor ko'chasi, 695 (Yoshlar bekati)"
+   },
+   {
+    "code": "EMU035",
+    "name": "Quqon bozor",
+    "district": "Qo'qon shahri",
+    "address": "Usmon Nosir ko'chasi, 67 (\"Hunarmandlar\" bozori, 7 blok, №11 magazin)"
+   },
+   {
+    "code": "EMU361",
+    "name": "Vodil",
+    "district": "Farg'ona tumani",
+    "address": "Peshvozov ko'chasi, 84"
+   },
+   {
+    "code": "EMU112",
+    "name": "Uchko'prik",
+    "district": "Uchko'prik tumani",
+    "address": "Shodlik ko'chasi, 83 (Texnomart yonida)"
+   },
+   {
+    "code": "EMU239",
+    "name": "Yaypan",
+    "district": "O'zbekiston tumani",
+    "address": "Ziyokor ko'chasi, 27 (Xokimiyat va Xalq banki Ziyokor ko'chasi, 27)"
+   },
+   {
+    "code": "EMU350",
+    "name": "Yozyovon",
+    "district": "Yozyovon tumani",
+    "address": "Alisher Navoiy ko'chasi, 4 (A'lo cosmetic)"
+   },
+   {
+    "code": "EMU268",
+    "name": "Beshariq",
+    "district": "Beshariq tumani",
+    "address": "Beshariq, Oltin Vodiy ko'chasi, 45"
+   },
+   {
+    "code": "EMU374",
+    "name": "Toshloq",
+    "district": "Toshloq tumani",
+    "address": "Alisher Navoiy ko'chasi, 83A (Sadda masjidi yonida)"
+   },
+   {
+    "code": "EMU005",
+    "name": "Farg'ona Festival",
+    "district": "Farg'ona shahri",
+    "address": "Qomus ko'chasi, 18 (ТЦ CENTRAL FESTIVAL)"
+   },
+   {
+    "code": "EMU320",
+    "name": "Oltiariq",
+    "district": "Oltiariq tumani",
+    "address": "O'zbekiston ko'chasi 113 (Tuman prokuraturasi yonida)"
+   },
+   {
+    "code": "EMU235",
+    "name": "Quva",
+    "district": "Kuva tumani",
+    "address": "Ahmad Yassaviy ko'chasi, 44 (Avtovokzal)"
+   }
+  ],
+  "xorazm": [
+   {
+    "code": "EMU093",
+    "name": "Urganch Sholikor",
+    "district": "Urganch shahri",
+    "address": "Tadbirkorlar ko'chasi, 52, Sholikor mahallasi (Turk bozori)"
+   },
+   {
+    "code": "EMU362",
+    "name": "Pitnak",
+    "district": "Tuproqqal'a tumani",
+    "address": "Xalqlar Do'stligi 1-tor ko'chasi, 1/54"
+   },
+   {
+    "code": "EMU299",
+    "name": "Bog'ot",
+    "district": "Bog'ot tumani",
+    "address": "O'zbekiston ko'chasi, 11 (Aviakassa)"
+   },
+   {
+    "code": "EMU368",
+    "name": "Yangiariq",
+    "district": "Yangiariq tumani",
+    "address": "Urganch ko'chasi, 24 (Ulug'bek ko'chasi, 80)"
+   },
+   {
+    "code": "EMU045",
+    "name": "Xiva",
+    "district": "Xiva tumani",
+    "address": "Amir Temur ko'chasi, 13 (ZAGS)"
+   },
+   {
+    "code": "EMU013",
+    "name": "Urganch Gastronom",
+    "district": "Urganch shahri",
+    "address": "Al-Xorazmiy shoh ko'chasi, 67 (Milliy bank)"
+   },
+   {
+    "code": "EMU273",
+    "name": "Xonqa",
+    "district": "Xonqa tumani",
+    "address": "Xalqlar Do'stligi ko'chasi, 25 (Xalq banki yonida)"
+   },
+   {
+    "code": "EMU107",
+    "name": "Gurlan",
+    "district": "Gurlan tumani",
+    "address": "Mustaqillik ko'chasi, 619, Gurlan"
+   },
+   {
+    "code": "EMU046",
+    "name": "Hazarasp",
+    "district": "Xazorasp tumani",
+    "address": "E. Gayazov ko'chasi, 18, Hazorasp (Everbest IT Academy)"
+   },
+   {
+    "code": "EMU098",
+    "name": "Qo'shko'pir",
+    "district": "Qo'shko'pir tumani",
+    "address": "Sharof Rashidov ko'chasi, 49А"
+   },
+   {
+    "code": "EMU274",
+    "name": "Shovot",
+    "district": "Shovot tumani",
+    "address": "Komiljon Otaniyozov ko'chasi, 64, Shavat"
+   },
+   {
+    "code": "EMU367",
+    "name": "Yangibozor",
+    "district": "Yangibozor tumani",
+    "address": "Bog'zor ko'chasi, 7A"
+   },
+   {
+    "code": "EMU062",
+    "name": "Urganch Mash'al",
+    "district": "Urganch shahri",
+    "address": "Yog'du ko'chasi, 8 (Coca-cola zavodi)"
+   }
+  ],
+  "toshkent_sh": [
+   {
+    "code": "EMU267",
+    "name": "Feruza",
+    "district": "Mirzo Ulug'bek tumani",
+    "address": "1-Feruza dahasi, 32 (Navroz bozori yonida)"
+   },
+   {
+    "code": "EMU115",
+    "name": "Ibn Sino",
+    "district": "Shayxontohur tumani",
+    "address": "2-Ibn Sino dahasi, 1A, Shayxontohur tumani (Yangi Ibn-Sino Shopping Center)"
+   },
+   {
+    "code": "EMU097",
+    "name": "Massiv-5 Qo'yliq",
+    "district": "Sergeli tumani",
+    "address": "Xonobodtepa shoh ko'chasi, 20A"
+   },
+   {
+    "code": "EMU026",
+    "name": "Shahriston",
+    "district": "Yunusobod tumani",
+    "address": "Chinobod ko'chasi, 2 (Metro \"Shaxriston\")"
+   },
+   {
+    "code": "EMU079",
+    "name": "Fulfillment",
+    "district": "Yangihayot tumani",
+    "address": "Rayhon ko'chasi, 107/5 (INDEX 5-qator)"
+   },
+   {
+    "code": "EMU084",
+    "name": "Vatan",
+    "district": "Uchtepa tumani",
+    "address": "26-mavze, 29A (Vatan metan zapravkasi ro'parasida)"
+   },
+   {
+    "code": "EMU066",
+    "name": "Yunusobod",
+    "district": "Yunusobod tumani",
+    "address": "Nurmakon mahalla fuqarolar yig'ini, 51 (Yunusabad Gallery)"
+   },
+   {
+    "code": "EMU033",
+    "name": "O'rikzor",
+    "district": "Uchtepa tumani",
+    "address": "Yusuf Sakkokiy ko'chasi, 66В (\"O'rikzor\" kiyim bozori)"
+   },
+   {
+    "code": "EMU001",
+    "name": "Shota Rustaveli",
+    "district": "Yakkasaroy tumani",
+    "address": "Shota Rustaveli ko'chasi, 37 (\"Tim's\" kafe)"
+   },
+   {
+    "code": "EMU067",
+    "name": "Malika",
+    "district": "Shayxontohur tumani",
+    "address": "Kichik halqa yo'li, 57 (“Malika” maishiy texnika bozori)"
+   },
+   {
+    "code": "EMU068",
+    "name": "Sebzor",
+    "district": "Olmazor tumani",
+    "address": "Soybo'yi ko'chasi, 4A (Korzinka - Sebzor)"
+   },
+   {
+    "code": "EMU059",
+    "name": "Kadysheva",
+    "district": "Yashnobod tumani",
+    "address": "1-mavze, 116 (Xalqbank)"
+   },
+   {
+    "code": "EMU335",
+    "name": "Chorsu",
+    "district": "Shayxontohur tumani",
+    "address": "Langar ko'chasi, 14 (Chorsuv \"Florensiya\" to'yhonasi yonida)"
+   },
+   {
+    "code": "EMU031",
+    "name": "Bek baraka",
+    "district": "Chilonzor tumani",
+    "address": "Mustaqillik ko'chasi, 4, Eshong'uzor shaharchasi (\"Bek baraka\" savdo markazi)"
+   },
+   {
+    "code": "EMU078",
+    "name": "Mirzo Ulugbek",
+    "district": "Mirzo Ulug'bek tumani",
+    "address": "Muhammad Yusuf ko'chasi, 1 (EVOS Parkent bozori)"
+   },
+   {
+    "code": "EMU021",
+    "name": "Qatortol",
+    "district": "Chilonzor tumani",
+    "address": "5-mavze, 29, Chilonzor dahasi (\"Parus\" savdo markazi)"
+   },
+   {
+    "code": "EMU298",
+    "name": "Qoraqamish",
+    "district": "Olmazor tumani",
+    "address": "Qoraqamish 2-ko'chasi, 2A (SGB Markaziy harbiy gospitali)"
+   },
+   {
+    "code": "EMU036",
+    "name": "Sergeli",
+    "district": "Sergeli tumani",
+    "address": "Sergeli-8A dahasi, 17 (\"Lavanda\" saloni)"
+   },
+   {
+    "code": "EMU034",
+    "name": "Zelyoniy bozor",
+    "district": "Mirabad tumani",
+    "address": "Surxon ko'chasi, 29 (Oriyentr: Greenwich turar joy mavzesi, Mirobod tumani, Sarakulka, Zelyonniy bozor)"
+   }
+  ],
+  "buxoro": [
+   {
+    "code": "EMU082",
+    "name": "Buxoro Mikrorayon",
+    "district": "Buxoro shahri",
+    "address": "Mirzo Abdulazim Somiy ko'chasi, 48/1 (7-mikro rayon, Klinika ZarMed)"
+   },
+   {
+    "code": "EMU288",
+    "name": "Galaosiyo",
+    "district": "Buxoro tumani",
+    "address": "Oybek ko'chasi, 179 (Galaosiyo dehqon bozori)"
+   },
+   {
+    "code": "EMU011",
+    "name": "Buxoro Vokzal",
+    "district": "Buxoro shahri",
+    "address": "Jalol Ikromiy ko'chasi, 19 (Ucell kompaniyasi)"
+   },
+   {
+    "code": "EMU087",
+    "name": "Jondor",
+    "district": "Jondor tumani",
+    "address": "Mahmud Tarobiy ko'chasi, 67A (Istirohat bog'i)"
+   },
+   {
+    "code": "EMU065",
+    "name": "Peshku",
+    "district": "Peshku tumani",
+    "address": "Tinchlik ko'chasi, 2 (Magazin New Brend)"
+   },
+   {
+    "code": "EMU042",
+    "name": "Buxoro Karvonbozor",
+    "district": "Buxoro shahri",
+    "address": "Gazli shossesi, 121, Buxoro (Kafe \"Sayqal\")"
+   },
+   {
+    "code": "EMU088",
+    "name": "Qorako'l",
+    "district": "Qorako'l tumani",
+    "address": "Chekirchi ko'chasi, 154, Qorako'l (Gullar Chehrasi)"
+   },
+   {
+    "code": "EMU104",
+    "name": "Olot",
+    "district": "Olot tumani",
+    "address": "Ma'rifat ko'chasi, 25, Olot, Buxoro viloyati"
+   },
+   {
+    "code": "EMU272",
+    "name": "Qorovulbozor",
+    "district": "Qorovulbozor tumani",
+    "address": "Geologlar ko'chasi, 2"
+   },
+   {
+    "code": "EMU054",
+    "name": "Romitan",
+    "district": "Romitan tumani",
+    "address": "Amir Temur ko'chasi, 12 (Romitan bozori)"
+   },
+   {
+    "code": "EMU266",
+    "name": "Shofirkon",
+    "district": "Shofirkon tumani",
+    "address": "Muxtor Ashrafiy ko'chasi, 27, Shofirkon (Xalq banki yonida)"
+   },
+   {
+    "code": "EMU047",
+    "name": "Kogon",
+    "district": "Kogon tumani",
+    "address": "Buxoro shoh ko'chasi, 46 (Церковь)"
+   },
+   {
+    "code": "EMU355",
+    "name": "Vobkent",
+    "district": "Vobkent tumani",
+    "address": "Imom al-Buxoriy ko'chasi, 16A (Tuman hokimligi qarshisida)"
+   },
+   {
+    "code": "EMU032",
+    "name": "Gijduvon",
+    "district": "G'ijduvon tumani",
+    "address": "G'ijduvon, Yusuf Hamadoniy ko'chasi, 90 (\"Artel\" servis markazi)"
+   }
+  ],
+  "qashqadaryo": [
+   {
+    "code": "EMU364",
+    "name": "Shahrisabz Chinor Tagi",
+    "district": "Shahrisabz tumani",
+    "address": "Chilonzor ko'chasi, 89 (Chinor Tagi)"
+   },
+   {
+    "code": "EMU346",
+    "name": "Kasbi",
+    "district": "Kasbi tumani",
+    "address": "Mustaqillik ko'chasi, 22, Mug'lon (Tuman Hokimligi Mustaqillik ko'chasi, 22)"
+   },
+   {
+    "code": "EMU051",
+    "name": "Guzor",
+    "district": "G'uzor tumani",
+    "address": "O'zbekiston ko'chasi, 3/14 (\"Yoshlik\" supermarket)"
+   },
+   {
+    "code": "EMU308",
+    "name": "Qamashi",
+    "district": "Qamashi tumani",
+    "address": "Amir Temur ko'chasi, 62 (Chilonzor savdo markazi ro'parasi)"
+   },
+   {
+    "code": "EMU318",
+    "name": "Nishon",
+    "district": "Nishon tumani",
+    "address": "O'zbekiston ko'chasi, 49"
+   },
+   {
+    "code": "EMU247",
+    "name": "Beshkent",
+    "district": "Qarshi tumani",
+    "address": "Amir Temur ko'chasi, 26, Beshkent (Uztelecom to'g'risida)"
+   },
+   {
+    "code": "EMU286",
+    "name": "Karashina",
+    "district": "Dehqonobod tumani",
+    "address": "Semurg' ko'chasi, 2, Dehqonobod (Avtovokzal)"
+   },
+   {
+    "code": "EMU351",
+    "name": "Muborak",
+    "district": "Muborak tumani",
+    "address": "Muborak ko'chasi, 179"
+   },
+   {
+    "code": "EMU345",
+    "name": "Mirishkor",
+    "district": "Mirishkor tumani",
+    "address": "X.X. Niyoziy ko'chasi, 2, Yangi Mirishkor (Xalq banki)"
+   },
+   {
+    "code": "EMU009",
+    "name": "Qarshi Komilon",
+    "district": "Qarshi shahri",
+    "address": "Islom Karimov ko'chasi, 295 (Infin Bank)"
+   },
+   {
+    "code": "EMU086",
+    "name": "Koson",
+    "district": "Koson tumani",
+    "address": "Kuxna Kal'a ko'chasi, 36 (Tumor choyhona ro'parasi)"
+   },
+   {
+    "code": "EMU075",
+    "name": "Kitob",
+    "district": "Kitob tumani",
+    "address": "Buyuk Ipak yo'li ko'chasi, 44 (Anor kafe)"
+   },
+   {
+    "code": "EMU018",
+    "name": "Shahrisabz Navro'z bog'i",
+    "district": "Shahrisabz tumani",
+    "address": "Ipak Yo'li ko'chasi, 107 (Bolalar yuqumli kasalliklari shifohonasi)"
+   },
+   {
+    "code": "EMU302",
+    "name": "Yakkabog'",
+    "district": "Yakkabog' tumani",
+    "address": "Amir Temur ko'chasi, 63 B (Davlat xizmatlari Markazi (Yagona Darcha) ro'parasi)"
+   },
+   {
+    "code": "EMU091",
+    "name": "Qarshi Osiyo Bozor",
+    "district": "Qarshi shahri",
+    "address": "Jayhun ko'chasi, 7/75 (ALMAZ mehmonxonasi qarshisida)"
+   },
+   {
+    "code": "EMU279",
+    "name": "Chiroqchi",
+    "district": "Chiroqchi tumani",
+    "address": "Mustaqillik ko'chasi, 30А (Soliq idorasi yonida)"
+   },
+   {
+    "code": "EMU312",
+    "name": "Ko'kdala",
+    "district": "Ko'kdala tumani",
+    "address": "Umar Xayyom ko'chasi,, 2 (Tuman hokimiyati yonida Umar Xayyom ko'chasi, 2)"
+   }
+  ],
+  "jizzax": [
+   {
+    "code": "EMU109",
+    "name": "Jizzax Xayrabod",
+    "district": "Jizzax shahri",
+    "address": "D. Yovkacharov ko'chasi, 5"
+   },
+   {
+    "code": "EMU287",
+    "name": "Arnasoy",
+    "district": "Arnasoy tumani",
+    "address": "G'oliblar shaharchasi (Dexqon bozori, Furqat ko'chasi, 2, Голиблар)"
+   },
+   {
+    "code": "EMU294",
+    "name": "Baxmal",
+    "district": "Baxmal tumani",
+    "address": "Navbahor ko'chasi, 338 (Bahmal tumani Milliy Gvardiya)"
+   },
+   {
+    "code": "EMU339",
+    "name": "Zarbdor",
+    "district": "Zarbdor tumani",
+    "address": "Mustaqillik shoh ko'chasi (Tuman prokuraturasi ro'parasida)"
+   },
+   {
+    "code": "EMU354",
+    "name": "Paxtakor",
+    "district": "Paxtakor tumani",
+    "address": "Do'stlik avtomobil yo'li, Paxtakor (Davlat soliq inspeksiyasi)"
+   },
+   {
+    "code": "EMU319",
+    "name": "Sharof Rashidov",
+    "district": "Sharof Rashidov tumani",
+    "address": "Shifokor ko'chasi, 109 (Agrobank binosi yonida)"
+   },
+   {
+    "code": "EMU101",
+    "name": "Zomin",
+    "district": "Zomin tumani",
+    "address": "Mustaqillik ko'chasi, 42, Qayirma MFY, Zomin tumani"
+   },
+   {
+    "code": "EMU347",
+    "name": "Zafarobod",
+    "district": "Zafarobod tumani",
+    "address": "Mustaqillik ko'chasi, 46А (Xalq banki yonida, Mustaqillik ko'chasi, 46)"
+   },
+   {
+    "code": "EMU264",
+    "name": "Gagarin",
+    "district": "Mirzacho'l tumani",
+    "address": "O'zbekiston ko'chasi, 1, Gagarin (7Ya market chorrahasi)"
+   },
+   {
+    "code": "EMU375",
+    "name": "Yangiobod",
+    "district": "Yangiobod tumani",
+    "address": "Mustaqillik ko'chasi, 5, Yangiabad"
+   },
+   {
+    "code": "EMU008",
+    "name": "Jizzax Zargarlik",
+    "district": "Jizzax shahri",
+    "address": "Zargarlik dahasi, 14А (Agrobank)"
+   },
+   {
+    "code": "EMU333",
+    "name": "Do'stlik",
+    "district": "Do'stlik tumani",
+    "address": "Do'stlik ko'chasi (Oqdaryo ko'chasi, 3)"
+   },
+   {
+    "code": "EMU356",
+    "name": "Forish",
+    "district": "Forish tumani",
+    "address": "Fayzobod ko'chasi, 416 (Osiyo savdo majmuasi ro'parasida)"
+   },
+   {
+    "code": "EMU076",
+    "name": "G'allaorol",
+    "district": "G'allaorol tumani",
+    "address": "Mustaqillik ko'chasi, 1 (Sarbozor)"
+   }
+  ],
+  "samarqand": [
+   {
+    "code": "EMU261",
+    "name": "Juma",
+    "district": "Pastdarg'om tumani",
+    "address": "O'rdashev ko'chasi, Juma (Prokratura qarama qarshisi)"
+   },
+   {
+    "code": "EMU365",
+    "name": "Ziyovuddin",
+    "district": "Paxtachi tumani",
+    "address": "Istiqlol ko'chasi, 59 (Hokimiyat to'g'risida)"
+   },
+   {
+    "code": "EMU378",
+    "name": "Kattaqorgon Eski shahar",
+    "district": "Kattaqo'rg'on tumani",
+    "address": "Buxoro ko'chasi, 6, Kattaqo'rg'on (Eski shahar)"
+   },
+   {
+    "code": "EMU002",
+    "name": "Samarqand Ulug'bek",
+    "district": "Samarqand shahri",
+    "address": "Samarqand halqa yo'li, 2А (\"Ulug'bek\" bekati)"
+   },
+   {
+    "code": "EMU020",
+    "name": "Kattaqorgon",
+    "district": "Kattaqo'rg'on tumani",
+    "address": "Alisher Navoiy ko'chasi, 189/4 (Mikrokreditbank)"
+   },
+   {
+    "code": "EMU304",
+    "name": "Chelak",
+    "district": "Payariq tumani",
+    "address": "Istiqlol ko'chasi, 74 (Chelak soliq idorasi)"
+   },
+   {
+    "code": "EMU085",
+    "name": "Samarqand Panjakent",
+    "district": "Samarqand shahri",
+    "address": "Panjakent ko'chasi, 182 (Musiqa maktabi)"
+   },
+   {
+    "code": "EMU282",
+    "name": "Nurobod",
+    "district": "Nurobod tumani",
+    "address": "Usmonov ko'chasi, 17, Nurobod (Nuro supermarket)"
+   },
+   {
+    "code": "EMU344",
+    "name": "Payshanba",
+    "district": "Kattaqo'rg'on tumani",
+    "address": "Alisher Navoiy ko'chasi, 17, Payshanba shaharchasi (Alisher Navoiy Hiyoboni Ro'parasi A.Navoiy ko'chasi, 21)"
+   },
+   {
+    "code": "EMU265",
+    "name": "Oqtosh",
+    "district": "Narpay tumani",
+    "address": "Alisher Navoiy ko'chasi, 20/8, Oqtosh (Oqtosh parki yonida)"
+   },
+   {
+    "code": "EMU342",
+    "name": "Jomboy",
+    "district": "Jomboy tumani",
+    "address": "Do'stlik ko'chasi, 277a (Tamanno Dining Hall)"
+   },
+   {
+    "code": "EMU110",
+    "name": "Bulung'ur",
+    "district": "Bulung'ur tumani",
+    "address": "Fozil Yo'ldosh ko'chasi, 15, Bulung'ur (O'zbekiston ko'chasi, 76)"
+   },
+   {
+    "code": "EMU349",
+    "name": "Loyish",
+    "district": "Oqdaryo tumani",
+    "address": "O'zbekiston ko'chasi, 15 (Suyunchi magazin)"
+   },
+   {
+    "code": "EMU300",
+    "name": "Toyloq",
+    "district": "Tayloq tumani",
+    "address": "Yangi Tayloq Qishlog'i ko'chasi, 308 (Dexqon bozori to'g'risida)"
+   },
+   {
+    "code": "EMU376",
+    "name": "Samarqand Tadbirkorlar",
+    "district": "Samarqand shahri",
+    "address": "Lolazor ko'chasi, 11"
+   },
+   {
+    "code": "EMU037",
+    "name": "Samarqand Uzbekistanski",
+    "district": "Samarqand shahri",
+    "address": "O'zbekiston ko'chasi, 41 (Infin Bank)"
+   },
+   {
+    "code": "EMU063",
+    "name": "Samarqand Vokzal",
+    "district": "Samarqand shahri",
+    "address": "Abu Rayhon Beruniy ko'chasi, 81 (\"Fresco\" kafesi)"
+   },
+   {
+    "code": "EMU373",
+    "name": "Seliski",
+    "district": "Samarqand tumani",
+    "address": "Mahorat 1 Qishlog'i ko'chasi, 522 (Shaxardan kelishda birinchi krug)"
+   },
+   {
+    "code": "EMU058",
+    "name": "Urgut",
+    "district": "Urgut tumani",
+    "address": "Navoiy shoh ko'chasi, 2А (\"Ishonch\" magazin)"
+   }
+  ],
+  "surxondaryo": [
+   {
+    "code": "EMU331",
+    "name": "Uzun",
+    "district": "Uzun tumani",
+    "address": "O'zbekiston ko'chasi, 15 (Shoxbekat ruparasi)"
+   },
+   {
+    "code": "EMU023",
+    "name": "Denov O'zbegim",
+    "district": "Denov tumani",
+    "address": "Baxtli El ko'chasi, 242 (Denov mehmonhonasi)"
+   },
+   {
+    "code": "EMU053",
+    "name": "Boysun",
+    "district": "Boysun tumani",
+    "address": "Istiqbol ko'chasi, 118 (Normat mehmonhonasi)"
+   },
+   {
+    "code": "EMU041",
+    "name": "Termiz Bog'ishamol",
+    "district": "Termiz shahri",
+    "address": "Yangi Davr-1 tor ko'chasi, 32V (Yangi Hayot ko'chasi)"
+   },
+   {
+    "code": "EMU317",
+    "name": "Angor",
+    "district": "Angor tumani",
+    "address": "Imom At-Termiziy ko'chasi, Angor shaharchasi (Iqtisodiyot va Moliya bo'limi ro'parasi Imom At-Termiziy, 41)"
+   },
+   {
+    "code": "EMU281",
+    "name": "Sariosiyo",
+    "district": "Sariosiyo tumani",
+    "address": "Oxunboboyev ko'chasi, 1 (Sadiy Sheroziy)"
+   },
+   {
+    "code": "EMU290",
+    "name": "Sho'rchi",
+    "district": "Sho'rchi tumani",
+    "address": "Amir Temur ko'chasi, 33 (36-maktab oldida)"
+   },
+   {
+    "code": "EMU336",
+    "name": "Qiziriq",
+    "district": "Qiziriq tumani",
+    "address": "Ko'kterak ko'chasi (Qiziriq tumani dehqon bozori oldi)"
+   },
+   {
+    "code": "EMU311",
+    "name": "Qumqo'rg'on",
+    "district": "Qumqo'rg'on tumani",
+    "address": "Bog'saroy ko'chasi, 21 (Temir yo'l vokzali Beruniy ko'chasi, 3)"
+   },
+   {
+    "code": "EMU083",
+    "name": "Sherobod",
+    "district": "Sherobod tumani",
+    "address": "Mustaqillik ko'chasi, 29D, Kattahayot (Sherobod tumani dehqon bozori ro'parasi)"
+   },
+   {
+    "code": "EMU377",
+    "name": "Denov Beshkapa",
+    "district": "Denov tumani",
+    "address": "N.Rahimov 1-ko'chasi, 29 (Beshkapa)"
+   },
+   {
+    "code": "EMU071",
+    "name": "Oltinsoy",
+    "district": "Oltinsoy tumani",
+    "address": "Oltinsoy ko'chasi, 14 (Markaziy shifohona chorrahasi, A.Qodiriy ko'chasi, 4-uy)"
+   },
+   {
+    "code": "EMU341",
+    "name": "Bandixon",
+    "district": "Bandixon tumani",
+    "address": "O'zbekiston ko'chasi, 56A, Bandixon (Mustaqillik ko'chasi, 89)"
+   },
+   {
+    "code": "EMU105",
+    "name": "Jarqo'rg'on",
+    "district": "Jarqo'rg'on tumani",
+    "address": "Xavdaq ko'chasi, 18 (Agrobank yonida)"
+   },
+   {
+    "code": "EMU010",
+    "name": "Termiz Kurant",
+    "district": "Termiz shahri",
+    "address": "Alisher Navoiy ko'chasi, 25 (\"Malika\" restorani)"
+   },
+   {
+    "code": "EMU337",
+    "name": "Muzrabot",
+    "district": "Muzrabot tumani",
+    "address": "Amir Temur ko'chasi, 72A (UZPOST Muzrabod tuman filiali ro'parasi)"
+   }
+  ],
+  "namangan": [
+   {
+    "code": "EMU262",
+    "name": "Chortoq",
+    "district": "Chortoq tumani",
+    "address": "Namangan ko'chasi, 5 (Dehqon bozori yonida)"
+   },
+   {
+    "code": "EMU289",
+    "name": "Jumashuy",
+    "district": "Mingbuloq tumani",
+    "address": "Bo'ston ko'chasi, Jomasho'y (O'zbegim supermarket ro'parasi)"
+   },
+   {
+    "code": "EMU114",
+    "name": "Kosonsoy",
+    "district": "Kosonsoy tumani",
+    "address": "Me'mor ko'chasi, 176, Kosonsoy (Kosonsoy tumani IIB)"
+   },
+   {
+    "code": "EMU049",
+    "name": "Pop",
+    "district": "Pop tumani",
+    "address": "Hazratibob ko'chasi, 3 (Davlat soliq inspeksiyasi)"
+   },
+   {
+    "code": "EMU061",
+    "name": "Uchqo'rg'on",
+    "district": "Uchqo'rg'on tumani",
+    "address": "Mustaqillik ko'chasi, 22, Uchqo'rg'on (Davlat soliq ispeksiyasi)"
+   },
+   {
+    "code": "EMU113",
+    "name": "Xaqqulobod",
+    "district": "Norin tumani",
+    "address": "Haqqulobod, 2 (Madaniyat saroyi)"
+   },
+   {
+    "code": "EMU352",
+    "name": "Yangiqo'rg'on",
+    "district": "Yangiqo'rg'on tumani",
+    "address": "Beshbuloq mfy, Do'stlik ko'chasi, 25-uy (Tatar mahalla)"
+   },
+   {
+    "code": "EMU307",
+    "name": "Toshbuloq",
+    "district": "Namangan tumani",
+    "address": "Mustaqillik ko'chasi, 91A (O'zbekiston binosi yonida)"
+   },
+   {
+    "code": "EMU099",
+    "name": "Chust",
+    "district": "Chust tumani",
+    "address": "Ipak Yo'li ko'chasi, 7, Чуст"
+   },
+   {
+    "code": "EMU004",
+    "name": "Namangan Mikrorayon",
+    "district": "Namangan shahri",
+    "address": "Xotira ko'chasi, 17А (Mikrokreditbank)"
+   },
+   {
+    "code": "EMU077",
+    "name": "Namangan Sardoba",
+    "district": "Namangan shahri",
+    "address": "Alisher Navoiy ko'chasi, 5А"
+   },
+   {
+    "code": "EMU271",
+    "name": "To'raqo'rg'on",
+    "district": "To'raqo'rg'on tumani",
+    "address": "Kosonsoy ko'chasi, 6"
+   },
+   {
+    "code": "EMU330",
+    "name": "Uychi",
+    "district": "Uychi tumani",
+    "address": "Abu Rayxon Beruniy ko'chasi, 34A"
+   },
+   {
+    "code": "EMU064",
+    "name": "Namangan Lola",
+    "district": "Namangan shahri",
+    "address": "Soxibkor berk ko'chasi, 10 (\"Hamroh\" kredit magazini)"
+   }
+  ],
+  "toshkent_v": [
+   {
+    "code": "EMU096",
+    "name": "Ohangaron",
+    "district": "Ohangaron tumani",
+    "address": "Amir Temur ko'chasi, 25"
+   },
+   {
+    "code": "EMU305",
+    "name": "Do'stobod",
+    "district": "Quyichirchiq tumani",
+    "address": "Begimqulov ko'chasi, 42 (Do'stlik to'yhonasi)"
+   },
+   {
+    "code": "EMU030",
+    "name": "Angren",
+    "district": "Angren shahri",
+    "address": "9-mavze, 23, Angren (\"Teremok\" kafesi)"
+   },
+   {
+    "code": "EMU292",
+    "name": "Bo'ka",
+    "district": "Bo'ka tumani",
+    "address": "Alisher Navoiy ko'chasi, 512 (Bo'ka shoxbekat)"
+   },
+   {
+    "code": "EMU029",
+    "name": "Olmaliq",
+    "district": "Olmaliq shahri",
+    "address": "Ehtirom ko'chasi, 104 (Magazin \"Baraka Brend\")"
+   },
+   {
+    "code": "EMU306",
+    "name": "Piskent",
+    "district": "Pskent tumani",
+    "address": "Amir Temur ko'chasi, 82 (Piskent bozori)"
+   },
+   {
+    "code": "EMU316",
+    "name": "Yuqorichirchiq",
+    "district": "Yuqorichirchiq tumani",
+    "address": "Hamkorlik ko'chasi, 1"
+   },
+   {
+    "code": "EMU284",
+    "name": "Parkent",
+    "district": "Parkent tumani",
+    "address": "Alisher Navoiy ko'chasi, 12 (Motamsaro ona haykali)"
+   },
+   {
+    "code": "EMU024",
+    "name": "Bekabad",
+    "district": "Bekobod tumani",
+    "address": "Bekobod, Buyuk Ipak Yo'li ko'chasi, 5 (Korzinka)"
+   },
+   {
+    "code": "EMU277",
+    "name": "Qibray",
+    "district": "Qibray tumani",
+    "address": "Yong'oqzor ko'chasi, 2A (O'quv markazi yonida)"
+   },
+   {
+    "code": "EMU038",
+    "name": "Chirchiq",
+    "district": "Chirchiq shahri",
+    "address": "Alisher Navoiy shoh ko'chasi, 295 (\"Sofya\" koffeteri)"
+   },
+   {
+    "code": "EMU048",
+    "name": "G'azalkent",
+    "district": "Bo'stonliq tumani",
+    "address": "Mustaqillik ko'chasi, 172 (\"Bo'ston\" kinoteatri)"
+   },
+   {
+    "code": "EMU057",
+    "name": "Yangiyo'l",
+    "district": "Yangiyo'l tumani",
+    "address": "Samarqand ko'chasi, 315 (Poliklinika)"
+   },
+   {
+    "code": "EMU069",
+    "name": "Nurafshon",
+    "district": "O'rtachirchiq tumani",
+    "address": "Toshkent Yo'li ko'chasi, 102 (Makro supermarket)"
+   },
+   {
+    "code": "EMU278",
+    "name": "Chinoz",
+    "district": "Chinoz tumani",
+    "address": "Samarqand ko'chasi, 34A, Sarbozor mahalla fuqarolar yig'ini (Kamola kafesi)"
+   },
+   {
+    "code": "EMU293",
+    "name": "Eshonguzar",
+    "district": "Zangiota tumani",
+    "address": "Mustaqillik ko'chasi, 44, Eshong'uzor (Tuman shifohonasi)"
+   },
+   {
+    "code": "EMU327",
+    "name": "Oqqo'rg'on",
+    "district": "Akkurgan tumani",
+    "address": "Oxunboboyev ko'chasi, 39, Sobir Rahimov MFY, Oqqo'rg'on (Agrobank, Ohunboboyev, 8)"
+   },
+   {
+    "code": "EMU322",
+    "name": "Keles",
+    "district": "Toshkent tumani",
+    "address": "Oqibat ko'chasi, 56, Keles (Ko'kterak bozori)"
+   }
+  ],
+  "navoiy": [
+   {
+    "code": "EMU297",
+    "name": "Beshrabot",
+    "district": "Navbahor tumani",
+    "address": "Lolazor ko'chasi, 201 (Navbahor tumani Markaziy bozori)"
+   },
+   {
+    "code": "EMU296",
+    "name": "Konimex",
+    "district": "Konimex tumani",
+    "address": "Ibn Sino ko'chasi, 7 (Konimex \"Korzinka\" supermarket)"
+   },
+   {
+    "code": "EMU039",
+    "name": "Navoiy Karmana",
+    "district": "Karmana tumani",
+    "address": "Lyubaton ko'chasi, 230 (Karmana hokimiyati qarshisida)"
+   },
+   {
+    "code": "EMU012",
+    "name": "Navoiy Voskhod",
+    "district": "Navoiy shahri",
+    "address": "Janubiy ko'chasi, 27A (6-maktab)"
+   },
+   {
+    "code": "EMU295",
+    "name": "Qiziltepa",
+    "district": "Qiziltepa tumani",
+    "address": "Mustaqillik ko'chasi, 13 (Istiqlol to'yhonasi)"
+   },
+   {
+    "code": "EMU275",
+    "name": "Nurota",
+    "district": "Nurota tumani",
+    "address": "M. Raximov ko'chasi, 3"
+   },
+   {
+    "code": "EMU080",
+    "name": "Xatirchi",
+    "district": "Xatirchi tumani",
+    "address": "Qurbonova ko'chasi, 22 (Markaziy bozor)"
+   },
+   {
+    "code": "EMU019",
+    "name": "Zarafshon",
+    "district": "Zarafshon shahri",
+    "address": "Marvarid shoh ko'chasi, 21 (Savdo markazi)"
+   },
+   {
+    "code": "EMU263",
+    "name": "Uchquduq",
+    "district": "Uchquduq tumani",
+    "address": "Amir Temur ko'chasi, 6 A (Ўзбегим фото видио студияси)"
+   }
+  ],
+  "qoraqalpogiston": [
+   {
+    "code": "EMU326",
+    "name": "Chimboy",
+    "district": "Chimboy tumani",
+    "address": "Beruniy ko'chasi, 60А (Chimboy dehqon bozori)"
+   },
+   {
+    "code": "EMU315",
+    "name": "Shumanay",
+    "district": "Shumanay tumani",
+    "address": "O'zbekiston ko'chasi, 1Б (Xalq banki, O'zbekiston ko'chasi, 16)"
+   },
+   {
+    "code": "EMU324",
+    "name": "Kegeyli",
+    "district": "Kegeyli tumani",
+    "address": "Dosliq shoh ko'chasi, 23 (Xalq bank)"
+   },
+   {
+    "code": "EMU052",
+    "name": "Qo'ng'irot",
+    "district": "Qo'ng'irot tumani",
+    "address": "Tulegen Aybergenov ko'chasi, 29 (ТЦ \"Mega Park\")"
+   },
+   {
+    "code": "EMU369",
+    "name": "Aqmangit",
+    "district": "Nukus tumani",
+    "address": "Aqmangit shoh ko'chasi, 42/1 (Bazar)"
+   },
+   {
+    "code": "EMU329",
+    "name": "Qorao'zak",
+    "district": "Qorao'zak tumani",
+    "address": "Ajiniyaz ko'chasi, 110 (Avtovokzal)"
+   },
+   {
+    "code": "EMU328",
+    "name": "Taxtako'pir",
+    "district": "Taxtako'pir tumani",
+    "address": "Doslik Guzari ko'chasi, 77"
+   },
+   {
+    "code": "EMU044",
+    "name": "Mang'it",
+    "district": "Amudaryo tumani",
+    "address": "Tadbrkorlar ko'chasi, 11 Mang'it (Yusuf Eshon Bobo masjidi)"
+   },
+   {
+    "code": "EMU325",
+    "name": "Qanliko'l",
+    "district": "Qanliko'l tumani",
+    "address": "G'arezsizlik ko'chasi, 54/1 (Shifohona)"
+   },
+   {
+    "code": "EMU323",
+    "name": "Taxiatosh",
+    "district": "Taqiyatosh tumani",
+    "address": "Ibrayim Yusupov ko'chasi, 67 (Megic Land)"
+   },
+   {
+    "code": "EMU291",
+    "name": "Xo'jayli",
+    "district": "Xo'jayli tumani",
+    "address": "G'arezsizlik ko'chasi, 25A (Xojeli hotel)"
+   },
+   {
+    "code": "EMU014",
+    "name": "Nukus Tamojniy",
+    "district": "Nukus shahri",
+    "address": "Sabir Kamalov ko'chasi, 29-20 (QR Bojhona boshqarmasi)"
+   },
+   {
+    "code": "EMU269",
+    "name": "Ellikqal'a",
+    "district": "Ellikqala tumani",
+    "address": "Xalqlar Do'stligi ko'chasi, 32 (Ibn Sino MFY)"
+   },
+   {
+    "code": "EMU043",
+    "name": "To'rtko'l",
+    "district": "To'rtko'l tumani",
+    "address": "Mustaqillik ko'chasi, 31, Bog'yop mahalla fuqarolar yig'ini (ТЦ \"Gastronom\")"
+   },
+   {
+    "code": "EMU070",
+    "name": "Nukus Mikrorayon",
+    "district": "Nukus shahri",
+    "address": "21-kichik nohiya, 78Б (\"Edison\" restorani)"
+   },
+   {
+    "code": "EMU022",
+    "name": "Beruniy",
+    "district": "Beruniy tumani",
+    "address": "Xalqlar Do'stligi ko'chasi, 4 (Qishloq Qurilish Bank)"
+   }
+  ]
+ }
+}

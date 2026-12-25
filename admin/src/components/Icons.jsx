@@ -55,3 +55,17 @@ export const StoriesIcon = () => (
     <path d="m10 8.5 5 3.5-5 3.5z" />
   </svg>
 );
+
+export const StatsIcon = () => (
+  <svg {...base}>
+    <path d="M4 20V11M10 20V4M16 20v-7M21 20H3" />
+  </svg>
+);
+
+export const SettingsIcon = () => (
+  <svg {...base}>
+    <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+    <circle cx="16" cy="7" r="2.6" />
+    <circle cx="8" cy="17" r="2.6" />
+  </svg>
+);
