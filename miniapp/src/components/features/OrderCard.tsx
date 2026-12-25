@@ -4,11 +4,10 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { tg } from '@/hooks/useTelegram';
-import { api } from '@/lib/api';
 import { formatDate } from '@/lib/utils';
 import { useAppStore } from '@/store/appStore';
 import { useCartStore } from '@/store/cartStore';
-import type { Order, User } from '@/lib/types';
+import type { Order } from '@/lib/types';
 
 /** Yetkazish qatori: pochta va filial, Yandex manzili, shofyor yoki do'kondan olib ketish */
 function deliveryText(o: Order, t: (k: string) => string) {
@@ -23,18 +22,10 @@ export default function OrderCard({ order: o, onPay }: { order: Order; onPay: ()
   const { t, lang, money } = useI18n();
   const router = useRouter();
   const products = useAppStore((s) => s.products);
-  const user = useAppStore((s) => s.user);
-  const setUser = useAppStore((s) => s.setUser);
+  const mode = useCartStore((s) => s.mode);
   const showToast = useAppStore((s) => s.showToast);
 
-  const reorder = async () => {
-    const cart = useCartStore.getState();
-    if (cart.mode !== o.mode) {
-      if (cart.items.length && !(await tg.confirm(t('profile.modeWarn')))) return;
-      cart.syncMode(o.mode);
-      if (user) setUser({ ...user, mode: o.mode });
-      api.patch<User>('/me', { mode: o.mode }).then(setUser).catch(() => {});
-    }
+  const reorder = () => {
     let added = 0;
     for (const it of o.items) {
       const p = products.find((x) => x.id === it.productId);
@@ -114,9 +105,12 @@ export default function OrderCard({ order: o, onPay }: { order: Order; onPay: ()
             <span>{t('orders.total')}</span>
             <span>{money(o.total + o.cartFee)}</span>
           </div>
-          <button className="btn btn-primary btn-block" style={{ marginTop: 10 }} onClick={reorder}>
-            {t('orders.reorder')}
-          </button>
+          {/* Dona va optom aralashmasin: boshqa turdagi buyurtmani shu yerdan takrorlab bo'lmaydi */}
+          {o.mode === mode && (
+            <button className="btn btn-primary btn-block" style={{ marginTop: 10 }} onClick={reorder}>
+              {t('orders.reorder')}
+            </button>
+          )}
         </div>
       )}
     </div>

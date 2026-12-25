@@ -55,6 +55,21 @@ function haystack(p: Product, categories: Category[], seasonText: (tag: string) 
 const matches = (tokens: string[], word: string) =>
   tokens.some((t) => t.startsWith(word) || (word.length >= 4 && t.includes(word)));
 
+/** "A-105", "a 105" va "#A105" — bitta kod */
+const codeKey = (s?: string) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** Kod bo'yicha qidiruv: aniq mos kelsa — faqat o'sha, aks holda kodi shunday boshlanadiganlar */
+export function searchByCode(products: Product[], query: string) {
+  const full = codeKey(query);
+  // Mijoz «kod 105» deb ham yozishi mumkin
+  const bare = codeKey(query.trim().replace(/^(kodi|kod|код|code)(?=[\s:#№-])/i, ''));
+  if (!bare) return { exact: [], partial: [] };
+  return {
+    exact: products.filter((p) => p.code && (codeKey(p.code) === bare || codeKey(p.code) === full)),
+    partial: products.filter((p) => p.code && codeKey(p.code).startsWith(bare)),
+  };
+}
+
 /** Qidiruv natijasi: mos mahsulotlar, eng mosi birinchi */
 export function searchProducts(products: Product[], query: string, categories: Category[], seasonText: (tag: string) => string) {
   const words = tokensOf(query);

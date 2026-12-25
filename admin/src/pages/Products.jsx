@@ -5,7 +5,7 @@ import MediaInput from '../components/MediaInput.jsx';
 import TriField from '../components/TriField.jsx';
 
 const EMPTY = {
-  nameUz: '', nameRu: '', nameEn: '',
+  nameUz: '', nameRu: '', nameEn: '', code: '',
   descUz: '', descRu: '', descEn: '',
   countryUz: '', countryRu: '', countryEn: '',
   qualityUz: '', qualityRu: '', qualityEn: '',
@@ -99,6 +99,11 @@ function ProductForm({ initial, categories, onClose, onSaved }) {
         <legend>Nomi va tavsifi</legend>
         <div className="small muted">Faqat o'zbekcha yozing — ruscha va inglizcha avtomatik to'ldiriladi (kerak bo'lsa tuzatishingiz mumkin).</div>
         <TriField label="Nomi *" {...tri('name')} />
+        <label>
+          Mahsulot kodi (ixtiyoriy)
+          <input {...f('code')} maxLength={40} autoComplete="off" />
+          <span className="hint">Telegram yoki Instagram postida yozilgan kod. Mijoz qidiruvga shu kodni yozsa, mahsulot chiqadi.</span>
+        </label>
         <TriField label="Tavsif" multiline {...tri('desc')} />
       </fieldset>
 
@@ -241,7 +246,7 @@ export default function Products() {
   }, []);
 
   const shown = useMemo(
-    () => list.filter((p) => (!cat || p.categoryId === Number(cat)) && (!q || `${p.nameUz} ${p.nameRu}`.toLowerCase().includes(q.toLowerCase()))),
+    () => list.filter((p) => (!cat || p.categoryId === Number(cat)) && (!q || `${p.nameUz} ${p.nameRu} ${p.code}`.toLowerCase().includes(q.toLowerCase()))),
     [list, cat, q],
   );
 
@@ -271,7 +276,7 @@ export default function Products() {
             <option key={c.id} value={c.id}>{c.nameUz}</option>
           ))}
         </select>
-        <input placeholder="Nomi bo'yicha qidirish" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input placeholder="Nomi yoki kodi bo'yicha qidirish" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="muted">{shown.length} ta</span>
       </div>
       {error && <div className="error">{error}</div>}
@@ -296,6 +301,7 @@ export default function Products() {
                 <td>{(p.images[0] || p.colors[0]?.images?.[0]) && <img className="thumb" src={p.images[0] || p.colors[0].images[0]} alt="" />}</td>
                 <td>
                   <b>{p.nameUz}</b>
+                  {p.code && <div className="small">Kodi: <b>{p.code}</b></div>}
                   <div className="muted small">ID {p.id} · {p.nameRu}</div>
                   {(p.isRecommended || p.isHero) && <div className="small" style={{ color: 'var(--st-NEW)' }}>{[p.isRecommended && 'Tavsiyada', p.isHero && 'Asosiy rasm'].filter(Boolean).join(' · ')}</div>}
                 </td>

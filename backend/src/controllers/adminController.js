@@ -86,8 +86,17 @@ exports.reorderCategories = async (req, res) => {
 
 // ---- Mahsulotlar ----
 exports.products = async (req, res) => res.json(await Product.listAll());
-exports.createProduct = async (req, res) => res.status(201).json(await Product.create(await Product.autoTranslate(Product.pick(req.body))));
-exports.updateProduct = async (req, res) => res.json(await Product.update(Number(req.params.id), await Product.autoTranslate(Product.pick(req.body))));
+exports.createProduct = async (req, res) => {
+  const d = Product.pick(req.body);
+  if (await Product.codeTaken(d.code)) return res.status(409).json({ error: 'CODE_TAKEN' });
+  return res.status(201).json(await Product.create(await Product.autoTranslate(d)));
+};
+exports.updateProduct = async (req, res) => {
+  const id = Number(req.params.id);
+  const d = Product.pick(req.body);
+  if (await Product.codeTaken(d.code, id)) return res.status(409).json({ error: 'CODE_TAKEN' });
+  return res.json(await Product.update(id, await Product.autoTranslate(d)));
+};
 exports.deleteProduct = async (req, res) => { await Product.remove(Number(req.params.id)); res.json({ ok: true }); };
 
 // ---- Hikoyalar ----

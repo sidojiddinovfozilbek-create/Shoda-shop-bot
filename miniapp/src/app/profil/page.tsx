@@ -8,8 +8,7 @@ import { tg, useTelegram } from '@/hooks/useTelegram';
 import { api } from '@/lib/api';
 import { initials, LANGS, THEMES } from '@/lib/utils';
 import { useAppStore } from '@/store/appStore';
-import { useCartStore } from '@/store/cartStore';
-import type { Lang, Mode, User } from '@/lib/types';
+import type { Lang, User } from '@/lib/types';
 import Icon from '@/components/ui/Icon';
 
 export default function ProfilePage() {
@@ -21,7 +20,6 @@ export default function ProfilePage() {
   const config = useAppStore((s) => s.config);
   const showToast = useAppStore((s) => s.showToast);
   const { theme, setTheme } = useTheme();
-  const mode = useCartStore((s) => s.mode);
   const [imgError, setImgError] = useState(false);
 
   if (!user) return null;
@@ -41,15 +39,6 @@ export default function ProfilePage() {
     tg.haptic('select');
     set({ lang: l });
     save({ language: l });
-  };
-
-  const changeMode = async (m: Mode) => {
-    if (m === mode) return;
-    const cart = useCartStore.getState();
-    if (cart.items.length && !(await tg.confirm(t('profile.modeWarn')))) return;
-    tg.haptic('select');
-    cart.syncMode(m);
-    save({ mode: m });
   };
 
   const addPhone = async () => {
@@ -91,17 +80,6 @@ export default function ProfilePage() {
         <span>{t('profile.favorites')}</span>
         <span className="arrow">›</span>
       </Link>
-
-      <div className="panel">
-        <div className="panel-title">{t('profile.mode')}</div>
-        <div className="segmented">
-          {(['dona', 'optom'] as Mode[]).map((m) => (
-            <button key={m} className={mode === m ? 'active' : ''} onClick={() => changeMode(m)}>
-              {t(`mode.badge.${m}`)}
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div className="panel">
         <div className="panel-title">{t('profile.language')}</div>

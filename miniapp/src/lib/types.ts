@@ -77,6 +77,8 @@ export interface Product {
   nameUz: string;
   nameRu: string;
   nameEn: string;
+  /** Mahsulot kodi (postlarda yoziladi) */
+  code: string;
   descUz: string;
   descRu: string;
   descEn: string;

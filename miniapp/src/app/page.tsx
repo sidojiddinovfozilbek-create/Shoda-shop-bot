@@ -7,7 +7,6 @@ import { THEMES } from '@/lib/utils';
 import { useAppStore } from '@/store/appStore';
 import Stories from '@/components/features/Stories';
 import Hero from '@/components/features/Hero';
-import ModeBadge from '@/components/features/ModeBadge';
 import ProductCard from '@/components/features/ProductCard';
 
 export default function HomePage() {
@@ -33,9 +32,6 @@ export default function HomePage() {
           <span className="theme-preview theme-toggle" style={{ background: themePreview }} />
         </button>
       </header>
-      <div style={{ padding: '8px 16px 0' }}>
-        <ModeBadge />
-      </div>
 
       <Stories />
       <Hero />

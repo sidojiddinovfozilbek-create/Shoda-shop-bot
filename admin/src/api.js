@@ -11,6 +11,7 @@ const ERRORS = {
   TOO_MANY_ATTEMPTS: "Juda ko'p urinish. 15 daqiqadan keyin qayta urinib ko'ring",
   UNAUTHORIZED: 'Qaytadan kiring',
   DUPLICATE: 'Bunday qiymat allaqachon bor (masalan, slug)',
+  CODE_TAKEN: 'Bu kod boshqa mahsulotda bor. Boshqa kod yozing',
   IN_USE: "O'chirib bo'lmaydi: bu kategoriyada mahsulotlar bor",
   NOT_FOUND: 'Topilmadi',
   NO_FILES: 'Fayl tanlanmadi yoki turi mos emas',

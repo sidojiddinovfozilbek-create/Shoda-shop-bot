@@ -6,7 +6,7 @@ import { useAppStore } from '@/store/appStore';
 import PageHeader from '@/components/layout/PageHeader';
 import CategoryChips from '@/components/features/CategoryChips';
 import ProductCard from '@/components/features/ProductCard';
-import { searchProducts } from '@/lib/search';
+import { searchByCode, searchProducts } from '@/lib/search';
 
 export default function CatalogPage() {
   const { t } = useI18n();
@@ -42,11 +42,15 @@ export default function CatalogPage() {
 
   // Qidiruv (tanlangan kategoriya ichida)
   const seasonText = (tag: string) => (t(`season.${tag}`) === `season.${tag}` ? tag : t(`season.${tag}`));
-  const shown = useMemo(
-    () => (query.trim() ? searchProducts(list, query, categories, seasonText) : list),
+  const shown = useMemo(() => {
+    if (!query.trim()) return list;
+    // Kod qaysi kategoriya tanlanganidan qat'i nazar topiladi
+    const code = searchByCode(products, query);
+    if (code.exact.length) return code.exact;
+    const found = searchProducts(list, query, categories, seasonText);
+    return [...code.partial, ...found.filter((p) => !code.partial.includes(p))];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [list, query, categories],
-  );
+  }, [products, list, query, categories]);
 
   return (
     <div className="page">

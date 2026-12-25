@@ -52,6 +52,7 @@ function pick(b) {
   for (const k of ['nameUz', 'nameRu', 'nameEn', 'descUz', 'descRu', 'descEn', 'countryUz', 'countryRu', 'countryEn', 'qualityUz', 'qualityRu', 'qualityEn']) {
     if (b[k] != null) d[k] = str(b[k]);
   }
+  if (b.code != null) d.code = str(b.code).slice(0, 40);
   if (b.categoryId != null) d.categoryId = Number(b.categoryId);
   for (const k of ['priceRetail', 'priceWholesale']) if (b[k] != null) d[k] = int(b[k]) ?? 0;
   if (b.packSize != null) d.packSize = Math.max(1, int(b.packSize) || 1);
@@ -82,6 +83,17 @@ function pick(b) {
   return d;
 }
 
+/** Kodni solishtirish uchun: "A-105", "a 105" va "#A105" — bitta kod */
+const codeKey = (s) => str(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** Shu kod boshqa mahsulotda bormi */
+async function codeTaken(code, exceptId) {
+  const key = codeKey(code);
+  if (!key) return false;
+  const rows = await prisma.product.findMany({ where: { NOT: { code: '' } }, select: { id: true, code: true } });
+  return rows.some((r) => r.id !== exceptId && codeKey(r.code) === key);
+}
+
 /** Ruscha/inglizcha bo'sh maydonlarni o'zbekchadan avtomatik tarjima qiladi */
 async function autoTranslate(d) {
   const { fillFields, fillTriple } = require('../utils/translate');
@@ -102,4 +114,4 @@ async function autoTranslate(d) {
   return d;
 }
 
-module.exports = { effectivePrice, discounted, listPublic, listAll, findById, findMany, create, update, remove, pick, autoTranslate };
+module.exports = { effectivePrice, discounted, listPublic, listAll, findById, findMany, create, update, remove, pick, codeTaken, autoTranslate };
