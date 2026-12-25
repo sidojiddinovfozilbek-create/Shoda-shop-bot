@@ -23,7 +23,7 @@ class OrderError extends Error {
  * Mijozdan kelgan narxga ishonilmaydi.
  * items: [{ productId, colorIndex, size, qty }]
  * dona: qty = dona soni, narx = priceRetail
- * optom: qty = pachka soni, narx = priceWholesale (1 dona) * packSize
+ * optom: raw.unit = 'piece' — donalab (qty = dona), aks holda pachka (qty = pachka soni); narx ikkalasida ham priceWholesale
  */
 async function priceItems(rawItems, mode) {
   if (!Array.isArray(rawItems) || rawItems.length === 0) throw new OrderError('EMPTY_CART');
@@ -51,7 +51,8 @@ async function priceItems(rawItems, mode) {
       if (!size) throw new OrderError('SIZE_REQUIRED');
     }
 
-    const packSize = mode === 'optom' ? Math.max(1, p.packSize) : 1;
+    const byPack = mode === 'optom' && raw.unit !== 'piece';
+    const packSize = byPack ? Math.max(1, p.packSize) : 1;
     const unitPrice = Product.effectivePrice(p, mode);
     const lineTotal = unitPrice * packSize * qty;
     const image = (color && color.images && color.images[0]) || p.images[0] || null;
@@ -63,7 +64,7 @@ async function priceItems(rawItems, mode) {
       colorIndex: color ? colors.indexOf(color) : null,
       size,
       qty,
-      unit: mode === 'optom' ? 'pack' : 'piece',
+      unit: byPack ? 'pack' : 'piece',
       packSize,
       unitPrice,
       lineTotal,
