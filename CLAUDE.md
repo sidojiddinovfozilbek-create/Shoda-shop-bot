@@ -58,7 +58,7 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
   «Sizga tavsiya» (Admin'da `isRecommended`), «Manzilimiz» → ilova ichidagi xarita sahifasi (`/manzil`, Leaflet + OSM).
 - Hikoyalar: gradientli doirachalar (mavzu ranglarida), har biri alohida; `Story.media` — bitta hikoyada bir nechta
   video/rasm, tepada faqat shu hikoyaning chiziqlari; tugasa keyingi hikoyaga o'tadi.
-- Katalog: kategoriya chiplari, «Hammasi» — kategoriyalar navbatma-navbat; **qidiruv** (`lib/search.ts`: 3 til, nom/tavsif/
+- Katalog: kategoriya chiplari, «Hammasi» — kategoriyalar navbatma-navbat; **qidiruv** (`lib/search.ts`: 3 til, **mahsulot kodi**, nom/tavsif/
   rang/kategoriya, sinonimlar, mos kelish bo'yicha tartib); tugagan mahsulot ko'rinmaydi; Admin'dagi har o'zgarish ochiq ilovada ~5 s da ko'rinadi
   (`/api/catalog/version` — `utils/catalogVersion.js`, Admin yozganda oshadi; Mini App har 5 s so'raydi).
 - Karta: yurakcha (sevimlilar, `store/favoritesStore.ts`, telefonda saqlanadi), chegirma belgisi «−N%», «Oxirgi N ta qoldi»
@@ -71,13 +71,13 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
   arava puli kiradi. Tugagan mahsulot bo'lsa — «Bu mahsulot hozircha mavjud emas — Admin bilan bog'laning» oynasi.
 - To'lov (`PaymentView.tsx`): kartaga o'tkazma → chek rasmini yuklash → Admin tasdiqlaydi yoki rad etadi. Naqd faqat do'kondan
   olib ketish va shofyorda. Keyinroq ham to'lash mumkin («Mening buyurtmalarim»).
-- Profil: avatar, telefon, Mening buyurtmalarim (katta, qalin), Dona/Optom, til, mavzu, menejer, Telegram kanal (@shoda11Y),
+- Profil: avatar, telefon, Mening buyurtmalarim (katta, qalin), til, mavzu, menejer, Telegram kanal (@shoda11Y),
   Instagram, manzil. Buyurtma holatlari Admin'dagi ranglarda.
 - Ikonkalar foydalanuvchi bergan (Pinterest) — `public/icons/*.png`, rangi mavzudan (`--primary`) CSS mask bilan.
 - Emoji yo'q (faqat «🛍 Dona xarid» va «📦 Optom xarid» qoldirilgan).
 
 **Admin Panel:** parol bilan kirish (15 daqiqada 10 urinish chegarasi). Buyurtmalar (rangli holatlar, filtr, qidiruv,
-15 s yangilanish, «Yana 50 ta»), Mahsulotlar (CRUD, Mavjud/Tugagan, rasm bosilsa «Asosiy qilish»/«O'chirish»,
+15 s yangilanish, «Yana 50 ta»), Mahsulotlar (CRUD, mahsulot kodi (takrorlanmaydi), Mavjud/Tugagan, rasm bosilsa «Asosiy qilish»/«O'chirish»,
 chegirma narxi dona/optom, mahsulot soni, tavsiya/asosiy rasm belgisi, davlat/sifat), Kategoriyalar (sudrab tartiblash,
 takrorlanmaydigan tartib raqami), Hikoyalar (bir nechta video/rasm, mahsulot biriktirish).
 Buyurtmalarda «To'lov» va «Chek» ustunlari (chek bosilsa — Tasdiqlash / Rad etish; tasdiqlashdan oldin pul tushganini bankda tekshirish).
@@ -108,6 +108,8 @@ manbalari fayl boshida yozilgan. EMU va UNEX narxi ko'rsatilmaydi (pochta hisobl
 - Ngrok o'rniga **Cloudflare quick tunnel** (lokal) — ngrok «Visit Site» oraliq sahifasi tufayli.
 - Bot **webhook** — Render Free uxlasa ham Telegram uyg'otadi.
 - Yuklangan fayllar bazada — qo'shimcha hisob (Cloudinary/S3) talab qilmaslik uchun. Neon Free 0.5 GB chegarasi bor.
+- **Dona/Optom ilova ichida almashtirilmaydi va ko'rsatilmaydi** — faqat botdagi ikki tugma (`?mode=`); donachi optom narxiga o'tib
+  olmasin deb. Boshqa turdagi eski buyurtmada «Yana shundan buyurtma» tugmasi ham chiqmaydi.
 - To'lov — qo'lda: mijoz kartaga o'tkazadi, chekni Admin tekshiradi. Click/Payme kabi onlayn to'lov tizimi ulanmagan.
 - Karta raqamlari faqat Admin Paneldan kiritiladi, kodga yozilmaydi.
 - Chegirma: **chegirma narxi** kiritiladi (foiz o'zi hisoblanadi). `Product.discountPercent` va `oldPrice*` ustunlari
