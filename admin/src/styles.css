@@ -876,6 +876,18 @@ tr.dragging td {
   object-fit: cover;
 }
 
+.receipt-open {
+  justify-self: start;
+  text-decoration: none;
+}
+
+.receipt-pdf {
+  width: 100%;
+  height: 60vh;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
 .receipt-full {
   display: block;
   max-width: 100%;

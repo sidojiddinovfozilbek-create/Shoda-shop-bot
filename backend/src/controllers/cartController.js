@@ -89,11 +89,13 @@ exports.myOrders = async (req, res) => res.json(await Order.listForUser(req.user
 exports.receiptUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024, files: 1 },
-  fileFilter: (req, file, cb) => cb(null, /^image\/(jpeg|png|webp|heic|heif)$/.test(file.mimetype)),
+  fileFilter: (req, file, cb) => cb(null, /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(file.mimetype)),
 }).single('file');
 
 exports.sendReceipt = async (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'NO_FILES' });
+  // PDF deb yuborilgan fayl haqiqatan PDF bo'lsin
+  const fakePdf = req.file?.mimetype === 'application/pdf' && !req.file.buffer.subarray(0, 1024).includes('%PDF-');
+  if (!req.file || fakePdf) return res.status(400).json({ error: 'NO_FILES' });
   const order = await Order.saveReceipt(Number(req.params.id), req.user.id, req.file);
   bot.notifyPayment({ ...order, user: req.user }).catch(() => {});
   return res.json(order);

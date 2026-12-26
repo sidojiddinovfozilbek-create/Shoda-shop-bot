@@ -1,3 +1,8 @@
+export const isPdf = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+
+/** Chek: PDF o'zgarishsiz (ayrim telefonlar turini bermaydi), rasm kichraytirilib yuboriladi */
+export const prepareReceipt = async (f: File): Promise<Blob> => (isPdf(f) ? new Blob([f], { type: 'application/pdf' }) : compressImage(f));
+
 /** Chek rasmini kichraytiradi (tez yuklansin). O'qib bo'lmasa — asl fayl qaytadi. */
 export async function compressImage(file: File, max = 1600): Promise<Blob> {
   const url = URL.createObjectURL(file);

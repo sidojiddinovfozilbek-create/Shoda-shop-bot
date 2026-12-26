@@ -70,7 +70,7 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
   **optom** — pochta, do'kondan olib ketish yoki shofyor (ismi, telefoni, mashinasi, joyi + arava puli).
   Pochtada «filialdan olib ketish» yoki «uygacha». Pochta va Yandex puli jamiga **kirmaydi** (mijoz ularning o'ziga to'laydi),
   arava puli kiradi. Tugagan mahsulot bo'lsa — «Bu mahsulot hozircha mavjud emas — Admin bilan bog'laning» oynasi.
-- To'lov (`PaymentView.tsx`): kartaga o'tkazma → chek rasmini yuklash → Admin tasdiqlaydi yoki rad etadi. Naqd faqat do'kondan
+- To'lov (`PaymentView.tsx`): kartaga o'tkazma → chekni yuklash (rasm yoki PDF, 10 MB gacha) → Admin tasdiqlaydi yoki rad etadi. Naqd faqat do'kondan
   olib ketish va shofyorda. Keyinroq ham to'lash mumkin («Mening buyurtmalarim»).
 - Profil: avatar, telefon, Mening buyurtmalarim (katta, qalin), til, mavzu, menejer, Telegram kanal (@shoda11Y),
   Instagram, manzil. Buyurtma holatlari Admin'dagi ranglarda.

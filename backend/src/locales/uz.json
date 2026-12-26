@@ -24,7 +24,7 @@
   "order_pay_card": "To'lov: karta orqali",
   "order_pay_cash": "To'lov: naqd",
   "order_total": "Jami to'lov: {sum}",
-  "order_pay_hint": "To'lovni qilib, chek rasmini yuklang.",
+  "order_pay_hint": "To'lovni qilib, chekni yuklang (rasm yoki PDF).",
   "btn_pay": "To'lovni yakunlash",
   "btn_receipt_again": "Chekni qayta yuklash",
   "qty_pack": "{n} pachka ({pieces} dona)",

@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { api, errorText, money } from '../api.js';
 import Modal from './Modal.jsx';
 
-/** Chek rasmi parol bilan himoyalangan: oddiy havola emas, token bilan olinadi */
+/** Chek (rasm yoki PDF) parol bilan himoyalangan: oddiy havola emas, token bilan olinadi */
 function useReceipt(order) {
   const [url, setUrl] = useState(null);
+  const [pdf, setPdf] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => {
     let alive = true;
@@ -14,6 +15,7 @@ function useReceipt(order) {
       .then((b) => {
         if (!alive) return;
         made = URL.createObjectURL(b);
+        setPdf(b.type === 'application/pdf');
         setUrl(made);
       })
       .catch((e) => alive && setError(errorText(e)));
@@ -22,20 +24,20 @@ function useReceipt(order) {
       if (made) URL.revokeObjectURL(made);
     };
   }, [order.id, order.receiptAt]);
-  return { url, error };
+  return { url, pdf, error };
 }
 
 export function ReceiptThumb({ order, onOpen }) {
-  const { url } = useReceipt(order);
+  const { url, pdf } = useReceipt(order);
   return (
     <button type="button" className="receipt-thumb" aria-label={`#${order.id} chekini ochish`} onClick={onOpen}>
-      {url && <img src={url} alt="" />}
+      {url && (pdf ? <b>PDF</b> : <img src={url} alt="" />)}
     </button>
   );
 }
 
 export function ReceiptModal({ order, onClose, onDone }) {
-  const { url, error } = useReceipt(order);
+  const { url, pdf, error } = useReceipt(order);
   const [busy, setBusy] = useState(false);
   const decide = async (payment) => {
     if (payment === 'WAITING' && !confirm("Chek rad etilsinmi? Mijozga «to'lov topilmadi» degan xabar boradi.")) return;
@@ -62,7 +64,14 @@ export function ReceiptModal({ order, onClose, onDone }) {
     >
       {review && <div>Tasdiqlashdan oldin pul kartaga tushganini bank ilovangizda tekshiring.</div>}
       {error && <div className="error">{error}</div>}
-      {url ? <img className="receipt-full" src={url} alt="To'lov cheki" /> : !error && <p className="muted">Yuklanmoqda…</p>}
+      {!url && !error && <p className="muted">Yuklanmoqda…</p>}
+      {url && !pdf && <img className="receipt-full" src={url} alt="To'lov cheki" />}
+      {url && pdf && (
+        <>
+          <a className="btn receipt-open" href={url} target="_blank" rel="noreferrer">PDF'ni alohida ochish</a>
+          <iframe className="receipt-pdf" src={url} title="To'lov cheki" />
+        </>
+      )}
     </Modal>
   );
 }

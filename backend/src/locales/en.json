@@ -23,7 +23,7 @@
   "order_pay_card": "Payment: by card transfer",
   "order_pay_cash": "Payment: cash",
   "order_total": "Total to pay: {sum}",
-  "order_pay_hint": "Make the payment and upload a photo of the receipt.",
+  "order_pay_hint": "Make the payment and upload the receipt (photo or PDF).",
   "btn_pay": "Complete payment",
   "btn_receipt_again": "Upload receipt again",
   "qty_pack": "{n} pack(s) ({pieces} pcs)",

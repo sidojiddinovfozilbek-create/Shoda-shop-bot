@@ -34,7 +34,7 @@ export const api = {
   post: <T>(path: string, body?: unknown) => request<T>(path, { method: 'POST', body: body ?? {} }),
   upload: <T>(path: string, file: Blob) => {
     const form = new FormData();
-    form.append('file', file, 'chek.jpg');
+    form.append('file', file, file.type === 'application/pdf' ? 'chek.pdf' : 'chek.jpg');
     return request<T>(path, { method: 'POST', form });
   },
   patch: <T>(path: string, body: unknown) => request<T>(path, { method: 'PATCH', body }),

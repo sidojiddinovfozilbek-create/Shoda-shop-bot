@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { tg } from '@/hooks/useTelegram';
 import { api, ApiError } from '@/lib/api';
-import { compressImage } from '@/lib/image';
+import { isPdf, prepareReceipt } from '@/lib/image';
 import { useAppStore } from '@/store/appStore';
 import type { Order, PaymentInfo } from '@/lib/types';
 
@@ -59,7 +59,7 @@ export default function PaymentView({ order, onSent, onLater }: { order: Order; 
     setSending(true);
     setError(null);
     try {
-      const saved = await api.upload<Order>(`/orders/${order.id}/receipt`, await compressImage(file));
+      const saved = await api.upload<Order>(`/orders/${order.id}/receipt`, await prepareReceipt(file));
       tg.haptic('success');
       onSent(saved);
     } catch (e) {
@@ -108,7 +108,7 @@ export default function PaymentView({ order, onSent, onLater }: { order: Order; 
       <input
         ref={input}
         type="file"
-        accept="image/*"
+        accept="image/*,application/pdf,.pdf"
         hidden
         onChange={(e) => {
           const f = e.target.files?.[0];
@@ -119,9 +119,10 @@ export default function PaymentView({ order, onSent, onLater }: { order: Order; 
       />
       {file && preview ? (
         <div className="pay-receipt">
-          <img src={preview} alt="" />
-          <div>
+          {isPdf(file) ? <span className="pay-pdf">PDF</span> : <img src={preview} alt="" />}
+          <div style={{ minWidth: 0 }}>
             {t('pay.ready')}
+            {isPdf(file) && <div className="muted pay-file">{file.name}</div>}
             <button type="button" className="link-btn" onClick={() => input.current?.click()}>
               {t('pay.change')}
             </button>

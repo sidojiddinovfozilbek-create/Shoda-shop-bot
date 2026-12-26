@@ -1975,6 +1975,24 @@ a {
   border-radius: 10px;
 }
 
+.pay-pdf {
+  width: 84px;
+  height: 112px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.pay-file {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .pay-receipt .link-btn {
   display: block;
   min-height: 44px;
