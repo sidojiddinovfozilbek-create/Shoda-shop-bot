@@ -101,11 +101,11 @@ export default function Orders() {
               <th>Telefon</th>
               <th className="items-col">Nimalar</th>
               <th>Jami</th>
+              <th>To'lov</th>
+              <th>Chek</th>
               <th>Rejim</th>
               <th>Viloyat / manzil</th>
               <th>Holat</th>
-              <th>To'lov</th>
-              <th>Chek</th>
             </tr>
           </thead>
           <tbody>
@@ -136,6 +136,10 @@ export default function Orders() {
                     <b>{money(o.total + o.cartFee)}</b>
                     {o.cartFee > 0 && <div className="muted small">arava {money(o.cartFee)} bilan</div>}
                   </td>
+                  <td className="nowrap">{o.paymentStatus ? <b className={`pay p-${o.paymentStatus}`}>{PAYMENT[o.paymentStatus]}</b> : <span className="muted">—</span>}</td>
+                  <td onClick={(e) => e.stopPropagation()}>
+                    {o.receiptAt ? <ReceiptThumb order={o} onOpen={() => setReceipt(o)} /> : <span className="muted">—</span>}
+                  </td>
                   <td><span className={`pill ${o.mode}`}>{MODE[o.mode]}</span></td>
                   <td className="small">
                     <Address o={o} />
@@ -146,10 +150,6 @@ export default function Orders() {
                         <option key={k} value={k}>{statusName(k, o.delivery)}</option>
                       ))}
                     </select>
-                  </td>
-                  <td className="nowrap">{o.paymentStatus ? <b className={`pay p-${o.paymentStatus}`}>{PAYMENT[o.paymentStatus]}</b> : <span className="muted">—</span>}</td>
-                  <td onClick={(e) => e.stopPropagation()}>
-                    {o.receiptAt ? <ReceiptThumb order={o} onOpen={() => setReceipt(o)} /> : <span className="muted">—</span>}
                   </td>
                 </tr>
                 {open === o.id && (
