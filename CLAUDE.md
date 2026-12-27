@@ -50,7 +50,7 @@ Kanallar: @shoda11Y (asosiy, 11.6K), @shoda_shop_uz, @shoda_shop_uz_parfume. Ins
 telefon (`contact`). Mijozga (uning tilida): buyurtma tarkibi, yetkazish va jami; kartada «To'lovni yakunlash» tugmasi
 (`/buyurtmalar?pay=<id>` ni ochadi); chek keldi / tasdiqlandi / topilmadi; «Yo'lda» matni yetkazish turiga qarab (`shipping_*`).
 Xabar faqat buyurtma bergan Telegram hisobiga boradi.
-`ADMIN_CHAT_IDS` ga yangi buyurtma xabari, `/reset` (faqat adminlar: onboarding va tilni qayta tiklaydi).
+`ADMIN_CHAT_IDS` ga yangi buyurtma xabari **faqat Yandex, shofyor va do'kondan olib ketishda** (pochtalar — faqat Admin Panelda; `URGENT_DELIVERY`), `/reset` (faqat adminlar: onboarding va tilni qayta tiklaydi).
 
 **Mini App:**
 - Onboarding (3 slayd, bir marta; `User.onboardingDone` yagona manba, localStorage/CloudStorage faqat kesh).
@@ -75,7 +75,7 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
 - Profil: avatar, telefon, Mening buyurtmalarim (katta, qalin), til, mavzu, menejer, Telegram kanal (@shoda11Y),
   Instagram, manzil. Buyurtma holatlari Admin'dagi ranglarda.
 - Ikonkalar foydalanuvchi bergan (Pinterest) — `public/icons/*.png`, rangi mavzudan (`--primary`) CSS mask bilan.
-- Emoji yo'q (faqat «🛍 Dona xarid» va «📦 Optom xarid» qoldirilgan).
+- Mini App'da emoji yo'q, bot xabarlarida esa bor — foydalanuvchi shunday xohlaydi (Mini App'da faqat «🛍 Dona xarid» va «📦 Optom xarid» qoldirilgan).
 
 **Admin Panel:** parol bilan kirish (15 daqiqada 10 urinish chegarasi). Buyurtmalar (rangli holatlar, filtr, qidiruv,
 15 s yangilanish, «Yana 50 ta»), Mahsulotlar (CRUD, mahsulot kodi (takrorlanmaydi), Mavjud/Tugagan, rasm bosilsa «Asosiy qilish»/«O'chirish»,
@@ -128,7 +128,6 @@ manbalari fayl boshida yozilgan. EMU va UNEX narxi ko'rsatilmaydi (pochta hisobl
 - [ ] Hikoya nomi «Mahsulotlarimiz» doira tagida qisqarib qolyapti.
 - [ ] «Mijozlar fikri» hikoyasi uchun kontent (Instagram highlight'dan — foydalanuvchi o'zi qo'yadi).
 - [ ] Profildagi «Manzilimiz» hali Google Maps'ni ochadi (bosh sahifadagi esa ilova ichidagi xaritani).
-- [ ] Bot xabarlaridagi emojilar (Mini App'dan olib tashlangan, botda qolgan) — so'ralsa.
 - [ ] Haqiqiy optom narxlari va pachka o'lchamlari; uzuk va tatuirovka uchun sifatli rasmlar; uzuk narxi (dona/to'plam?).
 - [ ] Mahsulot ko'paysa (yuzlab): katalogni sahifalab yuklash.
 - [ ] Videolarni bazadan alohida fayl xotirasiga (R2/S3) ko'chirish.

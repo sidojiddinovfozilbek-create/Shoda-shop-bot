@@ -92,7 +92,7 @@ function deliveryText(o, l) {
 const itemLines = (o, l) => (Array.isArray(o.items) ? o.items : []).map((it) => {
   const details = [it.color && (it.color[l] || it.color.uz), it.size].filter(Boolean).join(', ');
   const qty = it.unit === 'pack' ? t(l, 'qty_pack', { n: it.qty, pieces: it.qty * it.packSize }) : t(l, 'qty_piece', { n: it.qty });
-  return `${it.name[l] || it.name.uz}${details ? ` (${details})` : ''}, ${qty}: ${money(it.lineTotal, l)}`;
+  return `🛍 ${it.name[l] || it.name.uz}${details ? ` (${details})` : ''}, ${qty}: ${money(it.lineTotal, l)}`;
 });
 
 /** Telegram xabari 4096 belgidan oshmasin */
@@ -105,6 +105,9 @@ function itemsText(o, l) {
   }
   return text;
 }
+
+/** Adminga bot xabari faqat tez tayyorlash kerak bo'lganlarda; pochta buyurtmalari Admin Panelda ko'rinadi */
+const URGENT_DELIVERY = ['YANDEX', 'DRIVER', 'PICKUP'];
 
 async function notifyOrderCreated(order, user) {
   const lang = normLang(user.language);
@@ -122,12 +125,14 @@ async function notifyOrderCreated(order, user) {
     ...(card ? ['', t(lang, 'order_pay_hint')] : []),
   ].join('\n');
   await send(user.telegramId, text, card ? kb.payKeyboard(lang, order.id, 'btn_pay') : undefined);
+  if (!URGENT_DELIVERY.includes(order.delivery)) return;
   for (const adminId of config.adminChatIds) {
     await send(adminId, t('uz', 'admin_new_order', {
       id: order.id,
       name: esc(order.customerName),
       phone: esc(order.phone),
       total: money(grand, 'uz'),
+      icon: order.mode === 'optom' ? '📦' : '🛍',
       mode: t('uz', `mode_${order.mode}`),
       delivery: deliveryText(order, 'uz'),
       payment: t('uz', card ? 'order_pay_card' : 'order_pay_cash'),
