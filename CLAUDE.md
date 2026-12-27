@@ -58,6 +58,7 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
   «Sizga tavsiya» (Admin'da `isRecommended`), «Manzilimiz» → ilova ichidagi xarita sahifasi (`/manzil`, Leaflet + OSM).
 - Hikoyalar: gradientli doirachalar (mavzu ranglarida), har biri alohida; `Story.media` — bitta hikoyada bir nechta
   video/rasm, tepada faqat shu hikoyaning chiziqlari; tugasa keyingi hikoyaga o'tadi.
+  Muqova bo'sh bo'lsa, doirada birinchi rasm yoki birinchi videoning boshlang'ich kadri chiqadi (`StoryCover`).
 - Katalog: kategoriya chiplari, «Hammasi» — kategoriyalar navbatma-navbat; **qidiruv** (`lib/search.ts`: 3 til, **mahsulot kodi**, nom/tavsif/
   rang/kategoriya, sinonimlar, mos kelish bo'yicha tartib); tugagan mahsulot ko'rinmaydi; Admin'dagi har o'zgarish ochiq ilovada ~5 s da ko'rinadi
   (`/api/catalog/version` — `utils/catalogVersion.js`, Admin yozganda oshadi; Mini App har 5 s so'raydi).
@@ -66,6 +67,7 @@ Xabar faqat buyurtma bergan Telegram hisobiga boradi.
 - Mahsulot oynasi (bottom sheet): galereya, rang→rasm, o'lcham, miqdor, optomda **«Pachka / Donalab»** tanlovi
   (`CartItem.unit`, ikkalasida ham optom narxi; pachkasi 1 dona bo'lsa tanlov chiqmaydi), tarkib, ishlab chiqarilgan
   davlati va sifati (bo'sh bo'lsa ko'rinmaydi).
+- Buyurtma shaklida ism va familiya alohida (ikkalasi majburiy), bazada bitta `customerName` («Ism Familiya»).
 - Savatcha/buyurtma, yetkazish turlari: **dona** — pochta (BTS, EMU, UNEX) yoki Yandex (faqat Toshkent shahri);
   **optom** — pochta, do'kondan olib ketish yoki shofyor (ismi, telefoni, mashinasi, joyi + arava puli).
   Pochtada «filialdan olib ketish» yoki «uygacha». Pochta va Yandex puli jamiga **kirmaydi** (mijoz ularning o'ziga to'laydi),
@@ -84,7 +86,8 @@ takrorlanmaydigan tartib raqami), Hikoyalar (bir nechta video/rasm, mahsulot bir
 Buyurtmalarda «To'lov» va «Chek» ustunlari (chek bosilsa — Tasdiqlash / Rad etish; tasdiqlashdan oldin pul tushganini bankda tekshirish).
 **Statistika** (`Stats.jsx`, `models/Stats.js`): oylik/yillik tushum, buyurtmalar, sotilgan dona, optom ulushi, mahsulot va kategoriya
 reytingi. `Order.countedAt` bo'yicha (Toshkent vaqti): karta — to'lov tasdiqlanganda, naqd — jo'natilganda; bekor qilingan kirmaydi.
-**Sozlamalar** (`Settings.jsx`): to'lov kartalari (`PaymentCard`) va arava puli (`Setting.cartFee`).
+**Sozlamalar** (`Settings.jsx`): to'lov kartalari (`PaymentCard`), arava puli (`Setting.cartFee`) va yorliqdagi jo'natuvchi (`Setting.sender`: do'kon nomi, telefoni).
+**Yorliq (stiker) chop etish** (`admin/src/label.js`): buyurtma holati oldidagi printer tugmasi. O'lcham taxminiy 58×60 mm (`WIDTH`/`HEIGHT`).
 **Avtomatik tarjima:** faqat o'zbekcha yoziladi — ruscha/inglizcha o'zi to'ladi (`utils/translate.js`, Google gtx, kalitsiz),
 saqlashda server ham bo'sh joylarni tarjima qiladi.
 
@@ -122,6 +125,7 @@ manbalari fayl boshida yozilgan. EMU va UNEX narxi ko'rsatilmaydi (pochta hisobl
 ## Qolgan ishlar
 - [ ] Optomda eng kam umumiy dona soni (donachi optom narxida bitta olib ketmasin) — foydalanuvchi mijoz bilan gaplashib aytadi; hozir cheklov yo'q.
 - [ ] Admin → Sozlamalar'da to'lov kartasi va arava puli kiritilganini tekshirish (kartasiz mijozga «menejerga yozing» chiqadi).
+- [ ] Yorliq printeri: mijozdan printer turi va qog'oz o'lchamini bilib, `label.js` da to'g'rilash; Sozlamalar → Jo'natuvchi'ga do'kon telefonini kiritish.
 - [ ] **Alfa Trade Center** koordinatalari (foydalanuvchidan Google Maps havolasi) → `miniapp/src/lib/locations.ts`.
 - [ ] Abu Sahiy belgisini aniq joyga qo'yish (hozir umumiy koordinata).
 - [ ] «Mahsulotlarimiz» klipi: yozuvlar «Katalogga o'tish» tugmasi ostida qolyapti va faqat o'zbekcha — qayta yasash/3 tilda.

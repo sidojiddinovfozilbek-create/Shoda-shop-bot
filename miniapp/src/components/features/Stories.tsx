@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { useAppStore } from '@/store/appStore';
 import { loc } from '@/lib/utils';
-import StoryViewer from './StoryViewer';
+import type { Story } from '@/lib/types';
+import StoryViewer, { isVideo, storyMedia } from './StoryViewer';
 
 const SEEN_KEY = 'shoda-stories-seen';
 
@@ -14,6 +15,13 @@ function readSeen(): number[] {
   } catch {
     return [];
   }
+}
+
+/** Doira ichidagi rasm: muqova, bo'lmasa birinchi rasm yoki birinchi videoning boshlang'ich kadri, u ham bo'lmasa logotip */
+function StoryCover({ story }: { story: Story }) {
+  const src = story.cover || storyMedia(story)[0];
+  if (src && isVideo(src)) return <video src={`${src}#t=0.1`} muted playsInline preload="metadata" aria-hidden />;
+  return <img src={src || '/images/logo.jpg'} alt="" />;
 }
 
 /** Telegramdagidek doira shaklidagi hikoyalar qatori */
@@ -47,7 +55,7 @@ export default function Stories() {
           <button key={s.id} className="story-item" onClick={() => setOpen(i)}>
             <div className={`story-ring ${seen.includes(s.id) ? 'seen' : ''}`}>
               <div className="story-ring-inner">
-                {s.cover ? <img src={s.cover} alt="" /> : <img src="/images/logo.jpg" alt="" />}
+                <StoryCover story={s} />
               </div>
             </div>
             <span className="story-label">{s.isNew ? t('stories.new') : loc(s, 'title', lang)}</span>

@@ -96,9 +96,47 @@ function CartFee({ initial }) {
   );
 }
 
+/** Yorliqqa (stikerga) chiqadigan do'kon nomi va telefoni */
+function SenderForm({ initial }) {
+  const [name, setName] = useState(initial.name);
+  const [phone, setPhone] = useState(initial.phone);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState('');
+  const submit = async (e) => {
+    e.preventDefault();
+    try {
+      const { sender } = await api.put('/settings', { sender: { name, phone } });
+      setName(sender.name);
+      setPhone(sender.phone);
+      setSaved(true);
+      setError('');
+    } catch (err) {
+      setError(errorText(err));
+    }
+  };
+  return (
+    <form className="set-form" onSubmit={submit}>
+      <label>
+        Do'kon nomi
+        <input autoComplete="off" maxLength={60} value={name} onChange={(e) => { setName(e.target.value); setSaved(false); }} />
+      </label>
+      <label>
+        Do'kon telefoni
+        <input inputMode="tel" autoComplete="off" maxLength={60} placeholder="+998 __ ___ __ __" value={phone} onChange={(e) => { setPhone(e.target.value); setSaved(false); }} />
+      </label>
+      {error && <div className="error">{error}</div>}
+      <div className="row">
+        <button className="btn primary">Saqlash</button>
+        {saved && <span className="saved" role="status">Saqlandi</span>}
+      </div>
+    </form>
+  );
+}
+
 export default function Settings() {
   const [cards, setCards] = useState(null);
   const [cartFee, setCartFee] = useState(null);
+  const [sender, setSender] = useState({ name: '', phone: '' });
   const [error, setError] = useState('');
   const key = useRef(0);
   const blank = () => ({ key: `new-${(key.current += 1)}` });
@@ -107,6 +145,7 @@ export default function Settings() {
     api.get('/settings')
       .then((s) => {
         setCartFee(s.cartFee);
+        if (s.sender) setSender(s.sender);
         // Karta bo'lmasa — bitta bo'sh joy doim ochiq turadi
         setCards(s.cards.length ? s.cards.map((c) => ({ ...c, key: `c-${c.id}` })) : [blank()]);
       })
@@ -144,6 +183,12 @@ export default function Settings() {
             <h2>Arava puli</h2>
             <p className="muted">Optom mijoz shofyor orqali olsa, shu summa buyurtmaga o'zi qo'shiladi.</p>
             <CartFee initial={cartFee} />
+          </section>
+
+          <section className="card">
+            <h2>Jo'natuvchi</h2>
+            <p className="muted">Buyurtmalardagi printer tugmasi bosilganda yorliqqa shu nom va telefon chiqadi.</p>
+            <SenderForm initial={sender} />
           </section>
         </div>
       )}

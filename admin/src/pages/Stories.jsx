@@ -110,7 +110,7 @@ export default function Stories() {
               <MediaInput multiple value={edit.media || []} onChange={(v) => setEdit((x) => ({ ...x, media: v }))} accept="video/*,image/*" label="Video / rasm" />
             </div>
             <div className="field">
-              Muqova rasmi (doira ichida ko'rinadi)
+              Muqova rasmi (doira ichida ko'rinadi; bo'sh qolsa, birinchi video yoki rasm o'zi chiqadi)
               <MediaInput value={edit.cover} onChange={(v) => setEdit({ ...edit, cover: v })} label="Rasm" />
             </div>
           </div>

@@ -69,3 +69,10 @@ export const SettingsIcon = () => (
     <circle cx="8" cy="17" r="2.6" />
   </svg>
 );
+
+export const PrintIcon = () => (
+  <svg {...base} width={20} height={20}>
+    <path d="M7 8V3h10v5M7 17H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-3" />
+    <path d="M7 14h10v7H7z" />
+  </svg>
+);

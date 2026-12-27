@@ -60,10 +60,17 @@ exports.stats = async (req, res) => res.json(await Stats.get(req.query));
 
 // ---- Sozlamalar: to'lov kartalari va arava puli ----
 exports.settings = async (req, res) => {
-  const [cards, cartFee] = await Promise.all([PaymentCard.list(), Setting.cartFee()]);
-  res.json({ cards, cartFee });
+  const [cards, cartFee, sender] = await Promise.all([PaymentCard.list(), Setting.cartFee(), Setting.sender()]);
+  res.json({ cards, cartFee, sender });
 };
-exports.updateSettings = async (req, res) => res.json({ cartFee: await Setting.setCartFee(req.body?.cartFee) });
+/** Faqat yuborilgan qism o'zgaradi: { cartFee } yoki { sender } */
+exports.updateSettings = async (req, res) => {
+  const b = req.body || {};
+  const out = {};
+  if ('cartFee' in b) out.cartFee = await Setting.setCartFee(b.cartFee);
+  if ('sender' in b) out.sender = await Setting.setSender(b.sender);
+  res.json(out);
+};
 const cardData = (req, res) => {
   const d = PaymentCard.pick(req.body);
   if (!d) res.status(400).json({ error: 'BAD_CARD' });

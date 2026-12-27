@@ -1,6 +1,8 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { api, date, errorText, MODE, money, PAYMENT, STATUS, statusName } from '../api.js';
 import { ReceiptModal, ReceiptThumb } from '../components/Receipt.jsx';
+import { PrintIcon } from '../components/Icons.jsx';
+import { printLabel } from '../label.js';
 
 const REFRESH_MS = 15000;
 const PAGE = 50;
@@ -55,6 +57,15 @@ export default function Orders() {
     try {
       await api.patch(`/orders/${o.id}/status`, { status: next });
       load();
+    } catch (e) {
+      alert(errorText(e));
+    }
+  };
+
+  const print = async (o) => {
+    try {
+      const { sender } = await api.get('/settings');
+      printLabel(o, sender);
     } catch (e) {
       alert(errorText(e));
     }
@@ -144,7 +155,10 @@ export default function Orders() {
                   <td className="small">
                     <Address o={o} />
                   </td>
-                  <td onClick={(e) => e.stopPropagation()}>
+                  <td className="nowrap" onClick={(e) => e.stopPropagation()}>
+                    <button type="button" className="btn print-btn" title="Yorliqni chop etish" aria-label={`#${o.id} yorlig'ini chop etish`} onClick={() => print(o)}>
+                      <PrintIcon />
+                    </button>
                     <select className={`status-select s-${o.status}`} value={o.status} onChange={(e) => changeStatus(o, e.target.value)}>
                       {Object.keys(STATUS).map((k) => (
                         <option key={k} value={k}>{statusName(k, o.delivery)}</option>

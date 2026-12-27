@@ -23,7 +23,7 @@ const SoundOffIcon = () => (
     <path d="m22 9-6 6M16 9l6 6" />
   </svg>
 );
-const isVideo = (src: string) => /\.(mp4|mov|webm)(\?|$)/i.test(src);
+export const isVideo = (src: string) => /\.(mp4|mov|webm)(\?|$)/i.test(src);
 
 /** Hikoya ichidagi videolar/rasmlar ro'yxati (eski yozuvlar uchun — bitta video yoki muqova) */
 export function storyMedia(s: Story): string[] {

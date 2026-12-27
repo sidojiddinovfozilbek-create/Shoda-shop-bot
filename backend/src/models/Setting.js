@@ -18,4 +18,17 @@ async function setCartFee(v) {
   return value;
 }
 
-module.exports = { cartFee, setCartFee };
+/** Yorliqdagi jo'natuvchi (do'kon nomi va telefoni) */
+async function sender() {
+  const s = await prisma.setting.findUnique({ where: { key: 'sender' } });
+  return { name: s?.value?.name || 'Shoda Shop', phone: s?.value?.phone || '' };
+}
+
+async function setSender(v) {
+  const text = (x, max) => String(x ?? '').trim().slice(0, max);
+  const value = { name: text(v?.name, 60), phone: text(v?.phone, 60) };
+  await prisma.setting.upsert({ where: { key: 'sender' }, create: { key: 'sender', value }, update: { value } });
+  return sender();
+}
+
+module.exports = { cartFee, setCartFee, sender, setSender };

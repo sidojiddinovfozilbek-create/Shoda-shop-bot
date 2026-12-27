@@ -42,9 +42,12 @@ export default function CheckoutForm({
   const clear = useCartStore((s) => s.clear);
 
   const saved = user?.savedForm || {};
+  // Serverda ism va familiya bitta qatorda saqlanadi: birinchi so'z — ism, qolgani — familiya
+  const [savedFirst = '', ...savedRest] = (saved.customerName || '').trim().split(/\s+/);
   const savedKind = kindOf(saved.delivery);
   const [form, setForm] = useState({
-    customerName: saved.customerName || [user?.firstName, user?.lastName].filter(Boolean).join(' '),
+    firstName: savedFirst || user?.firstName || '',
+    lastName: savedRest.join(' ') || user?.lastName || '',
     phone: saved.phone || user?.phone || '+998 ',
     regionKey: saved.regionKey || regionKeyByName(saved.region || undefined),
     city: saved.btsMode === 'HOME' ? saved.city || '' : '',
@@ -110,7 +113,7 @@ export default function CheckoutForm({
   const driverOk = !!driver.name.trim() && driverPhoneOk && !!driver.car.trim() && !!driver.place.trim();
   const postOk = !!form.regionKey && (isBranch ? !!branch : !!form.city.trim() && !!form.address.trim());
   const addressOk = isPost ? postOk : isYandex ? !!form.yandexAddress.trim() : isDriver ? driverOk : true;
-  const valid = form.customerName.trim() && phoneOk && addressOk;
+  const valid = form.firstName.trim() && form.lastName.trim() && phoneOk && addressOk;
 
   const useTgPhone = async () => {
     const r = await tg.requestContact();
@@ -148,7 +151,7 @@ export default function CheckoutForm({
     try {
       const order = await api.post<Order>('/orders', {
         items: lines.filter((l) => l.available).map((l) => ({ productId: l.productId, colorIndex: l.colorIndex, size: l.size, qty: l.qty, unit: l.unit })),
-        customerName: form.customerName,
+        customerName: `${form.firstName.trim()} ${form.lastName.trim()}`,
         phone: form.phone,
         region: isPost && form.regionKey ? uzDict[`region.${form.regionKey}`] : '',
         regionKey: isPost ? form.regionKey : '',
@@ -186,8 +189,10 @@ export default function CheckoutForm({
   const inv = (bad: boolean) => (touched && bad ? 'invalid' : '');
   const errorHint = !phoneOk
     ? t('err.PHONE_REQUIRED')
-    : !form.customerName.trim()
+    : !form.firstName.trim()
       ? t('err.NAME_REQUIRED')
+      : !form.lastName.trim()
+      ? t('err.LASTNAME_REQUIRED')
       : isBranch && form.regionKey && !branch
         ? t('err.BRANCH_REQUIRED')
         : isYandex
@@ -202,7 +207,12 @@ export default function CheckoutForm({
 
       <label className="field">
         <span>{t('checkout.name')}</span>
-        <input className={`input ${inv(!form.customerName.trim())}`} value={form.customerName} onChange={upd('customerName')} autoComplete="name" />
+        <input className={`input ${inv(!form.firstName.trim())}`} value={form.firstName} onChange={upd('firstName')} autoComplete="given-name" />
+      </label>
+
+      <label className="field">
+        <span>{t('checkout.lastName')}</span>
+        <input className={`input ${inv(!form.lastName.trim())}`} value={form.lastName} onChange={upd('lastName')} autoComplete="family-name" />
       </label>
 
       <label className="field">

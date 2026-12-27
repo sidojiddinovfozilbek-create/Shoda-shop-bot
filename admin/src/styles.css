@@ -1102,3 +1102,21 @@ tr.dragging td {
   color: var(--green);
   font-weight: 600;
 }
+
+/* Buyurtma holati oldidagi printer tugmasi */
+.print-btn {
+  display: inline-grid;
+  place-items: center;
+  padding: 6px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Tugma qo'shilganda jadval avvalgidan kengayib ketmasin */
+.print-btn + .status-select {
+  width: 120px;
+  min-width: 120px;
+  padding-left: 10px;
+  padding-right: 4px;
+  vertical-align: middle;
+}
