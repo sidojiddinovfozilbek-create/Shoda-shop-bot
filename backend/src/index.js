@@ -48,10 +48,33 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ error: 'SERVER_ERROR' });
 });
 
+/**
+ * Baza (Neon) uyquda yoki vaqtincha yetib bo'lmas bo'lsa, server o'chib qolmasin:
+ * qayta urinaveradi, so'rovlar esa baza uyg'onishi bilan o'zi ishlab ketadi.
+ */
+async function connectDb() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await prisma.$connect();
+      if (attempt > 1) logger.info(`Bazaga ulandi (${attempt}-urinish)`);
+      return;
+    } catch (e) {
+      logger.error(`Bazaga ulanib bo'lmadi (${attempt}-urinish):`, e.message);
+      await new Promise((resolve) => setTimeout(resolve, Math.min(attempt * 2000, 30_000)));
+    }
+  }
+}
+
 async function main() {
-  await prisma.$connect();
-  app.listen(config.port, () => logger.info(`Backend: http://localhost:${config.port}`));
+  app.listen(config.port, (err) => {
+    if (err) {
+      logger.error('Server ishga tushmadi:', err.message);
+      process.exit(1);
+    }
+    logger.info(`Backend: http://localhost:${config.port}`);
+  });
   if (!config.webAppUrl) logger.warn('WEBAPP_URL bo\'sh: bot tugmalari mini appni ochmaydi');
+  await connectDb();
   await launchBot().catch((e) => logger.error('Bot ishga tushmadi:', e.message));
 }
 

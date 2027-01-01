@@ -111,6 +111,9 @@ manbalari fayl boshida yozilgan. EMU va UNEX narxi ko'rsatilmaydi (pochta hisobl
   tariflar (Render Starter, Vercel Pro — Hobby notijorat uchun, Neon pullik) va **hisoblarni mijoz nomiga o'tkazish** tavsiya etilgan.
 - Ngrok o'rniga **Cloudflare quick tunnel** (lokal) — ngrok «Visit Site» oraliq sahifasi tufayli.
 - Bot **webhook** — Render Free uxlasa ham Telegram uyg'otadi.
+- Server uxlamasligi uchun cron-job.org har 5 daqiqada `/api/health` ga so'rov yuboradi (26 ta ketma-ket xatoda o'zini o'chiradi).
+  Server baza (Neon) javob bermasa ham ishga tushadi va qayta ulanaveradi (`connectDb`, `index.js`).
+- Render deploy `P1001` bilan to'xtasa — Neon uyquda bo'lgan: bazani uyg'otib (istalgan so'rov), Manual Deploy qilinadi.
 - Yuklangan fayllar bazada — qo'shimcha hisob (Cloudinary/S3) talab qilmaslik uchun. Neon Free 0.5 GB chegarasi bor.
 - **Dona/Optom ilova ichida almashtirilmaydi va ko'rsatilmaydi** — faqat botdagi ikki tugma (`?mode=`); donachi optom narxiga o'tib
   olmasin deb. Boshqa turdagi eski buyurtmada «Yana shundan buyurtma» tugmasi ham chiqmaydi.
